@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/Users/user/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>Label</key>
+	<string>com.owner.vi-autopilot-report</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/user/miniforge3/bin/python3</string>
+		<string>/Users/user/cluster/voice-improve/autopilot/morning_report.py</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>/Users/user/cluster/voice-improve/autopilot/runs/launchd-com.owner.vi-autopilot-report.err</string>
+	<key>StandardOutPath</key>
+	<string>/Users/user/cluster/voice-improve/autopilot/runs/launchd-com.owner.vi-autopilot-report.out</string>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>9</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/user/cluster/voice-improve</string>
+</dict>
+</plist>

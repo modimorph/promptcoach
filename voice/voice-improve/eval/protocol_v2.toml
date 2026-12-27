@@ -1,0 +1,92 @@
+
+[meta_v2]
+version = "v2.0"
+written = "2026-11-24"
+plan = "research/voice-live/PLAN-voice-improve.md (rev 22 Nov 00:08; 5.4, 5.5, 5.6, 6.1)"
+extends = "eval/protocol.toml"
+v1_sha256 = "00de884c23925eaedd1d92a93dd258e54cf12889d491828ddd13c54569c3e7a8"
+
+[confirm]
+required = true
+trigger = "seed 1 passes the primary, every veto and the MDE"
+seeds = 2
+same_data_hash = true
+vary = ["data_order", "lora_init"]
+both_pass_all_vetoes = true
+reported_delta = "lower_of_two"
+schedule = "same night if the slot allows, else the next free slot"
+priority = "confirms are dropped last when time runs short (after optional arms, then scheduled arms)"
+fail_verdict = "KEEP"
+exempt_arms = ["R5"]
+
+[candidates]
+count_unit = "one arm run scored on a gate set = one candidate"
+scope = "per gate set, per week"
+shown_in = ["results.jsonl", "results-log.md"]
+margin_rule = "none"
+r5_counts_as = 5
+
+[rank_guard]
+min_lora_rank = 8
+applies_to = ["R3", "R4"]
+action = "the trainer refuses a lower rank; a test asserts it"
+
+[synthetic]
+rule = "synthetic is added to real data only; it never replaces real data"
+eval_sets_forbidden = true
+pool = "accumulate_only"
+real_pool_shrinks = false
+scoring_audio = "real_only"
+
+[synthetic.asr]
+arm_shares_pct = [0, 25, 50, 75]
+control_arm = "S0"
+nightly_share_pct = 0
+min_engines_per_batch = 2
+text_source = "the user's real transcripts only (verified fixes or vote-passed pseudo-labels)"
+dual_asr_filter = true
+dual_asr_bound_wer = ""
+dual_asr_bound_status = "pending first batch"
+
+[synthetic.rewriter]
+side = "input only"
+max_variants_per_real = 1
+max_share_rows_pct = 50
+never_drop_words = true
+keep_if = ["fidelity", "guard", "edit_ratio_band"]
+
+[synthetic.tts]
+allowed = false
+
+[replay]
+arm_shares_pct = [0, 10, 25]
+arms = ["P0", "P10", "P25"]
+source = "train splits of the no-regression sources (earnings22, voxpopuli)"
+forgetting_veto = "general-speech WER not above the A/A floor (stricter than 0.5 pt when the floor is smaller)"
+ewc = "only if a replay arm still fails the forgetting veto"
+
+[control_vector]
+scales = [0.25, 0.5, 1.0, 1.5]
+arms = ["lora_only", "scale_0.25", "scale_0.5", "scale_1.0", "scale_1.5", "prompt_only"]
+eval_set = "rw_gate"
+thin_min_items = 30
+formal_swap_drop_rel_min = 0.3333333333333333
+perplexity_rise_max_rel = 0.10
+judge_meaning_kept_min = 0.97
+own_word_keep = "not_lower"
+ab_pairs = 30
+ab_pass_lb_gt = 0.5
+fail_if_prompt_only_as_good = true
+second_seed = false
+rollback = "restart llama-server with the vector off"
+sign_check_pairs = 20
+
+[lock]
+paths = ["eval/", "eval/sets/", "eval/locked/MANIFEST.json", "queue/promote.py", "queue/verify_eval.py", "queue/arms.toml"]
+skip_dirs = ["eval/locked", "__pycache__"]
+skip_suffixes = [".pyc"]
+expected = "state/lock/EXPECTED.sha256"
+check_at = ["start", "end"]
+on_mismatch = ["no_promotion", "telegram", "results_issue"]
+log = "state/lock/verify_eval.jsonl"
+y10_copy = "/opt/vi-eval-ro"

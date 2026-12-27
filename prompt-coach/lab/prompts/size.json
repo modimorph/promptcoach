@@ -1,0 +1,19 @@
+{
+ "_note": "Word-count bands for the rewrite size (ratio of the original's words). Read by the app (CoachCore/RewriteOptions.swift) and tools/try.sh. 28 Nov 2026.",
+ "short": {
+  "min": 0.4,
+  "max": 0.7,
+  "target": 0.55
+ },
+ "medium": {
+  "min": 0.9,
+  "max": 1.2,
+  "target": 1.05
+ },
+ "long": {
+  "min": 1.25,
+  "max": 1.8,
+  "target": 1.45
+ },
+ "contextMaxChars": 1500
+}

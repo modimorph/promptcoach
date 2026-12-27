@@ -1,0 +1,10 @@
+{
+ "bucket": "eval.stats.hash_bucket(key, salt)",
+ "grader": "v2.0",
+ "items": [],
+ "n": 0,
+ "name": "asr_gate_dictation",
+ "rule": "gold items (status verified/corrected) with bucket >= 0.30 form the gate; bucket < 0.30 is L-ASR (locked)",
+ "source": "asrlab.store.gold(prompt-coach root)",
+ "status": "EMPTY today: data/asr/gold.jsonl does not exist (the user has verified no dictation clip yet)"
+}

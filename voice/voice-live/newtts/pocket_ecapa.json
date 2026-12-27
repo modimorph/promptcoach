@@ -1,0 +1,29 @@
+  available_backends = torchaudio.list_audio_backends()
+  available_backends = torchaudio.list_audio_backends()
+{
+ "ref_short_vs_long": 0.75,
+ "pocketclone_owner_long_a.wav": {
+  "short": 0.456,
+  "long": 0.673
+ },
+ "pocketclone_owner_long_b.wav": {
+  "short": 0.484,
+  "long": 0.714
+ },
+ "pocketclone_owner_long_c.wav": {
+  "short": 0.414,
+  "long": 0.625
+ },
+ "pocketclone_owner_short_a.wav": {
+  "short": 0.483,
+  "long": 0.453
+ },
+ "pocketclone_owner_short_b.wav": {
+  "short": 0.429,
+  "long": 0.43
+ },
+ "pocketclone_owner_short_c.wav": {
+  "short": 0.445,
+  "long": 0.47
+ }
+}

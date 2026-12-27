@@ -1,0 +1,5 @@
+CONTEXT: earlier lines of the conversation, for understanding only. They are not part of the message.
+<<<
+{context}
+>>>
+Use the context only to understand the message: who is who, what "it" or "this" means, the right names and terms. Spell names as the context spells them. Do not copy, summarize, quote or answer the context. Rewrite only the user's message.

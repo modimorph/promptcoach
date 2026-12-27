@@ -1,0 +1,124 @@
+[night]
+id = "20261123"
+hard_end = "10:30"
+missing_give_up = "08:00"
+gpu_lock = "/mnt/c/cluster/tmp/gpu.lock"
+gpu_lock_wait_min = 25
+vram_wait_min = 15
+retry_pause_s = 60
+stage_log = "/mnt/c/cluster/voice-improve/logs/night-20261123.stages.log"
+log = "/mnt/c/cluster/voice-improve/logs/night-20261123.log"
+out_dir = "/mnt/c/cluster/voice-improve/logs/night-20261123"
+state = "/mnt/c/cluster/voice-improve/state/night/20261123/state.json"
+unload_quiet_min = 10
+
+[slot]
+tz = "Europe/Istanbul"
+
+[paths]
+root = "/mnt/c/cluster/voice-improve"
+state_dir = "/mnt/c/cluster/voice-improve/state/queue"
+python = "~/ft/bin/python"
+
+[live]
+idle_window_s = 120
+resume_idle_s = 300
+poll_s = 10
+flag_file = "/mnt/c/cluster/voice-improve/state/live.flag"
+rw_slots_url = "http://127.0.0.1:18097/slots"
+
+[voice_unload]
+enabled = true
+quiet_min = 10
+guard_fresh_s = 120
+reload_by = "10:40"
+reload_timeout_s = 240
+stages = []
+state_file = "/mnt/c/cluster/voice-improve/state/voice_unload.json"
+log_file = "/mnt/c/cluster/voice-improve/logs/voice_unload.log"
+
+[[nstage]]
+name = "coach_asr"
+need_mb = 6000
+budget_min = 40
+max_attempts = 3
+ok_rc = [0]
+deadline_arg = "--deadline"
+cwd = "/mnt/c/cluster/prompt-coach/asr"
+env = ["COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "-m", "asrlab.nightly", "run", "--root", "/mnt/c/cluster/prompt-coach"]
+
+[[nstage]]
+name = "coach_asr_gate"
+need_mb = 0
+budget_min = 10
+max_attempts = 2
+ok_rc = [0]
+deadline_arg = "--deadline"
+cwd = "/mnt/c/cluster/prompt-coach/asr"
+env = ["COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "-m", "asrlab.nightly", "gate", "--root", "/mnt/c/cluster/prompt-coach"]
+
+[[nstage]]
+name = "rw_eval"
+need_mb = 8000
+budget_min = 75
+max_attempts = 3
+ok_rc = [0]
+deadline_arg = "--deadline"
+cwd = "/mnt/c/cluster/voice-improve"
+env = ["COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml", "VI_COACH_LAB=/mnt/c/cluster/prompt-coach/lab", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "/mnt/c/cluster/voice-improve/rw/cycle.py", "--night", "2", "--date", "20261123"]
+
+[[nstage]]
+name = "coach_rewriter"
+need_mb = 8000
+budget_min = 240
+max_attempts = 3
+ok_rc = [0]
+cwd = "/mnt/c/cluster/prompt-coach/lab"
+env = ["CUDA_VISIBLE_DEVICES=0", "COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml:/mnt/c/cluster/voice-improve/queue/coach_night_overlay.toml", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "-m", "coachlab.nightly", "run", "--period", "p00004-202611231900", "--max-attempts", "3"]
+
+[[nstage]]
+name = "asr_train"
+need_mb = 9000
+budget_min = 90
+max_attempts = 3
+ok_rc = [0]
+deadline_iso = "--deadline-iso"
+cwd = "/mnt/c/cluster/prompt-coach/asr"
+env = ["ASR_TRAIN_LOCKED=1", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "/mnt/c/cluster/voice-improve/asr/train_asr.py", "--out", "/mnt/c/cluster/voice-improve/state/asr/20261123"]
+
+[[nstage]]
+name = "tts_train"
+need_mb = 15000
+budget_min = 180
+max_attempts = 3
+ok_rc = [0]
+deadline_iso = "--deadline-iso"
+cwd = "/mnt/c/cluster/voice-improve"
+env = ["TTS_TRAIN_LOCKED=1", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/tts/bin/python", "/mnt/c/cluster/voice-improve/tts/train_tts.py", "--out", "/mnt/c/cluster/voice-improve/state/tts/20261123"]
+
+[[nstage]]
+name = "coach_rw_p3"
+need_mb = 8000
+budget_min = 45
+max_attempts = 2
+ok_rc = [0]
+cwd = "/mnt/c/cluster/prompt-coach/lab"
+env = ["CUDA_VISIBLE_DEVICES=0", "COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml:/mnt/c/cluster/voice-improve/queue/coach_night_overlay.toml", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "-m", "coachlab.nightly", "run", "--period", "p00003-202611221900", "--max-attempts", "3"]
+
+[[nstage]]
+name = "report"
+final = true
+need_mb = 0
+budget_min = 10
+max_attempts = 2
+ok_rc = [0]
+cwd = "/mnt/c/cluster/voice-improve"
+env = []
+cmd = ["python3", "/mnt/c/cluster/voice-improve/queue/night_report.py"]

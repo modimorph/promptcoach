@@ -1,0 +1,2 @@
+C:\models\prompt-coach\qwen3.5-4b\gguf\Qwen3.5-4B-Q4_K_M.gguf
+

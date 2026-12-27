@@ -1,0 +1,9 @@
+voice/
+samples/
+.venv/
+logs/
+models/
+.venv-stt/
+test/out_*.wav
+test/cap_*.wav
+sessions/

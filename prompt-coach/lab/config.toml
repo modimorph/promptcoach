@@ -1,0 +1,90 @@
+
+[period]
+hours = 24
+anchor = "2026-11-19T19:00:00+03:00"
+train_window = "19:00-21:30"
+eval_reserve_min = 45
+
+[paths]
+mac_root = "~/cluster/prompt-coach"
+transcripts_glob = "~/.claude/projects/**/*.jsonl"
+events_dir = "~/cluster/prompt-coach/data/events"
+data_dir = "~/cluster/prompt-coach/data"
+pc_root_win = 'C:\cluster\prompt-coach'
+pc_root_wsl = "/mnt/c/cluster/prompt-coach"
+state_dir = "~/cluster/prompt-coach/state"
+
+[harvest]
+entrypoints = ["cli"]
+origins = ["human"]
+min_ts = ""
+max_ts = ""
+exclude_cwd = ["/test-scratch", "/private/tmp/", "/scratchpad/"]
+
+[clean]
+min_words = 3
+max_chars = 4000
+max_lines = 40
+max_code_line_ratio = 0.35
+max_token_chars = 120
+near_dup_jaccard = 0.85
+gitleaks = "~/.local/bin/gitleaks"
+
+[split]
+heldout_days = 3
+dev_fraction = 0.1
+
+[teacher]
+base_url = "http://127.0.0.1:8082/v1"
+model = "writer"
+version = "teacher-v0"
+max_per_period = 400
+max_edit_ratio = 0.5
+keep_identity_share = 0.15
+
+[train]
+base_model = ""
+arm_rotation = ["sft", "kto", "dpo"]
+lora_r = 16
+lora_alpha = 32
+lr = 1e-4
+lr_by_arm = { kto = 1e-5, dpo = 1e-5 }
+max_steps = 300
+batch_size = 8
+grad_accum = 2
+max_len = 1024
+min_rows = { sft = 50, kto = 40, dpo = 30 }
+
+[gate]
+min_golden = 30
+max_guard_fail_rate = 0.15
+emb_min = 0.80
+nli_min = 0.50
+keep_max_edit = 0.05
+min_heldout_labels = 30
+require_approval_for_arms = ["kto", "dpo", "grpo"]
+approval_tol = 0.0
+judge_win_lb = 0.50
+teacher_family = "qwen"
+min_calib_items = 20
+min_judge_agreement = 0.70
+human_decides_at = 30
+min_human_ab = 10
+sheet_items = 30
+grammar_mode = "block"
+grammar_tol = 0.0
+allow_reffree_promote = false
+max_len_ratio = 1.10
+max_growth_vs_input = 1.35
+bootstrap = 2000
+seed = 7
+
+[grammar]
+backend = "harper"
+
+[guard]
+gpuguard = "~/cluster/harness/gpuguard.py"
+reservations_dir = "~/cluster/reservations"
+comfy_urls = ["http://127.0.0.1:8188", "http://127.0.0.1:8189"]
+own_mb = 0
+poll_s = 120

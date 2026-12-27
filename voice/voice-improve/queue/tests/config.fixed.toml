@@ -1,0 +1,70 @@
+[window]
+start = "18:00"
+end = "23:50"
+overrun_allowed = false
+overrun_hard_stop = "02:00"
+
+[mode]
+merged = false
+
+[shutdown]
+enabled = false
+approved_by = "approved 2026-11-21"
+
+[slot]
+gpu_deadline = "23:50"
+wrap_start = "23:30"
+wrap_end = "23:50"
+tz = "Europe/Istanbul"
+
+[paths]
+root = "/mnt/c/cluster/voice-improve"
+state_dir = "/mnt/c/cluster/voice-improve/state/queue"
+python = "~/ft/bin/python"
+
+[guard]
+gpuguard = "/mnt/c/cluster/prompt-coach/vendor/gpuguard.py"
+reservations_dir = "/mnt/c/cluster/prompt-coach/reservations"
+own_owner = "voice-improve"
+coach_state_dir = "/mnt/c/cluster/prompt-coach/state"
+coach_asr_lock = "/mnt/c/cluster/prompt-coach/asr/.nightly.lock"
+process_patterns = ["coachlab.nightly", "coachlab.", "asrlab", "pc_nightly.sh", "pc_asr_nightly.sh"]
+comfy_urls = ["http://100.100.0.10:8188", "http://100.100.0.10:8189"]
+own_mb = 16900
+poll_s = 60
+
+[live]
+idle_window_s = 120
+resume_idle_s = 300
+poll_s = 10
+flag_file = "/mnt/c/cluster/voice-improve/state/live.flag"
+rw_slots_url = "http://127.0.0.1:18097/slots"
+
+[[stage]]
+name = "baseline"
+kind = "gpu"
+cmd = ["{py}", "{root}/eval/baseline.py", "--night", "1", "--deadline", "{deadline}"]
+
+[[stage]]
+name = "aa_rw"
+kind = "gpu"
+cmd = ["{py}", "{root}/eval/aa.py", "rw", "--deadline", "{deadline}"]
+
+[[stage]]
+name = "aa_tts"
+kind = "gpu"
+cmd = ["{py}", "{root}/eval/aa.py", "tts", "--deadline", "{deadline}"]
+
+[[stage]]
+name = "cheap"
+kind = "gpu"
+cmd = ["{py}", "{root}/eval/cheap.py", "--night", "1", "--deadline", "{deadline}"]
+
+[[stage]]
+name = "wait_wrap"
+kind = "wait"
+
+[[stage]]
+name = "wrap"
+kind = "wrap"
+cmd = ["{py}", "{root}/board/mini_board.py"]

@@ -1,0 +1,182 @@
+{
+ "clip_audio_pc": "~/vi/capture/keep/day0/gate/<id>.flac (WSL, mode 700)",
+ "clips": [
+  {
+   "bytes": 214884,
+   "dur": 5.28,
+   "id": "c-296b95ba-06179",
+   "sha256": "058f17a1c633e3474274be362ed572549614c1470bcbf0fd2bcfd6dccec7e580",
+   "src": "F752EBA4-BC3C-4B37-B338-256D296B95BA",
+   "src_day": "2026-11-21",
+   "start": 61.79
+  },
+  {
+   "bytes": 191567,
+   "dur": 5.03,
+   "id": "c-405a598b-00533",
+   "sha256": "fbce841ba4888983e0414d211fe22a2b473506edf707a965285d2f8426c238d4",
+   "src": "F1A0D3CD-84FD-48F8-821B-4E76405A598B",
+   "src_day": "2026-11-21",
+   "start": 5.33
+  },
+  {
+   "bytes": 245632,
+   "dur": 6.58,
+   "id": "c-681e41fd-01942",
+   "sha256": "e195b91de772f28c41f0f9bfb772997d53498d325269041588e2280aa520dae3",
+   "src": "6E30EE52-9F87-463D-9069-E144681E41FD",
+   "src_day": "2026-11-21",
+   "start": 19.42
+  },
+  {
+   "bytes": 238111,
+   "dur": 5.73,
+   "id": "c-681e41fd-03193",
+   "sha256": "8b94b84589ba55156d0fc2db1b6a66a569709d2a6bf2a53949f8be493c31921b",
+   "src": "6E30EE52-9F87-463D-9069-E144681E41FD",
+   "src_day": "2026-11-21",
+   "start": 31.93
+  },
+  {
+   "bytes": 295418,
+   "dur": 7.26,
+   "id": "c-681e41fd-04380",
+   "sha256": "daa955c617f679558222e189adfb4580cfc14d00247cc2d971a9f09e51271693",
+   "src": "6E30EE52-9F87-463D-9069-E144681E41FD",
+   "src_day": "2026-11-21",
+   "start": 43.8
+  },
+  {
+   "bytes": 358359,
+   "dur": 8.49,
+   "id": "c-6f60c25b-05461",
+   "sha256": "acfc7bfac35c065ff0ba5484746b006ff4e5278f05d4415f9556753f4e216a23",
+   "src": "D62DA404-196E-489D-85A3-CE046F60C25B",
+   "src_day": "2026-11-21",
+   "start": 54.61
+  },
+  {
+   "bytes": 264971,
+   "dur": 6.65,
+   "id": "c-6f60c25b-08155",
+   "sha256": "027613d59cd754a148885f918f3ef7ab5460cc43dd98975e53b0c05eaaf47228",
+   "src": "D62DA404-196E-489D-85A3-CE046F60C25B",
+   "src_day": "2026-11-21",
+   "start": 81.55
+  },
+  {
+   "bytes": 260226,
+   "dur": 6.15,
+   "id": "c-7929da9c-00000",
+   "sha256": "edf2f9301263571c77ab8377e9cf85ca229fa53a497fc7a4b246c1009c63c1bb",
+   "src": "u-3e31361b-bfc6-44ab-bee2-97067929da9c",
+   "src_day": "2026-11-20",
+   "start": 0.0
+  },
+  {
+   "bytes": 190346,
+   "dur": 5.48,
+   "id": "c-b19a553e-00000",
+   "sha256": "21c5519c6e065c95b86b4c8caecc5d75c32a0cf10fc3ed16a3adde62f9673156",
+   "src": "u-d751c5e3-32af-4b5a-8666-18e5b19a553e",
+   "src_day": "2026-11-21",
+   "start": 0.0
+  },
+  {
+   "bytes": 259851,
+   "dur": 6.37,
+   "id": "c-d6305f48-00000",
+   "sha256": "9083a177ed9fa4db599ff81b45d0d32cf68bc23c6a75305a60d81a8cd1ab1134",
+   "src": "u-5fb42743-6148-4fcc-b7d0-0d1bd6305f48",
+   "src_day": "2026-11-21",
+   "start": 0.0
+  }
+ ],
+ "grader": "v2.0",
+ "n_clips": 10,
+ "n_texts": 20,
+ "name": "tts_gate",
+ "never_refs": "clips and their whole source clips must never be used as references",
+ "texts": [
+  {
+   "id": "tg01",
+   "text": "Hi everyone, thanks for joining today. I'd like to walk you through what we shipped this week, where we're blocked, and what I need from the team before Friday."
+  },
+  {
+   "id": "tg02",
+   "text": "Quick update on the rewrite tool: it now runs in Chrome and in the terminal, and the nightly training starts at seven. I'll share the first results on Monday."
+  },
+  {
+   "id": "tg03",
+   "text": "I see your point, but I'd rather test both options first. Let's run them side by side tomorrow and decide based on the numbers."
+  },
+  {
+   "id": "tg04",
+   "text": "The budget review moved to Thursday afternoon, so please send your updated forecasts by Wednesday evening."
+  },
+  {
+   "id": "tg05",
+   "text": "We reduced the response time from four hundred milliseconds to about two hundred and sixty, which is good, but not enough yet."
+  },
+  {
+   "id": "tg06",
+   "text": "Could you share the slides before the meeting? I would like to read them once and prepare two or three questions."
+  },
+  {
+   "id": "tg07",
+   "text": "Last quarter we closed twelve new accounts, and eight of them came from referrals, which tells us something important."
+  },
+  {
+   "id": "tg08",
+   "text": "I'm not sure the current plan is realistic. We have three engineers, five open issues, and only two weeks left."
+  },
+  {
+   "id": "tg09",
+   "text": "Thank you for the quick turnaround. The customer was happy, and they asked whether we can repeat this next month."
+  },
+  {
+   "id": "tg10",
+   "text": "Let me summarize the decision: we keep the current vendor, we renegotiate the price, and we review again in March."
+  },
+  {
+   "id": "tg11",
+   "text": "The new onboarding flow takes about six minutes instead of fifteen, and the completion rate went up by nine percent."
+  },
+  {
+   "id": "tg12",
+   "text": "Please don't forget that the office is closed on Friday, so all deliveries need to arrive by Thursday noon."
+  },
+  {
+   "id": "tg13",
+   "text": "I think we should start with a small pilot in one region, measure the result for a month, and then decide about the rest."
+  },
+  {
+   "id": "tg14",
+   "text": "There was a short outage this morning between nine and nine twenty. The cause was a configuration change, and it is fixed now."
+  },
+  {
+   "id": "tg15",
+   "text": "If the numbers look good on Monday, I will ask for approval to hire one more person for the support team."
+  },
+  {
+   "id": "tg16",
+   "text": "Sorry, I missed the last part. Could you repeat the deadline and tell me who owns the final review?"
+  },
+  {
+   "id": "tg17",
+   "text": "Our biggest risk is not the technology, it is the schedule. Every small delay pushes the launch back by a full week."
+  },
+  {
+   "id": "tg18",
+   "text": "Great, then we agree. I will write the summary tonight, and you can add your comments tomorrow morning."
+  },
+  {
+   "id": "tg19",
+   "text": "The survey shows that seventy percent of the users prefer short messages, and almost nobody reads the long ones."
+  },
+  {
+   "id": "tg20",
+   "text": "Before we go on, let me check that everyone has the latest document, because the old version still has the wrong dates."
+  }
+ ]
+}

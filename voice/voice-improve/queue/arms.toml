@@ -1,0 +1,253 @@
+
+[meta]
+version = "a1"
+written = "2026-11-25"
+plan = "research/voice-live/PLAN-voice-improve.md 5.0, 5.1-5.4, 5.6, 6.1"
+protocol_v2 = "eval/protocol_v2.toml"
+budget_basis = "estimate; replaced by measured minutes when goal23/arm-costs.md exists"
+over_budget_action = "stop at the next checkpoint, log 'over budget', keep the checkpoint"
+checkpoint_every_steps = 50
+checkpoint_every_min = 5
+dataset_policy = "same dataset_sha256 for a seed-2 confirm; a fresh adapter from the base every night (plan 5.6)"
+
+[defaults.rw]
+base = "Qwen3.5-4B"
+lora_rank = 16
+lora_rank_min = 8
+seed = 7
+lr_schedule = "cosine"
+warmup_ratio = 0.05
+epochs_approx = 2
+hyper_source = "coach [train] (batch_size, grad_accum, max_steps, lora_alpha, max_len, learning_rate via arm_lr)"
+seed2_changes = ["data_order", "lora_init"]
+
+[defaults.asr]
+base = "Qwen3-ASR 1.7B"
+epochs = 2
+grad_accum = 4
+max_steps = 300
+min_steps = 10
+hyper_source = "asrlab.train_lora defaults (lr, rank, TARGET_RE)"
+seed2_changes = ["data_order", "lora_init"]
+
+[arm.R0]
+model = "rewriter"
+name = "baseline, no training: the same 4B with 5 few-shot examples from the user's edits"
+train = false
+seeds = 1
+budget_min = 10
+recipe = { real = "the user's edits for the 5 few-shot examples", synthetic_pct = 0, replay_pct = 0 }
+gate_set = "rw_gate"
+promotable = false
+
+[arm.R1]
+model = "rewriter"
+name = "shared SFT LoRA (try first)"
+train = true
+seeds = 2
+budget_min = 30
+recipe = { real = "coach rows (src=coach) + voice rows (src=voice, from night 2)", synthetic_pct = 0, replay_pct = 0, fix_edit_weight = 2 }
+lora_rank = 16
+hyper_from = "defaults.rw"
+schedule_source = "coach week_schedule.toml (N3-N6) until 27 Nov"
+gate_set = "rw_gate"
+promotable = true
+
+[arm.R2]
+model = "rewriter"
+name = "DPO-Positive, offline experiment"
+train = true
+seeds = 1
+budget_min = 30
+recipe = { real = "pairs filtered by edit distance and embedding similarity", synthetic_pct = 0, replay_pct = 0 }
+lora_rank = 16
+hyper_from = "defaults.rw"
+gate_set = "rw_gate"
+promotable = false
+
+[arm.R3]
+model = "rewriter"
+name = "GRPO probe (verifiable reward: guard pass AND deletion-only fidelity, plus an edit-made term)"
+train = true
+seeds = 1
+budget_min = 120
+recipe = { real = "starts from the SFT champion", synthetic_pct = 0, replay_pct = 0 }
+lora_rank = 16
+hyper_from = "defaults.rw"
+gate_set = "rw_gate"
+promotable = false
+reward_hack_audit = true
+
+[arm.R4]
+model = "rewriter"
+name = "self-distillation with the user's fix edit as privileged feedback"
+train = true
+seeds = 2
+budget_min = 75
+recipe = { real = "the user's fix-button edits (needs 50 or more, coachlab min.sft)", synthetic_pct = 0, replay_pct = 0, min_fix_edits = 50 }
+lora_rank = 16
+hyper_from = "defaults.rw"
+gate_set = "rw_gate"
+promotable = true
+skip_reason_if_short = "SKIPPED: data"
+reward_hack_audit = true
+
+[arm.R5]
+model = "rewriter"
+name = "control vector sweep (no training): LoRA only, scale 0.25/0.5/1.0/1.5, prompt-only"
+train = false
+seeds = 1
+budget_min = 40
+recipe = { real = "contrast pairs from the user's accepted vs formalised rewrites", synthetic_pct = 0, replay_pct = 0 }
+scales = [0.25, 0.5, 1.0, 1.5]
+candidates_counted = 5
+gate_set = "rw_gate"
+promotable = true
+
+[arm.A0]
+model = "asr"
+name = "baseline, no training: small word-list biasing (B3)"
+train = false
+seeds = 1
+budget_min = 10
+recipe = { real = "word list from the user's transcripts", synthetic_pct = 0, replay_pct = 0 }
+gate_set = "asr_gate"
+promotable = false
+
+[arm.A1]
+model = "asr"
+name = "decoder LoRA (try first)"
+train = true
+seeds = 2
+budget_min = 25
+recipe = { real = "the user's labelled speech (fix transcripts gold; vote-passed pseudo-labels, training only)", synthetic_pct = 0, replay_pct = 0, first_arm_minutes = "15-20" }
+hyper_from = "defaults.asr"
+target = "decoder"
+gate_set = "asr_gate"
+promotable = true
+
+[arm.A2]
+model = "asr"
+name = "C-pool control: A1 recipe on generic same-domain public speech, matched size"
+train = true
+seeds = 1
+budget_min = 25
+recipe = { real = "generic same-domain public speech without the user's voice, matched size to A1", synthetic_pct = 0, replay_pct = 0 }
+hyper_from = "defaults.asr"
+target = "decoder"
+gate_set = "asr_gate"
+promotable = false
+id_note = "the plan names this arm 'C-pool' and gives no A-number; A2 is assigned here (lead: confirm)"
+
+[arm.A3]
+model = "asr"
+name = "encoder (audio tower) + decoder LoRA"
+train = true
+seeds = 2
+budget_min = 25
+recipe = { real = "same as A1", synthetic_pct = 0, replay_pct = 0 }
+hyper_from = "defaults.asr"
+target = "encoder+decoder"
+gate_set = "asr_gate"
+promotable = true
+
+[arm.S0]
+model = "asr"
+name = "real-only control for synthetic arms, same optimizer steps"
+train = true
+seeds = 1
+budget_min = 25
+recipe = { real = "A1 recipe", synthetic_pct = 0, replay_pct = 0 }
+hyper_from = "defaults.asr"
+same_steps_as = "S25"
+gate_set = "asr_gate"
+promotable = false
+
+[arm.S25]
+model = "asr"
+name = "A1 recipe + synthetic audio, 25% of training minutes"
+train = true
+seeds = 2
+budget_min = 25
+recipe = { real = "A1 recipe", synthetic_pct = 25, replay_pct = 0, engines_min = 2, text = "the user's real transcripts only", dual_asr_filter = true }
+hyper_from = "defaults.asr"
+gate_set = "asr_gate"
+promotable = true
+
+[arm.S50]
+model = "asr"
+name = "A1 recipe + synthetic audio, 50% of training minutes"
+train = true
+seeds = 2
+budget_min = 25
+recipe = { real = "A1 recipe", synthetic_pct = 50, replay_pct = 0, engines_min = 2, text = "the user's real transcripts only", dual_asr_filter = true }
+hyper_from = "defaults.asr"
+gate_set = "asr_gate"
+promotable = true
+
+[arm.S75]
+model = "asr"
+name = "A1 recipe + synthetic audio, 75% of training minutes"
+train = true
+seeds = 2
+budget_min = 25
+recipe = { real = "A1 recipe", synthetic_pct = 75, replay_pct = 0, engines_min = 2, text = "the user's real transcripts only", dual_asr_filter = true }
+hyper_from = "defaults.asr"
+gate_set = "asr_gate"
+promotable = true
+
+[arm.P0]
+model = "asr"
+name = "replay control, 0% general replay"
+train = true
+seeds = 1
+budget_min = 25
+recipe = { real = "A1 recipe", synthetic_pct = 0, replay_pct = 0 }
+hyper_from = "defaults.asr"
+gate_set = "asr_gate"
+promotable = false
+
+[arm.P10]
+model = "asr"
+name = "A1 recipe + 10% general replay"
+train = true
+seeds = 2
+budget_min = 25
+recipe = { real = "A1 recipe", synthetic_pct = 0, replay_pct = 10, replay_source = "train splits of earnings22, voxpopuli" }
+hyper_from = "defaults.asr"
+gate_set = "asr_gate"
+promotable = true
+forgetting_veto = true
+
+[arm.P25]
+model = "asr"
+name = "A1 recipe + 25% general replay"
+train = true
+seeds = 2
+budget_min = 25
+recipe = { real = "A1 recipe", synthetic_pct = 0, replay_pct = 25, replay_source = "train splits of earnings22, voxpopuli" }
+hyper_from = "defaults.asr"
+gate_set = "asr_gate"
+promotable = true
+forgetting_veto = true
+
+[arm.T0]
+model = "tts"
+name = "baseline: best of 10 random references"
+train = false
+seeds = 1
+budget_min = 20
+recipe = { real = "10 random reference clips", synthetic_pct = 0, replay_pct = 0 }
+gate_set = "tts_ab"
+promotable = false
+
+[arm.T1]
+model = "tts"
+name = "reference search: 10-25 s candidates from the user's clean speech, SNR 20 dB or more, no clipping"
+train = false
+seeds = 1
+budget_min = 30
+recipe = { real = "the user's clean speech", synthetic_pct = 0, replay_pct = 0 }
+select_model = "ECAPA"
+gate_set = "tts_ab"
+promotable = true

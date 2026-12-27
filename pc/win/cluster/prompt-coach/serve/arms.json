@@ -1,0 +1,9 @@
+{
+    "explore_rate":  0.0,
+    "champion":  {
+                     "name":  "base",
+                     "lora":  null
+                 },
+    "challenger":  null,
+    "upstream":  "http://127.0.0.1:8087"
+}

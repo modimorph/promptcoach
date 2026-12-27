@@ -1,0 +1,140 @@
+{
+ "briefs": {
+  "V1": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V2": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V3a": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V5": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V11a": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V6-1": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-23T09:15"
+  },
+  "V6-2": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-23T12:00"
+  },
+  "V3b-1": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-23T14:45",
+   "needs_push": false
+  },
+  "V3b-2a": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-24T09:15",
+   "needs_push": false
+  },
+  "V3b-2b": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-24T12:00",
+   "needs_push": false
+  },
+  "V7a": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-24T14:45"
+  },
+  "V9": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-25T09:15"
+  },
+  "V8a": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-25T12:00",
+   "needs_push": false
+  },
+  "V3b-2c": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-25T14:45",
+   "needs_push": false
+  },
+  "V7b": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-26T09:15",
+   "needs_push": true
+  },
+  "V8b": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-26T12:00",
+   "needs_push": true
+  },
+  "V6": {
+   "status": "parked",
+   "tries": 2,
+   "last_fail": [
+    "bash -c 'cd ~/cluster/prompt-coach/lab && python3 -m pytest -q'"
+   ]
+  },
+  "V12": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-27T12:00",
+   "needs_push": true
+  },
+  "V11b": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-27T14:45",
+   "needs_push": true
+  },
+  "V7c": {
+   "status": "done",
+   "tries": 2,
+   "last_fail": [
+    "python3 -m pytest asr -q"
+   ],
+   "done_at": "2026-11-28T14:45",
+   "needs_push": true
+  },
+  "V6b": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-29T09:15",
+   "needs_push": true
+  },
+  "V10": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-29T12:36",
+   "needs_push": true
+  }
+ },
+ "daily": {
+  "2026-11-23": 3,
+  "2026-11-24": 3,
+  "2026-11-25": 3,
+  "2026-11-26": 3,
+  "2026-11-27": 3,
+  "2026-11-28": 2,
+  "2026-11-29": 2
+ }
+}

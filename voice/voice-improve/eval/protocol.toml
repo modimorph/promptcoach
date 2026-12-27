@@ -1,0 +1,223 @@
+
+[meta]
+version = "v1.0"
+written = "2026-11-21T22:39+03:00"
+plan = "research/voice-live/PLAN-voice-improve.md (rev 21 Nov 22:27)"
+
+[bootstrap]
+kind = "paired_block"
+block = "session_id"
+resamples = 4000
+seed = 20261122
+alpha = 0.05
+percentile = "sorted[floor(a/2*m)], sorted[ceil((1-a/2)*m)-1]"
+
+[mde]
+rule = "max(abs(aa_gap), ci_half_width)"
+aa_required = true
+
+[textnorm]
+module = "asrlab/textnorm.py"
+sha256 = "ead827c4e3e6d4fe336cd4fae3ccd36dea9c0813405a8f9eefb60048fa1b39c7"
+align_sha256 = "40c8a934c4fb9924e03bdf5f21d8c8cfaeacfa5ada31140fcd75307408609ead"
+
+[sets]
+salt = "vi-20261121-b291760555d1efdc"
+bucket = "int(sha256(salt + ':' + item_id).hexdigest()[:8], 16) / 2**32"
+gate_never_opens_locked = true
+locked_open_only_by = "eval/final.py"
+locked_open_date = "2026-11-30"
+locked_dirs = ["eval/locked"]
+
+[sets.l_rw]
+source = "~/cluster/voice-live/stream/rw_evalset.jsonl"
+source_items = 175
+split = "session"
+rule = "a session with bucket(session_id) < session_bucket_lt is locked wholly; every other session forms the rewriter gate set"
+session_bucket_lt = 0.34
+late_fill = "voice-live utterances of 2026-11-27 and 2026-11-28 with bucket < 0.30"
+late_bucket_lt = 0.30
+late_days = ["2026-11-27", "2026-11-28"]
+
+[sets.l_asr]
+source = "asrlab dictation gold"
+rule = "items with bucket < 0.30 are locked"
+bucket_lt = 0.30
+late_fill = "voice-live utterances of 2026-11-27 and 2026-11-28 with bucket < 0.30, verified by the user on 2026-11-29"
+late_bucket_lt = 0.30
+late_days = ["2026-11-27", "2026-11-28"]
+min_words_now = 300
+min_words_day7 = 1000
+
+[sets.l_tts]
+texts = 20
+real_clips = 6
+clip_min_seconds = 5.0
+clips_never_refs = true
+gate_real_clips = 10
+
+[rewriter]
+primary = "ab_winrate"
+primary_text = "the user's blind A/B win rate, challenger vs champion, PPI (coachlab.evidence.ppi_mean); origin hidden, order random"
+min_items = 30
+min_blocks = 5
+pass_lb_gt = 0.5
+aa_primary_key = "ab_winrate"
+aa_primary_required = false
+mde_use_ci_half = true
+vote_map = { chall = 1.0, champ = 0.0, same = 0.5 }
+
+[[rewriter.veto]]
+name = "guard_fail_rate"
+kind = "not_above_champion"
+key = "guard_fail_rate"
+tol = 0.0
+
+[[rewriter.veto]]
+name = "fidelity_violation_rate"
+kind = "not_above_champion"
+key = "fidelity_violation_rate"
+tol = 0.0
+
+[[rewriter.veto]]
+name = "formal_words"
+kind = "max"
+key = "formal_words"
+limit = 0
+
+[[rewriter.veto]]
+name = "compute_p90_ms"
+kind = "max"
+key = "compute_p90_ms"
+limit = 260
+
+[[rewriter.veto]]
+name = "replay_guard_fail_rate"
+kind = "not_above_champion"
+key = "replay_guard_fail_rate"
+tol = 0.0
+
+[[rewriter.veto]]
+name = "replay_fidelity_violation_rate"
+kind = "not_above_champion"
+key = "replay_fidelity_violation_rate"
+tol = 0.0
+
+[[rewriter.veto]]
+name = "coach_gate"
+kind = "true"
+key = "coach_gate_pass"
+
+[[rewriter.veto]]
+name = "judge_meaning_kept"
+kind = "min"
+key = "judge_meaning_kept"
+limit = 0.97
+
+[rewriter.rollback]
+window_utts = 100
+fallback_rate_rise_gt = 0.05
+server_p90_ms_gt = 300
+errors_n = 3
+errors_window_s = 60
+rates_checked_at_n = 100
+action = "roll back to the previous champion, send one Telegram line"
+
+[rewriter.final]
+pass_lb_gt = 0.5
+min_items = 30
+
+[asr]
+primary = "wer_rel"
+primary_text = "normalised WER relative change, challenger vs champion, on the user's gate held-out; paired block bootstrap by session"
+min_blocks = 5
+pass_rule = "CI upper bound < 0 (CI excludes 0 on the gain side) AND -rel > MDE"
+aa_primary_key = "wer_rel"
+aa_primary_required = true
+mde_use_ci_half = true
+
+[[asr.veto]]
+name = "noreg_earnings22"
+kind = "not_above_champion"
+key = "wer_noreg_earnings22"
+tol = 0.005
+
+[[asr.veto]]
+name = "noreg_voxpopuli"
+kind = "not_above_champion"
+key = "wer_noreg_voxpopuli"
+tol = 0.005
+
+[[asr.veto]]
+name = "dictation_gold"
+kind = "not_above_champion"
+key = "wer_dictation_gold"
+tol = 0.005
+
+[[asr.veto]]
+name = "rtf_4090"
+kind = "ratio_not_above_champion"
+key = "rtf"
+tol = 0.10
+
+[asr.final]
+same_as_nightly = true
+report_late_part_separately = true
+
+[asr.c_pool]
+rule = "a gain the C-pool control also gets is labelled 'domain, not personal' on the board"
+
+[y8]
+n_recordings = 10
+engines = ["apple_speechtranscriber", "pc_qwen3_asr"]
+wer_max_worse = 0.005
+median_lag_max_worse_ms = 100
+p90_lag_max_worse_ms = 200
+percentile = "nearest_rank"
+rerun = "after each ASR promotion"
+
+[tts]
+primary = "pick_rate"
+primary_text = "the user's blind pick rate, new voice vs champion voice"
+n_pairs = 10
+pass_k_min = 7
+aa_primary_key = "pick_rate"
+aa_primary_required = false
+mde_use_ci_half = false
+
+[[tts.veto]]
+name = "sim2_not_lower"
+kind = "bootstrap_not_lower"
+key = "sim2_clips"
+min_items = 10
+rule = "reject if the 95% CI upper bound of (challenger - champion) is below 0"
+
+[[tts.veto]]
+name = "latinx"
+kind = "latinx"
+wer_key = "tts_wer"
+sim_key = "sim2_mean"
+max_wer = 0.20
+min_sim = 0.5
+
+[[tts.veto]]
+name = "tts_wer"
+kind = "not_above_champion"
+key = "tts_wer"
+tol = 0.0
+
+[[tts.veto]]
+name = "first_audio_p90_ms"
+kind = "not_above_champion"
+key = "first_audio_p90_ms"
+tol = 10.0
+
+[tts.final]
+n_pairs = 20
+pass_k_min = 15
+
+[tts.mos_proxy]
+counts_after_ratings = 30
+
+[ledger]
+fields = ["dataset_sha256", "grader_version", "protocol_sha256", "metric_deltas", "decision", "failing"]

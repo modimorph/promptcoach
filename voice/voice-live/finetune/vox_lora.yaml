@@ -1,0 +1,22 @@
+pretrained_path: __MODEL_DIR__
+train_manifest: /mnt/c/cluster/ft/data/train.jsonl
+val_manifest: /mnt/c/cluster/ft/data/val.jsonl
+sample_rate: 16000
+out_sample_rate: 48000
+batch_size: 4
+grad_accum_steps: 4
+num_workers: 2
+preprocessing_num_workers: 4
+num_iters: 600
+max_steps: 600
+learning_rate: 0.0001
+weight_decay: 0.01
+warmup_steps: 50
+max_batch_tokens: 8192
+log_interval: 10
+valid_interval: 100
+save_interval: 100
+save_path: /mnt/c/cluster/ft/ckpt/lora
+tensorboard: /mnt/c/cluster/ft/logs
+lambdas: {loss/diff: 1.0, loss/stop: 1.0}
+lora: {enable_lm: true, enable_dit: true, enable_proj: false, r: 32, alpha: 32, dropout: 0.0}

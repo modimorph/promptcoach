@@ -1,0 +1,195 @@
+
+[meta]
+plan = "research/voice-live/PLAN-voice-improve.md 6.1"
+week = "2026-11-22..2026-11-29"
+locked_sets_scored = "2026-11-30 09:00 (eval/final.py, once)"
+
+[priority]
+drop_order = ["optional", "scheduled", "confirm"]
+never_dropped = ["nightly_candidate"]
+dropped_arm_verdict = "SKIPPED: time"
+dropped_arm_moves_to = "next free night"
+
+[skip_reasons]
+data = "SKIPPED: data"
+time = "SKIPPED: time"
+y9 = "SKIPPED: Y9"
+live_use = "ABORTED: live use"
+
+[slots]
+voice_extras = "18:00-19:00"
+rewriter = "19:00-21:30"
+asr = "21:30-23:30"
+wrap = "23:30-23:50"
+overrun = "23:50-02:00"
+from_n7_block = "18:00-21:30 is one block (coach week ended); needs the reservation change applied by the lead"
+
+[[night]]
+id = "N1"
+date = "2026-11-22"
+busiest = "about 55 of 60"
+voice_promotion = false
+[[night.job]]
+slot = "voice_extras"
+what = "day-0 baselines (D0.4), rewriter A/A, TTS A/A, cheap baselines"
+arms = ["R0", "T0"]
+kind = "scheduled"
+[[night.job]]
+slot = "rewriter"
+what = "coach N3, untouched"
+arms = []
+kind = "log_only"
+[[night.job]]
+slot = "asr"
+what = "coach ASR, untouched"
+arms = []
+kind = "log_only"
+
+[[night]]
+id = "N2"
+date = "2026-11-23"
+busiest = "about 60 of 120"
+voice_promotion = false
+[[night.job]]
+slot = "voice_extras"
+what = "ASR A/A (A1, 2 seeds), A0 word list, replay-shadow dry run (about 45)"
+arms = ["A0", "A1"]
+kind = "scheduled"
+[[night.job]]
+slot = "rewriter"
+what = "coach N4 + voice rows; voice side log-only (promote_enabled = false until V3b-2)"
+arms = ["R1"]
+kind = "nightly_candidate"
+[[night.job]]
+slot = "asr"
+what = "A1 (real-only, voice source) + A3 + C-pool (about 60)"
+arms = ["A1", "A3", "A2"]
+kind = "scheduled"
+
+[[night]]
+id = "N3"
+date = "2026-11-24"
+busiest = "about 50 of 60"
+voice_promotion = true
+[[night.job]]
+slot = "voice_extras"
+what = "R5 vector sweep + A/B sheet + replay-shadow (about 50)"
+arms = ["R5"]
+kind = "scheduled"
+[[night.job]]
+slot = "rewriter"
+what = "coach N5 + voice rows"
+arms = ["R1"]
+kind = "nightly_candidate"
+[[night.job]]
+slot = "asr"
+what = "A1 + dose 25% + dose 50% + P10 (about 55)"
+arms = ["A1", "P10"]
+dose_points_pct = [25, 50]
+kind = "scheduled"
+
+[[night]]
+id = "N4"
+date = "2026-11-25"
+busiest = "about 100 of 120"
+voice_promotion = true
+[[night.job]]
+slot = "voice_extras"
+what = "replay-shadow; T4 feasibility (CPU)"
+arms = ["T1"]
+kind = "optional"
+[[night.job]]
+slot = "rewriter"
+what = "coach N6"
+arms = ["R1"]
+kind = "nightly_candidate"
+[[night.job]]
+slot = "asr"
+what = "A1 + S0, S25, S50, S75 (needs V11b; Y9: whisper-large-v3 from the WSL cache; about 100)"
+arms = ["A1", "S0", "S25", "S50", "S75"]
+kind = "scheduled"
+skip_if = "y9"
+
+[[night]]
+id = "N5"
+date = "2026-11-26"
+busiest = "about 55 of 120"
+voice_promotion = true
+[[night.job]]
+slot = "voice_extras"
+what = "replay-shadow; confirms for candidates from N3-N4 (about 25)"
+arms = []
+kind = "confirm"
+[[night.job]]
+slot = "rewriter"
+what = "coach arm per its schedule"
+arms = ["R1"]
+kind = "nightly_candidate"
+[[night.job]]
+slot = "asr"
+what = "A1 with the best mix + P25 + confirm (about 55)"
+arms = ["A1", "P25"]
+kind = "scheduled"
+
+[[night]]
+id = "N6"
+date = "2026-11-27"
+busiest = "about 50 of 120"
+voice_promotion = true
+[[night.job]]
+slot = "voice_extras"
+what = "confirms; spare (about 25)"
+arms = []
+kind = "confirm"
+[[night.job]]
+slot = "rewriter"
+what = "coach's last night (check week_schedule.toml)"
+arms = ["R1"]
+kind = "nightly_candidate"
+[[night.job]]
+slot = "asr"
+what = "A1 + dose 100% point + confirm (about 50)"
+arms = ["A1"]
+dose_points_pct = [100]
+kind = "scheduled"
+
+[[night]]
+id = "N7"
+date = "2026-11-28"
+busiest = "about 105 of 210"
+voice_promotion = true
+block = "18:00-21:30"
+[[night.job]]
+slot = "block"
+what = "SFT nightly (30) + R4 seed 1 (75) = 105 of 210"
+arms = ["R1", "R4"]
+kind = "scheduled"
+skip_if = "data"
+[[night.job]]
+slot = "asr"
+what = "A1 + confirm of the best synthetic arm (about 40)"
+arms = ["A1"]
+kind = "confirm"
+
+[[night]]
+id = "N8"
+date = "2026-11-29"
+busiest = "about 195 of 210"
+voice_promotion = true
+block = "18:00-21:30"
+[[night.job]]
+slot = "block"
+what = "SFT nightly (30) + R4 seed 2 confirm (75) + R3 GRPO probe (90) = 195 of 210"
+arms = ["R1", "R4", "R3"]
+kind = "scheduled"
+skip_if = "data"
+[[night.job]]
+slot = "asr"
+what = "A1 final + confirms, no new arm type (about 60)"
+arms = ["A1"]
+kind = "confirm"
+
+[slips]
+R3 = "probe only on 29 Nov, never promoted in week 1; the formal arm moves to week 2"
+R4 = "runs only with 50 or more fix edits by 28 Nov, else SKIPPED: data and moves to week 2"
+coach_week_past_27_nov = "N7 and N8 lose the free block; R4 and R3 move to week 2"

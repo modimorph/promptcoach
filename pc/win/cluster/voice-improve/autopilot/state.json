@@ -1,0 +1,38 @@
+{
+ "briefs": {
+  "V1": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V2": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V3a": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V5": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V11a": {
+   "status": "done",
+   "tries": 0,
+   "note": "built before the autopilot (build status in PLAN-voice-improve.md)"
+  },
+  "V6-1": {
+   "status": "done",
+   "tries": 1,
+   "done_at": "2026-11-23T09:15",
+   "needs_push": true
+  }
+ },
+ "daily": {
+  "2026-11-23": 1
+ }
+}

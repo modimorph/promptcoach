@@ -1,0 +1,56 @@
+{
+ "id": "lora-p00000-202611192000-q06-sft-fd828a",
+ "arm": "sft",
+ "adapter": "/home/user/coach/adapters/p00000-202611192000-q06/sft/adapter",
+ "base_model": "/home/user/coach/base/qwen3-0.6b",
+ "backend": "unsloth",
+ "init_adapter": null,
+ "rows": 529,
+ "steps_planned": 67,
+ "steps_done": 67,
+ "train_loss": 0.44548345323818833,
+ "sec": 25.6,
+ "ref_check": "not logged",
+ "lr": 0.0001,
+ "stopped_by_deadline": false,
+ "addresses": [],
+ "log_tail": [
+  {
+   "loss": 0.39897499084472654,
+   "grad_norm": 0.8727891445159912,
+   "learning_rate": 1.8825509907063327e-05,
+   "epoch": 1.4776119402985075,
+   "step": 50
+  },
+  {
+   "loss": 0.3988826751708984,
+   "grad_norm": 1.0110753774642944,
+   "learning_rate": 1.0143374638853891e-05,
+   "epoch": 1.626865671641791,
+   "step": 55
+  },
+  {
+   "loss": 0.4083701610565186,
+   "grad_norm": 0.9210325479507446,
+   "learning_rate": 3.9261894064796135e-06,
+   "epoch": 1.7761194029850746,
+   "step": 60
+  },
+  {
+   "loss": 0.34183597564697266,
+   "grad_norm": 0.9075531363487244,
+   "learning_rate": 5.584586887435739e-07,
+   "epoch": 1.9253731343283582,
+   "step": 65
+  },
+  {
+   "train_runtime": 24.9549,
+   "train_samples_per_second": 42.957,
+   "train_steps_per_second": 2.685,
+   "total_flos": 615252295680000.0,
+   "train_loss": 0.44548345323818833,
+   "epoch": 1.9850746268656716,
+   "step": 67
+  }
+ ]
+}

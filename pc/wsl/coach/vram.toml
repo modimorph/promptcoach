@@ -1,0 +1,3 @@
+[train]
+batch_size = 2
+grad_accum = 8

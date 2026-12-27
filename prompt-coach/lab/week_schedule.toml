@@ -1,0 +1,126 @@
+
+[week]
+start = "2026-11-20"
+end = "2026-11-27"
+tz = "Europe/Istanbul"
+
+[min]
+sft = 50
+kto = 40
+kto_each_class = 10
+dpo = 30
+dpo_post_edit = 15
+rl_heldout = 30
+
+[[night]]
+date = "2026-11-20"
+id = "N1"
+arm = "sft"
+fallback = []
+init = "base"
+hypothesis = "H-N1: SFT refresh (defaults) on the 4B beats base on the user's A/B labels with a lower meaning-guard fail rate"
+
+[[night]]
+date = "2026-11-21"
+id = "N2"
+arm = "sft"
+fallback = []
+init = "base"
+train = { lr = 5e-5, max_steps = 150 }
+hypothesis = "H-N2: half learning rate keeps more items (keep_items up vs N1) with no loss on A/B labels"
+
+[[night]]
+date = "2026-11-22"
+id = "N3"
+arm = "sft"
+fallback = []
+init = "base"
+train = { lora_r = 32, lora_alpha = 64 }
+hypothesis = "H-N3: rank 32 learns more of the rewrite style than rank 16 (A/B and judge win up) at the same guard rate"
+
+[[night]]
+date = "2026-11-23"
+id = "N4"
+arm = "sft"
+fallback = []
+init = "base"
+train = { lr = 2e-4 }
+hypothesis = "H-N4: double learning rate: more change per rewrite; expect a higher guard fail rate (tests the upper LR bound)"
+
+[[night]]
+date = "2026-11-24"
+id = "N5"
+arm = "kto"
+fallback = ["dpo", "sft"]
+init = "champion_or_sft"
+train = { lr = 5e-6 }
+hypothesis = "H-N5: KTO (lr 5e-6, TRL KTO docs range) on approve/deny of 20-21 Nov raises held-out approval AUC over the champion"
+fallback_train = {}
+fallback_hypothesis = "fallback: RL minimums not met; SFT at defaults on 4 days more data (replication of N1 with more rows)"
+
+[[night]]
+date = "2026-11-25"
+id = "N6"
+arm = "dpo"
+fallback = ["kto", "sft"]
+init = "champion_or_sft"
+hypothesis = "H-N6: DPO on post-edit pairs lowers the edit rate and passes the approval gate"
+fallback_train = {}
+fallback_hypothesis = "fallback: RL minimums not met; SFT at defaults"
+
+[[night]]
+date = "2026-11-26"
+id = "N7"
+arm = "sft"
+fallback = []
+init = "base"
+train = {}
+hypothesis = "H-N7: SFT on the whole week with the best N1-N4 setting beats the week's champion"
+
+[day_rules]
+never = "18:30-08:30"
+stop_by = "18:00"
+port = 8083
+url = "http://100.100.0.10:8083"
+own_mb = 3600
+requests = 12
+bench_reps = 5
+log = 'C:\cluster\logs\coach-lab.log'
+
+[[day]]
+date = "2026-11-21"
+id = "D1"
+arms = ["base", "plain", "nocache", "nographs", "nofa"]
+hypothesis = "CUDA graphs and flash-attn each cut ms/token on batch-1 decode (chipcast: graphs 4.81 vs eager 10.3 ms/token)"
+
+[[day]]
+date = "2026-11-22"
+id = "D2"
+arms = ["base", "ngram-simple", "ngram-mod", "mtp"]
+hypothesis = "n-gram speculation gives 1.4-2.0x at acceptance 0.4-0.6 on rewrites (high copy share); MTP may lack tensors"
+
+[[day]]
+date = "2026-11-23"
+id = "D3"
+arms = ["base", "lora-1", "lora-swap-a", "lora-swap-b", "merged"]
+hypothesis = "Unmerged rank-16 LoRA costs about +32% ms/token (chipcast); merged costs about 0"
+
+[[day]]
+date = "2026-11-24"
+id = "D4"
+arms = ["quant:Q8_0", "quant:Q6_K", "quant:Q5_K_M", "quant:Q4_K_M", "quant:IQ4_XS", "quant:Q4_K_M+out-q4_K"]
+hypothesis = "Decode is bandwidth-bound: ms/token falls with bytes per weight; Q4_K output tensor (K3) gives 6-10%"
+
+[[day]]
+date = "2026-11-25"
+id = "D5"
+arms = ["base", "nofusion", "ngram-simple", "ngram-simple-nographs"]
+hypothesis = "K1 premise: existing CUDA fusions + graphs already remove most launch cost; K5: n-gram verify steps gain from CUDA graphs"
+
+[[day]]
+date = "2026-11-26"
+id = "D6"
+arms = ["base", "combo"]
+combo_flags = "--spec-type ngram-simple"
+combo_model = "Q4_K_M"
+hypothesis = "The best measured flags stacked (combo) beat base by the product of their single gains within 15%"

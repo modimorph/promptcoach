@@ -1,0 +1,48 @@
+
+GATE_TEXTS = [
+    "Hi everyone, thanks for joining today. I'd like to walk you through what we shipped this week, where we're blocked, and what I need from the team before Friday.",
+    "Quick update on the rewrite tool: it now runs in Chrome and in the terminal, and the nightly training starts at seven. I'll share the first results on Monday.",
+    "I see your point, but I'd rather test both options first. Let's run them side by side tomorrow and decide based on the numbers.",
+    "The budget review moved to Thursday afternoon, so please send your updated forecasts by Wednesday evening.",
+    "We reduced the response time from four hundred milliseconds to about two hundred and sixty, which is good, but not enough yet.",
+    "Could you share the slides before the meeting? I would like to read them once and prepare two or three questions.",
+    "Last quarter we closed twelve new accounts, and eight of them came from referrals, which tells us something important.",
+    "I'm not sure the current plan is realistic. We have three engineers, five open issues, and only two weeks left.",
+    "Thank you for the quick turnaround. The customer was happy, and they asked whether we can repeat this next month.",
+    "Let me summarize the decision: we keep the current vendor, we renegotiate the price, and we review again in March.",
+    "The new onboarding flow takes about six minutes instead of fifteen, and the completion rate went up by nine percent.",
+    "Please don't forget that the office is closed on Friday, so all deliveries need to arrive by Thursday noon.",
+    "I think we should start with a small pilot in one region, measure the result for a month, and then decide about the rest.",
+    "There was a short outage this morning between nine and nine twenty. The cause was a configuration change, and it is fixed now.",
+    "If the numbers look good on Monday, I will ask for approval to hire one more person for the support team.",
+    "Sorry, I missed the last part. Could you repeat the deadline and tell me who owns the final review?",
+    "Our biggest risk is not the technology, it is the schedule. Every small delay pushes the launch back by a full week.",
+    "Great, then we agree. I will write the summary tonight, and you can add your comments tomorrow morning.",
+    "The survey shows that seventy percent of the users prefer short messages, and almost nobody reads the long ones.",
+    "Before we go on, let me check that everyone has the latest document, because the old version still has the wrong dates.",
+]
+
+LOCKED_TEXTS = [
+    "Good morning. Today I want to explain why we changed the plan, what it costs, and what we expect to get back.",
+    "The audit found two small problems and one serious one, and we already have a person working on each of them.",
+    "I would like to propose a different approach: fewer features, a faster release, and a clear way to collect feedback.",
+    "We spoke with fourteen customers last week, and nine of them said that the setup process is still too complicated.",
+    "Please review the contract carefully, especially the sections about payment terms and the cancellation period.",
+    "It is a good result, but let's be careful. One month of data is not enough to say that the trend will continue.",
+    "The server migration is scheduled for Saturday night. We expect about forty minutes of downtime, and we will notify users in advance.",
+    "Thanks for your patience. I checked the report again, and the second table has a small error that changes the total.",
+    "My suggestion is simple: we write down the three most important goals, and we say no to everything else this quarter.",
+    "Can we move the call to half past four? I have another meeting that might take a little longer than planned.",
+    "The training finished earlier than expected, and the first test shows a clear improvement on short sentences.",
+    "I'm worried about the handover. If the documentation is not ready by Tuesday, the new team will lose at least a week.",
+    "Our competitor lowered their price by fifteen percent, but our customers stay with us because of the support quality.",
+    "Let's keep the meeting short today. I only need a decision on the date, the budget, and the person responsible.",
+    "We launched the beta version to two hundred users, and so far we received sixty comments, mostly positive.",
+    "Could you please confirm that the invoice was sent to the correct address? The client says they have not received anything.",
+    "I read your proposal twice. The idea is strong, but the timeline looks too optimistic, and the cost is missing.",
+    "The weather forecast looks bad for Friday, so we should move the team event to the following week.",
+    "In the next release we will fix the login problem, improve the search, and remove the old settings page.",
+    "Thank you all for the hard work this year. It was not easy, but we reached almost every goal we set in January.",
+]
+
+assert len(GATE_TEXTS) == 20 and len(LOCKED_TEXTS) == 20 and not set(GATE_TEXTS) & set(LOCKED_TEXTS)

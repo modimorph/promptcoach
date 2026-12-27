@@ -1,0 +1,43 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Label 20</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0f12;--fg:#e6e6e6;--mut:#8a8f98;--card:#171920;--acc:#4ade80;--red:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:24px 16px;max-width:860px;margin:auto}
+h1{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}a{color:#60a5fa}
+.c{background:var(--card);border-radius:12px;padding:14px 16px;margin:12px 0}.raw{color:var(--mut)}.adv{font-size:20px;margin:4px 0}.fb{color:#fbbf24;font-size:13px}
+button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #2b2e3a;background:#20232d;color:var(--fg);cursor:pointer;margin:4px 4px 0 0}
+button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}button.nx{background:var(--acc);color:#04210f;font-weight:700}
+kbd{font-size:12px;color:var(--mut);margin-left:4px}.m{color:var(--mut);font-size:13px}code{background:#20232d;padding:2px 6px;border-radius:6px}
+.bar{height:6px;background:#262833;border-radius:3px;overflow:hidden;margin:8px 0}.bar>div{height:100%;background:var(--acc)}
+</style>
+<h1>Label 20 <a href="#" id=back style="font-size:13px;text-transform:none;letter-spacing:0">back to practice</a></h1>
+<div class=m id=cnt>loading...</div><div class=bar><div id=prog style="width:0"></div></div>
+<div id=card></div>
+<h1 style="margin-top:28px">Other label jobs</h1>
+<div class=c><b>Blind A/B (rewriter gate items)</b><div id=ab class=m>loading...</div></div>
+<div class=c><b>Verify ASR transcripts</b><div class=m>In a terminal: <code id=vcmd></code></div></div>
+<script>
+const K=new URLSearchParams(location.search).get('k');const q=p=>p+'?k='+K;
+document.getElementById('back').href=q('/');
+const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const KINDS=[['good','Good'],['bad','Bad'],['fix_text','Fix text'],['fix_transcript','Fix transcript'],['voice_bad','Voice bad']];
+let L=[],i=0,done=0,marks={},aud=null;
+async function post(it,kind,text){const r=await fetch(q('/api/signal')+'&session='+encodeURIComponent(it.session)+'&pid='+it.pid+'&kind='+kind,{method:'POST',body:JSON.stringify({text:text||''})});return r.ok}
+function play(it){if(aud)aud.pause();if(it.start_s==null)return;aud=new Audio(q('/s/'+it.session+'/mic.wav'));aud.currentTime=Math.max(0,it.start_s-0.2);
+ aud.ontimeupdate=()=>{if(aud.currentTime>=it.end_s+0.2)aud.pause()};aud.play().catch(()=>{})}
+function show(){const bar=document.getElementById('prog');bar.style.width=(100*i/Math.max(1,L.length))+'%';
+ document.getElementById('cnt').textContent=L.length?(i<L.length?`${i+1} of ${L.length}, ${done} labels saved`:`Done: ${done} labels saved`):'Nothing to label (all recent utterances are labelled).';
+ const c=document.getElementById('card');if(i>=L.length){c.innerHTML='';return}
+ const it=L[i];marks={};
+ c.innerHTML=`<div class=c><div class=raw>${esc(it.raw)}</div><div class=adv>${esc(it.spoken)||'...'}</div>${it.fallback?'<div class=fb>fallback: your cleaned words were spoken</div>':''}
+ <div style="margin-top:8px"><button id=pl>Play my voice</button>${KINDS.map((k,n)=>`<button data-k=${k[0]}>${k[1]}<kbd>${n+1}</kbd></button>`).join('')}<button class=nx id=nx>Next<kbd>Enter</kbd></button></div></div>`;
+ document.getElementById('pl').onclick=()=>play(it);document.getElementById('nx').onclick=next;
+ c.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>tap(b));play(it)}
+async function tap(b){const it=L[i],k=b.dataset.k;let t='';
+ if(k==='fix_text'||k==='fix_transcript'){t=prompt(k==='fix_text'?'What should the fluent text have been?':'What did you really say?',k==='fix_text'?it.spoken:it.raw);if(!t||!t.trim())return}
+ if(await post(it,k,t)){if(!marks[k]){marks[k]=1;done++}b.classList.add('on');document.getElementById('cnt').textContent=`${i+1} of ${L.length}, ${done} labels saved`}}
+function next(){if(aud)aud.pause();i++;show()}
+document.addEventListener('keydown',e=>{if(i>=L.length||e.metaKey||e.ctrlKey)return;const n=parseInt(e.key,10);
+ if(n>=1&&n<=5){const b=document.querySelector(`button[data-k=${KINDS[n-1][0]}]`);b&&tap(b)}else if(e.key==='Enter'){next()}});
+fetch(q('/api/label20')).then(r=>r.json()).then(j=>{L=j.items;document.getElementById('vcmd').textContent=j.asr_verify;show()});
+fetch(q('/api/ab')).then(r=>r.json()).then(l=>{document.getElementById('ab').innerHTML=l.length?l.map(s=>`<div><a href="${q('/ab/'+s.id)}">${esc(s.id)}</a> ${s.labelled?`labelled ${s.labelled} of ${s.items}`:`${s.items} items, open`}</div>`).join(''):'No sheets yet.'});
+</script>

@@ -1,0 +1,429 @@
+{
+ "audio_root": "C:/models/asr/eval (WSL /mnt/c/models/asr/eval)",
+ "grader": "v2.0",
+ "items": [
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/0748cedf-6ae0-47b0-99c0-026229fa73ea.wav",
+   "block": "20090203-0900-PLENARY-14-en",
+   "dur": 6.66,
+   "id": "20090203-0900-PLENARY-14-en_20090203-22:23:52_1",
+   "ref": "The recommendations of the European Parliament and numerous other institutional organizations have been completely ignored."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/d327fa15-c321-4435-8c95-57a2720e8c96.wav",
+   "block": "20090218-0900-PLENARY-13-en",
+   "dur": 8.7199375,
+   "id": "20090218-0900-PLENARY-13-en_20090218-17:38:18_6",
+   "ref": "While the United States spends trillions of dollars on security, Europe is slow or idle in developing our own strategy."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/f31ef78c-ca35-47ab-8166-c883984ce8e8.wav",
+   "block": "20090325-0900-PLENARY-3-en",
+   "dur": 8.0999375,
+   "id": "20090325-0900-PLENARY-3-en_20090325-10:33:43_27",
+   "ref": "I know that the Commission President know it and I am sure when we sit together we can do more than than we have done up till now and."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/70bfcbc8-25b8-4fe3-9fc4-c20a62b74a9b.wav",
+   "block": "20100118-0900-PLENARY-10-en",
+   "dur": 6.179125,
+   "id": "20100118-0900-PLENARY-10-en_20100118-17:30:03_4",
+   "ref": "The passenger, as well as the bag, got on board without any problems and landed in Ireland."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/e13db0ed-2697-4161-b35b-1c276f627709.wav",
+   "block": "20100210-0900-PLENARY-3-en",
+   "dur": 7.599125,
+   "id": "20100210-0900-PLENARY-3-en_20100210-11:36:01_4",
+   "ref": "All they do is resist to the use of a name which is part of their own ancient historical and archaeological tradition."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/2df11db4-a92f-4014-bb51-ae20731a4e5b.wav",
+   "block": "20120704-0900-PLENARY-7-en",
+   "dur": 5.2394375,
+   "id": "20120704-0900-PLENARY-7-en_20120704-12:49:39_5",
+   "ref": "Firstly, the wording in the agreement does not make it it binding enough."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/35cdff87-dcb7-45e3-8276-d31b2d974d2d.wav",
+   "block": "20121121-0900-PLENARY-14-en",
+   "dur": 7.1,
+   "id": "20121121-0900-PLENARY-14-en_20121121-20:46:09_3",
+   "ref": "The existing cooperation in the fields of energy, education and others is a good start for further cooperation."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/1fc9fae4-cd16-4fcb-9beb-9e3928e88603.wav",
+   "block": "20130114-0900-PLENARY-17-en",
+   "dur": 8.359875,
+   "id": "20130114-0900-PLENARY-17-en_20130114-22:29:53_4",
+   "ref": "Today Europe is free and reunited, and I want to thank this House and each and every one who dared to speak at that time to speak out for truth and freedom."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/8e9205e2-f2a4-4896-85e2-3d85dc4fdbde.wav",
+   "block": "20130116-0900-PLENARY-17-en",
+   "dur": 13.5599375,
+   "id": "20130116-0900-PLENARY-17-en_20130116-22:16:26_3",
+   "ref": "Nevertheless, it is still important to have this discussion on the proposed introduction of the so-called list rules as my colleague already referred to for the non-preferential origin of goods and hear the Commission's answers to our questions."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/21d8067d-210a-4e25-890e-ddc71b102b3c.wav",
+   "block": "20130116-0900-PLENARY-17-en",
+   "dur": 8.34,
+   "id": "20130116-0900-PLENARY-17-en_20130116-22:16:26_9",
+   "ref": "The Commission says the introduction of list rules would bring greater legal certainty for the determination of origin and in anti dumping cases."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/31354304-2d62-4591-93f2-09e5592f6847.wav",
+   "block": "20130416-0900-PLENARY-11-en",
+   "dur": 14.9590625,
+   "id": "20130416-0900-PLENARY-11-en_20130416-17:53:39_20",
+   "ref": "This is a message to the liking of your independent auditor, Ladies and Gentlemen no auditor likes checking against cumbersome rules and procedures, designed to delay or decrease the potential benefits stemming from the public money spent. Thank you for listening."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/b922049d-44df-4115-a7a5-43b7b0bfd6e6.wav",
+   "block": "20130704-0900-PLENARY-10-en",
+   "dur": 13.5389375,
+   "id": "20130704-0900-PLENARY-10-en_20130704-12:51:27_3",
+   "ref": "until early presidential elections are held, to be followed by parliamentary election, and the forming of a national coalition government and a committee to look into amendments of the constitution"
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/bd084fba-1bd9-43df-87ed-577addefbec6.wav",
+   "block": "20131007-0900-PLENARY-10-en",
+   "dur": 5.9599375,
+   "id": "20131007-0900-PLENARY-10-en_20131007-18:04:01_2",
+   "ref": "The Commission now has an enormous responsibility at the upcoming international negotiations."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/e4b70c6a-c90a-4ce4-b8f7-aed529fdaeca.wav",
+   "block": "20131010-0900-PLENARY-22-en",
+   "dur": 6.2190625,
+   "id": "20131010-0900-PLENARY-22-en_20131010-15:16:13_6",
+   "ref": "The only way to halt the breeding ground for sectarian violence is the prospect of a secure, stable and decent future for all."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/73d0406c-e310-4db7-a64b-7a095fc76920.wav",
+   "block": "20131022-0900-PLENARY-18-en",
+   "dur": 12.8599375,
+   "id": "20131022-0900-PLENARY-18-en_20131022-18:13:05_10",
+   "ref": "The reality is that hardworking migrants and immigrants have been coming to Birmingham and the West Midlands in my constituency for centuries, just as hardworking people from the West Midlands have traveled in search of work and new opportunities for centuries."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/9061c9c9-c22b-4658-aacf-4bc26472701b.wav",
+   "block": "20131022-0900-PLENARY-19-en",
+   "dur": 11.499,
+   "id": "20131022-0900-PLENARY-19-en_20131022-19:58:22_11",
+   "ref": "Lithuania's Presidency can score a success at this summit, and I hope that Commissioner Füle has kept a good diary so that he can publish an interesting memoir."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/a7f67e02-8863-420d-8a46-b3aaab374b27.wav",
+   "block": "20131022-0900-PLENARY-19-en",
+   "dur": 7.08,
+   "id": "20131022-0900-PLENARY-19-en_20131022-20:29:44_0",
+   "ref": "Thank you Madam President, Commissioner, I wish to focus my remarks on the European Neighbourhood Policy in relation to the Middle East peace process."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/e4fb4281-eeba-4808-b5f2-aca9184f5b31.wav",
+   "block": "20131120-0900-PLENARY-6-en",
+   "dur": 9.14,
+   "id": "20131120-0900-PLENARY-6-en_20131120-12:21:31_23",
+   "ref": "Because of terrorism, hundreds of schools have been destroyed and children have no access to education."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/f1e24f2d-a8ca-4b85-9ae0-77fcb80cfcbe.wav",
+   "block": "20131120-0900-PLENARY-6-en",
+   "dur": 13.7599375,
+   "id": "20131120-0900-PLENARY-6-en_20131120-12:21:31_34",
+   "ref": "As a human being, I think that for the survival of everyone, the fittest needs to struggle for the survival of the weak."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/ddbb7b6b-bd7e-498e-920c-c544a1e8e510.wav",
+   "block": "20140203-0900-PLENARY-11-en",
+   "dur": 6.06,
+   "id": "20140203-0900-PLENARY-11-en_20140203-18:52:32_3",
+   "ref": "Another important concern for the EPP Group has always been the independence of the Commission's Impact Assessment Board."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/f9cdc59d-354a-403b-bbe8-53bc81b6c7c7.wav",
+   "block": "20140311-0900-PLENARY-5-en",
+   "dur": 12.9394375,
+   "id": "20140311-0900-PLENARY-5-en_20140311-09:06:47_3",
+   "ref": "The regulation lays down the rules for our banks and other payment service providers regarding information on the payer and the payee, they'd need to collect and transfer, though the whole payment chain."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/acce8f59-0c70-4120-96d7-3d2842c5e3ba.wav",
+   "block": "20140416-0900-PLENARY-3-en",
+   "dur": 7.52,
+   "id": "20140416-0900-PLENARY-3-en_20140416-10:19:16_1",
+   "ref": "We commemorate the tens of millions of soldiers and civilians who died during the First World War, which started a hundred years ago."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/bb66826d-95d5-4b30-be0a-e77da8b35b27.wav",
+   "block": "20140416-0900-PLENARY-3-en",
+   "dur": 5.1199375,
+   "id": "20140416-0900-PLENARY-3-en_20140416-10:19:16_5",
+   "ref": "And beware, our enemy is now within our very own ranks and is listening as we speak right."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/2424ffe2-e515-4f98-b3c3-26a4035085f6.wav",
+   "block": "20141020-0900-PLENARY-14-en",
+   "dur": 8.98,
+   "id": "20141020-0900-PLENARY-14-en_20141020-18:06:16_12",
+   "ref": "And most importantly, since I was here, international attention and action have surged, including from us in European Union."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/6b7c4409-fcaa-4239-ab3b-6063088dab45.wav",
+   "block": "20141020-0900-PLENARY-14-en",
+   "dur": 8.18,
+   "id": "20141020-0900-PLENARY-14-en_20141020-18:06:16_19",
+   "ref": "Last, but not least, we have significantly increased our delivery of in kind assistance protective gear, equipment."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/c781cc11-9562-4c13-8751-c2c270f89ddd.wav",
+   "block": "20150115-0900-PLENARY-9-en",
+   "dur": 17.5200625,
+   "id": "20150115-0900-PLENARY-9-en_20150115-12:22:43_1",
+   "ref": "who are facing increasing discrimination and persecution and find themselves in the crossfire calls on the EU and its Member States to ensure that future bilateral agreements include effective monitoring mechanism for the protection of the human right of religious minorities."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/189c9f4d-4602-4ab3-8c01-0c211f08fb21.wav",
+   "block": "20150527-0900-PLENARY-14-en",
+   "dur": 7.9799375,
+   "id": "20150527-0900-PLENARY-14-en_20150527-21:33:28_0",
+   "ref": "Thank you President, earlier this year Malawi, to their very great credit, banned forced child marriage."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/2c578c95-81ca-486d-b68b-a1bcfc6988a6.wav",
+   "block": "20150527-0900-PLENARY-14-en",
+   "dur": 7.0399375,
+   "id": "20150527-0900-PLENARY-14-en_20150527-21:33:28_1",
+   "ref": "Which was a tremendous victory in a country which has one of the highest rates of forced child marriage in the world."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/c3c6b32d-6479-43ce-af57-07c7648f62f1.wav",
+   "block": "20160509-0900-PLENARY-11-en",
+   "dur": 9.378,
+   "id": "20160509-0900-PLENARY-11-en_20160509-19:07:39_4",
+   "ref": "their hospitals, and you redistribute it, as you see fit, you do a disservice to some of the poorest people in the whole of Europe and it's a shame."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/4254ef97-c6ca-4cc2-9cce-28375d2de4f6.wav",
+   "block": "20160706-0900-PLENARY-13-en",
+   "dur": 9.4999375,
+   "id": "20160706-0900-PLENARY-13-en_20160706-15:53:15_2",
+   "ref": "And I believe that it's in our interest that international law is kept, which means the territorial integrity of a country and the sovereignty of a country."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/dac92b4b-6a76-4c4f-b725-cb4dd9705ed8.wav",
+   "block": "20170118-0900-PLENARY-7-en",
+   "dur": 12.9199375,
+   "id": "20170118-0900-PLENARY-7-en_20170118-11:10:31_3",
+   "ref": "Before we were mere bystanders. We know that attendance to the vote is better on Wednesday than on Thursday, and actually I think we should take all our delegated act votes on Tuesday or Wednesday."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/b46a800b-0bde-405e-9a04-4f7b7844babc.wav",
+   "block": "20170302-0900-PLENARY-4-en",
+   "dur": 15.18,
+   "id": "20170302-0900-PLENARY-4-en_20170302-11:03:15_2",
+   "ref": "And I do not really understand how the Brits will continue to, uh, uh, try to convince trading partners on the sustainability issue, because we can only convince our partners if we have the weight of the whole European Union with 500 millions."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/6a35e1da-dc6d-4d48-9d4d-9ecbb240784b.wav",
+   "block": "20170315-0900-PLENARY-13-en",
+   "dur": 5.54,
+   "id": "20170315-0900-PLENARY-13-en_20170315-20:03:23_1",
+   "ref": "What Europe needs is a closer integration in intelligence and law enforcement."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/587886e8-6e9a-4b08-ad9c-4b128f243deb.wav",
+   "block": "20170531-0900-PLENARY-11-en",
+   "dur": 17.2599375,
+   "id": "20170531-0900-PLENARY-11-en_20170531-18:58:41_2",
+   "ref": "In our view, endorsement would significantly undermine defenses against antisemitism by expanding the concept in a political motivated way. I think you should think twice about how these organisations look into this."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/dc8f083f-1427-4e9f-9088-0990632a8398.wav",
+   "block": "20170612-0900-PLENARY-12-en",
+   "dur": 10.24,
+   "id": "20170612-0900-PLENARY-12-en_20170612-18:22:34_5",
+   "ref": "On the other hand, we must address performance gaps and bring the low performing regions back on track if we want to win."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/b7ed8f72-dd62-47d7-a17a-089e202cd369.wav",
+   "block": "20170705-0900-PLENARY-7-en",
+   "dur": 5.4999375,
+   "id": "20170705-0900-PLENARY-7-en_20170705-11:12:17_16",
+   "ref": "Yesterday we saw how Putin and and Chinese leader were embracing each other."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/b46e2e68-9f97-4d21-9e6a-086692810180.wav",
+   "block": "20170912-0900-PLENARY-5-en",
+   "dur": 7.62,
+   "id": "20170912-0900-PLENARY-5-en_20170912-10:45:40_3",
+   "ref": "But the European Union can only improve the security of energy, and there we have a concrete result now on the table and many to come."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/bae745af-5483-4f08-926e-344eef94b6e4.wav",
+   "block": "20171025-0900-PLENARY-12-en",
+   "dur": 10.32,
+   "id": "20171025-0900-PLENARY-12-en_20171025-12:47:44_4",
+   "ref": "It calls upon the Commission and Member States to enhance their support to reconciliation to secure peace and stability in Ireland. I would therefore urge you, colleagues, to please support this amendment."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/4cc6692f-174a-4add-8ec0-e8a34edf94d2.wav",
+   "block": "20171025-0900-PLENARY-19-en",
+   "dur": 11.7999375,
+   "id": "20171025-0900-PLENARY-19-en_20171025-17:12:22_7",
+   "ref": "Uh also the environmental and sustainability angle is missing, um as it is the need to increase resource efficiency and to adapt the economy to the fight against climate change. This is not mentioned in the report."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/ad505463-67ad-4369-a7dc-e1f6fbad27cb.wav",
+   "block": "20171025-0900-PLENARY-20-en",
+   "dur": 17.1784375,
+   "id": "20171025-0900-PLENARY-20-en_20171025-18:10:03_2",
+   "ref": "I therefore commend the effort shown by this Parliament to encourage understanding and rebuild trust and confidence in these instruments. I am pleased that we have managed to bring this report closer to international standards and ensure that the EU is not placed at a competitive disadvantage globally."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/55963ea2-3e0c-4fd8-b83d-c625f45aad8b.wav",
+   "block": "20171212-0900-PLENARY-16-en",
+   "dur": 10.5589375,
+   "id": "20171212-0900-PLENARY-16-en_20171212-17:33:47_8",
+   "ref": "Really invest, and again those countries who would like to be member of the European Union should also adopt our views about security and defense."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/bd0c4388-af2f-421e-b994-e3253d05f247.wav",
+   "block": "20180115-0900-PLENARY-11-en",
+   "dur": 13.1599375,
+   "id": "20180115-0900-PLENARY-11-en_20180115-18:30:00_6",
+   "ref": "40%. For every 1% target increase, three million homes can be renovated and seven million people lifted out of energy poverty."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/28c7e0a9-6cb8-4be6-b0df-4b86f6a4f361.wav",
+   "block": "20180117-0900-PLENARY-6-en",
+   "dur": 19.88,
+   "id": "20180117-0900-PLENARY-6-en_20180117-12:05:57_2",
+   "ref": "Just as the conflict in the north of Ireland hid inequality and deprivation of basic rights under a cloak of ethnoreligious hatred, so today the march of disillusioned citizens draws much energy from the losers of globalization and the losers of our response to a crisis of globalization."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/038d4932-d737-45f4-a693-77ffb87f5c0c.wav",
+   "block": "20180205-0900-PLENARY-16-en",
+   "dur": 10.5390625,
+   "id": "20180205-0900-PLENARY-16-en_20180205-20:23:20_6",
+   "ref": "The agreement between the Council and the Parliament will remove barriers to ecommerce by avoiding discrimination based on consumers' nationality, place of residence or place of establishment."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/69eb624c-5d6a-483b-a947-e767523fae1a.wav",
+   "block": "20180206-0900-PLENARY-4-en",
+   "dur": 10.82,
+   "id": "20180206-0900-PLENARY-4-en_20180206-10:06:37_8",
+   "ref": "A European democracy needs more open and inclusive institutions. We need bold decisions in order to overcome mistrust and apathy."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/13e9b4f0-b37b-4fe7-b6df-8c3762bcf6bd.wav",
+   "block": "20180529-0900-PLENARY-17-en",
+   "dur": 14.6788125,
+   "id": "20180529-0900-PLENARY-17-en_20180529-15:14:52_1",
+   "ref": "I observed the living conditions of Gazayans, the repressive nature of the Israeli blockades with their far-reaching effects on employment, on infrastructure and any semblance of normal life."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/9585c23e-9b97-4415-96b8-46233ffff1f3.wav",
+   "block": "20180612-0900-PLENARY-en",
+   "dur": 11.3763125,
+   "id": "20180612-0900-PLENARY-en_20180612-21:10:59_1",
+   "ref": "And could you please also tell me what, in London, you are supporting as measures in the city against the international money—laundering systems?"
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/1140e058-0e9c-4d59-876a-a7bb52562899.wav",
+   "block": "20180613-0900-PLENARY-15-en",
+   "dur": 9.62,
+   "id": "20180613-0900-PLENARY-15-en_20180613-15:21:04_1",
+   "ref": "Our political Group appreciates the substantial contribution of the Polish people for restoring democracy in the east of Europe."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/7397ffe8-7ca2-4caf-9fd2-0e5ddbffb443.wav",
+   "block": "20180613-0900-PLENARY-15-en",
+   "dur": 7.2199375,
+   "id": "20180613-0900-PLENARY-15-en_20180613-15:21:04_10",
+   "ref": "All of us have the right to insist that a Member State is adherent to its constitution."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/0b2b349b-06d7-47ac-9c2e-0c1a26cd965c.wav",
+   "block": "20180613-0900-PLENARY-15-en",
+   "dur": 6.8399375,
+   "id": "20180613-0900-PLENARY-15-en_20180613-15:21:04_9",
+   "ref": "Democracy, your nation was so admirably fighting for, is in danger."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/4a67bfee-c514-46a3-a765-71f94e337d0d.wav",
+   "block": "20180613-0900-PLENARY-20-en",
+   "dur": 16.7799375,
+   "id": "20180613-0900-PLENARY-20-en_20180613-18:45:51_18",
+   "ref": "The opportunity to repeat the importance of strengthening the parliamentary dimension of the future agreement, guaranteeing real consultative power for the future overarching GPA and ensuring that it provides for open, democratic and comprehensive parliamentary dialogue."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/cbfa7ba3-2403-41d2-9bf6-d79234eb0e2f.wav",
+   "block": "20180911-0900-PLENARY-en",
+   "dur": 8.579,
+   "id": "20180911-0900-PLENARY-en_20180911-18:37:21_10",
+   "ref": "Like we want to regulate Uber, the socialists want it for good reasons to make workers pay be paid, and we want that cultural workers are paid as well."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/3e1f0a2c-9643-46aa-83e8-748d7410f498.wav",
+   "block": "20180911-0900-PLENARY-en",
+   "dur": 15.44,
+   "id": "20180911-0900-PLENARY-en_20180911-23:44:16_5",
+   "ref": "The compromise also includes clear rules to define which Member State has jurisdiction and the cooperation between Member States concerned for cross border cases, as well as the need to involve Eurojust. Thank you for your work and please do support tomorrow this directive."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/962ca632-f99e-457d-840d-45c0f6eb16e2.wav",
+   "block": "20180911-0900-PLENARY-witholdRO-en",
+   "dur": 8.2789375,
+   "id": "20180911-0900-PLENARY-witholdRO-en_20180911-23:44:16_3",
+   "ref": "aggravating circumstances will apply to cases linked to criminal organizations or for offenses conducted in the exercise of certain professional activities"
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/bed50f69-f059-46cc-9fb0-9f4b85d44502.wav",
+   "block": "20181002-0900-PLENARY-en",
+   "dur": 18.06,
+   "id": "20181002-0900-PLENARY-en_20181002-17:26:48_3",
+   "ref": "EU's intention are to help the Yemeni population, and this is why we need to support the efforts in identifying political solution as soon as possible, using dialogue and negotiations. We need to understand that all parties in the conflict must comply with their obligation under the international law."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/81a38953-f596-4419-8b6c-c22f196031f9.wav",
+   "block": "20181003-0900-PLENARY-en",
+   "dur": 18.6399375,
+   "id": "20181003-0900-PLENARY-en_20181003-12:20:45_30",
+   "ref": "Combating these kinds of crimes is a clear priority for us and uh it is important that the the Estonian financial supervision authority discovered suspicious transactions in the Estonian branch, for example, of Danske bank"
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/b420cd52-9126-40e5-b215-5238f019adc4.wav",
+   "block": "20181022-0900-PLENARY-en",
+   "dur": 7.98,
+   "id": "20181022-0900-PLENARY-en_20181022-19:42:13_3",
+   "ref": "We have to make sure that next year's budget contains the necessary resources to respond to citizens' expectations."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/d0614825-1e86-4925-a01d-c7be4c341ddc.wav",
+   "block": "20201006-0900-PLENARY-en",
+   "dur": 9.398625,
+   "id": "20201006-0900-PLENARY-en_20201006-10:42:01_8",
+   "ref": "We can have a new start in Europe, because in Europe what we want are digital technologies to implement the European Green Deals and to make the life of European citizens better."
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/5bc5f0f2-93b5-473f-9fb4-6ff0527caefe.wav",
+   "block": "20201007-0900-PLENARY-en",
+   "dur": 14.04,
+   "id": "20201007-0900-PLENARY-en_20201007-15:39:14_3",
+   "ref": "Instead, the German supervisor, the BaFin, should wake up and take responsibility. How is it possible for Jan Marsalek to completely disappear in this age of digital control?"
+  },
+  {
+   "audio": "voxpopuli-cleaned-aa/audio/ae2635d9-ed14-4213-b3ad-0a6bf19e3626.wav",
+   "block": "20201021-0900-PLENARY-en",
+   "dur": 9.94,
+   "id": "20201021-0900-PLENARY-en_20201021-12:01:21_5",
+   "ref": "Second, the report urges a review of existing conditions of the Stability and Growth Pact, since the crisis has shown that there are changes to be made."
+  }
+ ],
+ "n": 60,
+ "name": "asr_noreg_voxpopuli",
+ "note": "60 lowest-bucket items of at most 20 s; block = recording session"
+}

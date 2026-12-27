@@ -1,0 +1,8 @@
+{
+ "file_sha256": "f26b3feda818e4f51052ba9dd3bf774c304214b110256fe9df555b7220795538",
+ "grader": "v2.0",
+ "n": 128,
+ "name": "nr_coach_golden",
+ "note": "coach's own frozen golden set (coach gate, unchanged). Pointer only; content stays in coach's folder.",
+ "pc_path": "C:/cluster/prompt-coach/data/golden/golden.jsonl"
+}

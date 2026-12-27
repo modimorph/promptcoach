@@ -1,0 +1,69 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Practice</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0f12;--fg:#e6e6e6;--mut:#8a8f98;--card:#171920;--acc:#4ade80;--red:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:24px 16px;max-width:860px;margin:auto}
+h1{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+#btn{display:block;width:100%;padding:28px;font-size:28px;font-weight:700;border:0;border-radius:16px;background:var(--acc);color:#04210f;cursor:pointer}
+#btn.on{background:var(--red);color:#2a0505}#btn:disabled{opacity:.6}
+#stat{color:var(--mut);margin:10px 0 20px;min-height:1.5em}
+.p{background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0}
+.raw{color:var(--mut)}.adv{font-size:19px;margin-top:4px}.lag{font-size:13px;color:var(--mut);margin-top:4px}.fb{color:#fbbf24}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 16px}.pc{background:var(--card);border:2px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer}.pc.sel{border-color:var(--acc)}.pc b{font-size:17px}.pc .m{font-size:13px;color:var(--mut)}
+#warn{color:#fecaca;background:#7f1d1d;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600;display:none}#dev{color:var(--mut);font-size:13px}.pr.dis .pc{opacity:.5;pointer-events:none}
+.s{background:var(--card);border-radius:12px;padding:12px 14px;margin:12px 0}.s b{font-weight:600}
+.s audio{width:100%;margin:4px 0}.lbl{font-size:13px;color:var(--mut)}
+details summary{cursor:pointer;color:var(--mut);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:8px}td{vertical-align:top;padding:4px 6px;border-top:1px solid #262833;font-size:14px}
+.lbb{font:inherit;font-size:12px;padding:3px 8px;margin:0 4px 4px 0;border-radius:8px;border:1px solid #2b2e3a;background:#20232d;color:var(--fg);cursor:pointer}.lbb.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+</style>
+<h1>Practice</h1>
+<div class=lbl style="margin:0 0 4px">Listen</div><div class=pr id=ln></div>
+<div class=lbl style="margin:0 0 4px">Rewrite preset</div><div class=pr id=pr></div>
+<button id=btn>Start</button><div id=models style="font-size:13px;margin:8px 0;font-weight:600">checking PC models...</div><div id=warn></div><div id=stat>Idle. Headphones on, then press Start.</div>
+<button id=after style="display:none;margin:10px 0;width:100%;padding:24px;font-size:24px;border:0;border-radius:16px;background:#60a5fa;color:#06203d;cursor:pointer">Play fluent version</button>
+<div id=live></div>
+<h1 style="margin-top:32px">Past sessions <a id=l20 href="#" style="font-size:13px;text-transform:none;letter-spacing:0;color:#60a5fa;margin-left:12px">Label 20 (about 5 min)</a></h1><div id=past></div>
+<script>
+const K=new URLSearchParams(location.search).get('k');const q=p=>p+'?k='+K;
+const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const LN=[['live','Live','Hear the fluent voice as it is made.'],['captions','Captions only','No audio to you. You read the fluent text.'],['pauses','In my pauses','Plays only after 700 ms of your silence; stops when you speak.'],['after','After','Nothing live. Play the fluent version when you stop.']];
+let ln='live',last=null,aud=null;
+function drawLn(){document.getElementById('ln').innerHTML=LN.map(x=>`<div class="pc ${x[0]===ln?'sel':''}" data-l=${x[0]}><b>${x[1]}</b><div class=m>${x[2]}</div></div>`).join('');
+ document.querySelectorAll('#ln .pc').forEach(e=>e.onclick=async()=>{const n=e.dataset.l;if(n===ln||busy)return;ln=n;drawLn();document.getElementById('after').style.display='none';
+  if(on){stat.textContent='Switching listen mode, reloading voice...';await fetch(q('/api/switch')+'&preset='+cur+'&listen='+ln,{method:'POST'});setTimeout(past,1500)}})}
+document.getElementById('after').onclick=()=>{if(aud){aud.pause()}aud=new Audio(q('/s/'+last+'/tts.wav'));aud.play()};
+let busy=false,on=false,cur='turn',presets=[];
+const num=(o,re)=>{if(o==null||typeof o!=='object')return null;for(const k of Object.keys(o)){if(re.test(k)){let v=o[k];if(v&&typeof v==='object')v=v.p50??Object.values(v)[0];return v}}return null};
+function meas(m){if(!m)return 'not measured yet';const l=num(m,/lag/i),b=num(m,/b2/i),st=num(m,/stutter/i);
+ const f=(x,u)=>x==null?'?':(typeof x==='number'?(Math.abs(x)<=1&&u==='%'?Math.round(x*100):Math.round(x*10)/10):x)+(u||'');
+ return 'lag '+f(l,' ms')+' (p50) | B2+ '+f(b,'%')+' | stutters '+f(st,'')}
+function drawPresets(){document.getElementById('pr').innerHTML=presets.map(p=>`<div class="pc ${p.name===cur?'sel':''}" data-n=${p.name}><b>${p.name}</b><div class=m>${esc(p.desc)}</div><div class=m>${meas(p.measured)}</div></div>`).join('');
+ document.querySelectorAll('#pr .pc').forEach(e=>e.onclick=async()=>{const n=e.dataset.n;if(n===cur||busy)return;cur=n;drawPresets();
+  if(on){stat.textContent='Switching to '+n+', reloading models...';await fetch(q('/api/switch')+'&preset='+n+'&listen='+ln,{method:'POST'});setTimeout(past,1500)}})}
+fetch(q('/api/presets')).then(r=>r.json()).then(l=>{presets=l;drawPresets()});drawLn();
+const btn=document.getElementById('btn'),stat=document.getElementById('stat');
+btn.onclick=async()=>{if(busy)return;btn.disabled=true;await fetch(q(on?'/api/stop':'/api/start')+'&preset='+cur+'&listen='+ln,{method:'POST'});btn.disabled=false;
+ if(on){stat.textContent='Saving...';setTimeout(past,1500)}poll()};
+async function poll(){try{const s=await (await fetch(q('/api/state'))).json();on=s.running;if(on&&s.preset&&s.preset!==cur){cur=s.preset;drawPresets()}if(on&&s.listen&&s.listen!==ln){ln=s.listen;drawLn()}last=s.last;const ab=document.getElementById('after');ab.style.display=(!on&&ln==='after'&&last&&s.last_saved)?'block':'none';
+ busy=on&&!s.ready;btn.disabled=busy;document.getElementById('pr').classList.toggle('dis',busy);document.getElementById('ln').classList.toggle('dis',busy);btn.textContent=busy?'Loading...':(on?'Stop':'Start');btn.className=on?'on':'';
+ stat.textContent=on?(s.ready?'Live: speak. You hear your fluent voice in the headphones.'+(s.mic_db!=null?'  mic '+s.mic_db+' dB':''):'loading voice... (~3 s). Wait: Start and presets are locked until it is ready.'):(stat.textContent.startsWith('Saving')?stat.textContent:'Idle. Headphones on, then press Start.');
+ const w=document.getElementById('warn');if(on&&s.ready&&s.input_warning){w.style.display='block';w.textContent='MIC WARNING: '+s.input_warning+' ('+(s.input_device||'?')+')'}else w.style.display='none';
+ if(on&&s.ready&&s.input_device&&!s.input_warning)stat.textContent+='  [mic: '+s.input_device+']';
+ const md=document.getElementById('models');if(s.models&&s.models.label){md.textContent=s.models.label;md.style.color=s.models.label.startsWith('PC models warm')?'#22c55e':'#f87171'}
+ document.getElementById('live').innerHTML=(s.phrases||[]).map(p=>`<div class=p><div class=raw>${esc(p.raw)}</div><div class=adv>${esc(p.spoken)||'...'}</div><div class=lag>${p.lag_ms!=null?p.lag_ms+' ms':'...'}${p.fallback?' <span class=fb>fallback: '+esc(p.fallback)+' (spoke your cleaned words)</span>':''}</div></div>`).join('')}catch(e){}}
+async function past(){const l=await (await fetch(q('/api/sessions'))).json();
+ document.getElementById('past').innerHTML=l.map(s=>{const u=f=>q('/s/'+s.name+'/'+f);
+ return `<div class=s><b>${s.name}</b> <span class=lbl>[${s.preset||'phrase engine'} | listen: ${s.listen||'live'}]</span> <span class=lbl>${s.seconds||0}s, ${(s.summary||{}).phrases||0} phrases, lag p50 ${(s.summary||{}).out1_p50||'-'} ms</span>
+ <div class=lbl>My voice</div><audio controls preload=none src="${u('mic.wav')}"></audio>
+ <div class=lbl>Fluent voice</div><audio controls preload=none src="${u('tts.wav')}"></audio>
+ <details><summary>Transcript</summary><table>${s.phrases.map(p=>`<tr><td class=raw>${esc(p.raw)}</td><td>${esc(p.spoken)}${p.fallback?' <span class=fb>(fallback)</span>':''}</td><td class=lbl>${p.lag_ms??''} ms</td></tr><tr><td colspan=3 class=lb data-s="${s.name}" data-p="${p.id}">${LB.map(k=>`<button class=lbb data-k=${k[0]}>${k[1]}</button>`).join('')}</td></tr>`).join('')}</table></details></div>`}).join('')||'<div class=lbl>None yet.</div>';
+ const got=await (await fetch(q('/api/labels'))).json();
+ document.querySelectorAll('td.lb').forEach(td=>{const s=td.dataset.s,pid=td.dataset.p,ph=(l.find(x=>x.name===s)||{phrases:[]}).phrases.find(x=>String(x.id)===pid)||{};
+  td.querySelectorAll('button').forEach(b=>{if((got[s+':'+pid]||[]).includes(b.dataset.k))b.classList.add('on');b.onclick=()=>tapLabel(b,s,pid,ph)})})}
+const LB=[['good','good'],['bad','bad'],['fix_text','fix text'],['fix_transcript','fix transcript'],['voice_bad','voice bad']];
+async function tapLabel(b,s,pid,ph){const k=b.dataset.k;let t='';
+ if(k==='fix_text'||k==='fix_transcript'){t=prompt(k==='fix_text'?'What should the fluent text have been?':'What did you really say?',(k==='fix_text'?ph.spoken:ph.raw)||'');if(!t||!t.trim())return}
+ const r=await fetch(q('/api/signal')+'&session='+encodeURIComponent(s)+'&pid='+pid+'&kind='+k,{method:'POST',body:JSON.stringify({text:t})});if(r.ok)b.classList.add('on')}
+document.getElementById('l20').href=q('/label20');
+poll();past();setInterval(poll,1000);
+</script>

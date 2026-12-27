@@ -1,0 +1,1 @@
+LENGTH: MEDIUM. The message has {words} words. Your rewrite must have {min} to {max} words (aim for {target}): the same length as the message. Keep every point and every detail; change the wording, not the amount.

@@ -1,0 +1,17 @@
+[shutdown]
+command = ["/mnt/c/Windows/System32/shutdown.exe", "/s", "/t", "300", "/c", "voice-improve done. Cancel: shutdown /a"]
+supervised_timeout_s = 600
+
+[checks]
+window_start = "23:50"
+window_end = "08:00"
+live_quiet_s = 900
+gpu_extra_mb = 1500
+ssh_quiet_s = 600
+console_quiet_s = 900
+idle_file = "/mnt/c/cluster/voice-improve/state/console_idle.json"
+idle_file_max_age_s = 300
+
+known_win_procs = ["coach_proxy.py", "litellm.exe", "Qwen3.5-4B-Q4_K_M.gguf", "tcp_fwd.py", "rw_proxy.py", "sshd.exe"]
+known_wsl_procs = ["asr_server.py", "vl_tts_server.py", "rw_proxy.py", "queue/run.py", "power/after_run.py", "power/checks.py", "power/overrun.py", "power/tg_send.py", "unattended-upgrade-shutdown", "capture/collector.py"]
+allowed_tasks = ["voice-live-*", "voice-rw", "cluster-coach-proxy", "cluster-coach-slot-a", "cluster-coach-slot-b", "voice-improve-nightly", "voice-improve-power-test", "voice-improve-idle", "voice-improve-capture"]

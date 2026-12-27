@@ -1,0 +1,13 @@
+{
+ "files": {
+  "asr_gate_dictation.json": "350ca3e71066011d656326c8a0597505f1c1c9382c5de9c5d07d2b0f642bc1c5",
+  "asr_noreg_earnings22.json": "40f325d2f512e13e5199a3112a88d24d26496c41866d08a40f95c3a26ac173f4",
+  "asr_noreg_voxpopuli.json": "2f3f3a83b209a06b9099a9f4e6e50b8f680d93fb4def1e589bafa811491634df",
+  "asr_probe_dictation.json": "56fe5a7769c90b68d6b9f80ecbe51f108723e9b9e66275ee1339a2f737f1b1f2",
+  "grader.sha256.json": "6647e7093a18a810501a93fa3a88616f5bfc5d0aa956ab05c06787b98f077c1d",
+  "nr_coach_golden.json": "2f05c38a65ad0c3dd535b560990a964e94eebfab41624b441dd6698e9fcd3050",
+  "rw_gate.json": "1770d946e8756c625b7cd5ac0796a83d462f254f344c3c7f6753019e5b42d57c",
+  "tts_gate.json": "c07cb17e2ce8995b12009f3c6b09ffcd15c3c811021dd3982d48ce048bd9a723"
+ },
+ "grader": "v2.0"
+}

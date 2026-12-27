@@ -1,0 +1,106 @@
+[window]
+start = "18:00"
+end = "23:50"
+overrun_allowed = false
+overrun_hard_stop = "02:00"
+
+[mode]
+merged = true
+
+[shutdown]
+enabled = false
+approved_by = "approved 2026-11-21"
+
+[slot]
+mode = "soft"
+gpu_deadline = "23:30"
+wrap_start = "23:30"
+wrap_end = "23:50"
+min_stage_min = 2
+tz = "Europe/Istanbul"
+
+[paths]
+root = "/mnt/c/cluster/voice-improve"
+state_dir = "/mnt/c/cluster/voice-improve/state/queue"
+python = "~/ft/bin/python"
+
+[voice_unload]
+enabled = true
+quiet_min = 30
+guard_fresh_s = 120
+reload_by = "23:25"
+reload_timeout_s = 240
+stages = ["rw_cycle", "coach_rewriter", "coach_asr"]
+state_file = "/mnt/c/cluster/voice-improve/state/voice_unload.json"
+log_file = "/mnt/c/cluster/voice-improve/logs/voice_unload.log"
+
+[guard]
+gpuguard = "/mnt/c/cluster/prompt-coach/vendor/gpuguard.py"
+reservations_dir = "/mnt/c/cluster/prompt-coach/reservations"
+own_owners = ["prompt-coach"]
+own_owner = "voice-improve"
+coach_state_dir = "/mnt/c/cluster/prompt-coach/state"
+coach_asr_lock = "/mnt/c/cluster/prompt-coach/asr/.nightly.lock"
+process_patterns = ["coachlab.nightly", "coachlab.", "asrlab", "pc_nightly.sh", "pc_asr_nightly.sh"]
+comfy_urls = ["http://100.100.0.10:8188", "http://100.100.0.10:8189"]
+own_mb = 16900
+poll_s = 60
+
+[live]
+idle_window_s = 120
+resume_idle_s = 300
+poll_s = 10
+flag_file = "/mnt/c/cluster/voice-improve/state/live.flag"
+rw_slots_url = "http://127.0.0.1:18097/slots"
+
+[[stage]]
+name = "rw_cycle"
+kind = "gpu"
+budget_min = 150
+cwd = "/mnt/c/cluster/voice-improve"
+env = ["COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml", "VI_COACH_LAB=/mnt/c/cluster/prompt-coach/lab", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["{py}", "{root}/rw/cycle.py", "--night", "2", "--deadline", "{slot_end}"]
+
+[[stage]]
+name = "voice_extras"
+kind = "gpu"
+budget_min = 60
+cmd = ["{py}", "{root}/queue/arms_runner.py", "--deadline", "{slot_end}"]
+
+[[stage]]
+name = "coach_rewriter"
+kind = "coach"
+budget_min = 150
+cwd = "/mnt/c/cluster/prompt-coach/lab"
+env = ["CUDA_VISIBLE_DEVICES=0", "COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "-m", "coachlab.nightly", "run", "--max-attempts", "3"]
+
+[[stage]]
+name = "coach_asr"
+kind = "coach"
+budget_min = 140
+cwd = "/mnt/c/cluster/prompt-coach/asr"
+env = ["COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "-m", "asrlab.nightly", "run", "--root", "/mnt/c/cluster/prompt-coach", "--deadline", "{slot_end}"]
+
+[[stage]]
+name = "coach_asr_gate"
+kind = "coach"
+start_by = "23:15"
+budget_min = 15
+cwd = "/mnt/c/cluster/prompt-coach/asr"
+env = ["COACH_OVERLAY=/mnt/c/cluster/prompt-coach/lab/config.pc.toml:/mnt/c/cluster/voice-improve/queue/coach_merged_overlay.toml", "COACH_ADAPTER_DIR=~/coach/adapters", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "HF_DATASETS_OFFLINE=1"]
+cmd = ["~/ft/bin/python", "-m", "asrlab.nightly", "gate", "--root", "/mnt/c/cluster/prompt-coach", "--deadline", "{slot_end}"]
+
+[[stage]]
+name = "voice_reload"
+kind = "voice_reload"
+
+[[stage]]
+name = "wait_wrap"
+kind = "wait"
+
+[[stage]]
+name = "wrap"
+kind = "wrap"
+cmd = ["{py}", "{root}/board/mini_board.py"]

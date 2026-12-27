@@ -1,0 +1,30 @@
+[paths]
+data_dir = "/mnt/c/cluster/prompt-coach/data"
+state_dir = "/mnt/c/cluster/prompt-coach/state"
+
+[teacher]
+base_url = "http://100.100.0.10:8082/v1"
+max_minutes = 60
+
+[train]
+base_model = "/home/user/coach/base/qwen3.5-4b"
+
+[guard]
+gpuguard = "/mnt/c/cluster/prompt-coach/vendor/gpuguard.py"
+reservations_dir = "/mnt/c/cluster/prompt-coach/reservations"
+comfy_urls = ["http://100.100.0.10:8188", "http://100.100.0.10:8189"]
+own_mb = 2500
+
+[scorers]
+emb_model = "sentence-transformers/all-MiniLM-L6-v2"
+nli_model = "cross-encoder/nli-deberta-v3-base"
+
+[serve]
+promote_hook = "python3 /mnt/c/cluster/prompt-coach/lab/coachlab/promote_hook.py --adapter {adapter} --id {id} --base {base}"
+
+[[judges]]
+name = "writer"
+family = "qwen"
+url = "http://100.100.0.10:8082/v1"
+model = "writer"
+

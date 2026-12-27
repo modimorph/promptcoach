@@ -1,0 +1,104 @@
+{
+ "day0": {
+  "asr": {
+   "dictation_gold": {
+    "complete": true,
+    "errors": 0,
+    "n": 0,
+    "n_planned": 0
+   },
+   "noreg_earnings22": {
+    "audio_s": 1859.7,
+    "cer": 0.03101254638628733,
+    "complete": true,
+    "errors": 0,
+    "n": 2,
+    "n_planned": 2,
+    "rtf": 0.05596995262753195,
+    "wer": 0.06273909716908951
+   },
+   "noreg_voxpopuli": {
+    "audio_s": 630.5,
+    "cer": 0.01686874011597259,
+    "complete": true,
+    "errors": 0,
+    "n": 60,
+    "n_planned": 60,
+    "rtf": 0.06325297383029342,
+    "wer": 0.043505674653215635
+   }
+  },
+  "night": 1,
+  "provenance": {
+   "endpoints": {
+    "asr": "http://127.0.0.1:18790",
+    "rw": "http://100.100.0.10:8097/v1",
+    "tts": "http://127.0.0.1:18098"
+   },
+   "grader": "v2.0",
+   "grader_files": {
+    "._guard.py": "01e6952e51b385aa",
+    "._rw_guard.py": "01e6952e51b385aa",
+    "._stream.py": "01e6952e51b385aa",
+    "._stream_light_v1.txt": "01e6952e51b385aa",
+    "guard.py": "dc173d68049e3fd9",
+    "rw_guard.py": "a9326b1bae74dc98",
+    "stream.py": "09d2ce76990d81d3",
+    "stream_guard.py": "39fe302c43a2cc23",
+    "stream_light_v1.txt": "5836d5d81ee91e4a",
+    "words": "be41ad97963bf8da"
+   },
+   "manifest_sha256": "ab460d0d7850259d6317e9201d78d69590b201d53058553862f517644bb5eaf8",
+   "protocol_sha256": "00de884c23925eaedd1d92a93dd258e54cf12889d491828ddd13c54569c3e7a8",
+   "sets_sha256": "379b84148d9bb79af364a7dea2728549dd07a096f6ff17c35754841262867f23"
+  },
+  "rewriter": {
+   "complete": true,
+   "compute_p50_ms": 133.5,
+   "compute_p90_ms": 211.9,
+   "edit_ratio_mean": 0.03814893617021276,
+   "errors": 0,
+   "fidelity_violation_rate": 0.0425531914893617,
+   "formal_words": 0,
+   "guard_fail_rate": 0.05319148936170213,
+   "len_ratio": 1.0029940119760479,
+   "n": 94,
+   "n_planned": 94,
+   "wall_p50_ms": 155.2,
+   "wall_p90_ms": 224.7
+  },
+  "stopped_at_deadline": false,
+  "tts": {
+   "complete": true,
+   "ecapa_clips": {
+    "c-296b95ba-06179": 0.359165,
+    "c-405a598b-00533": 0.20779,
+    "c-681e41fd-01942": 0.40751,
+    "c-681e41fd-03193": 0.3816647058823529,
+    "c-681e41fd-04380": 0.33444705882352943,
+    "c-6f60c25b-05461": 0.5034941176470589,
+    "c-6f60c25b-08155": 0.44791764705882353,
+    "c-7929da9c-00000": 0.46563529411764704,
+    "c-b19a553e-00000": 0.24314117647058822,
+    "c-d6305f48-00000": 0.4484294117647059
+   },
+   "ecapa_mean": 0.3799194411764706,
+   "ecapa_n_clips": 10,
+   "errors": 0,
+   "first_audio_p50_ms": 56.1,
+   "first_audio_p90_ms": 72.8,
+   "history": {
+    "ecapa_old_pocket_long_ref": 0.542,
+    "note": "ECAPA 0.542 kept as history (T1, 21 Nov)"
+   },
+   "n": 20,
+   "n_planned": 20,
+   "rtf_mean": 0.16464948850179711,
+   "sim2_clips": null,
+   "sim2_mean": null,
+   "tts_cer": 0.011978704525288377,
+   "tts_wer": 0.01639344262295082
+  }
+ },
+ "updated": "2026-11-22T22:21:50+03:00"
+}

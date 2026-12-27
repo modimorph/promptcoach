@@ -1,0 +1,233 @@
+{
+ "audio_root": "C:/models/asr/eval (WSL /mnt/c/models/asr/eval)",
+ "grader": "v2.0",
+ "items": [
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/001-x-twitter.wav",
+   "block": "001-x-twitter",
+   "dur": 25.34,
+   "id": "001-x-twitter",
+   "ref": "Honestly the best coffee I’ve had in years was from a tiny shop in Melbourne. If you ever visit, skip the tourist spots and just walk around Fitzroy. The side streets have all the good stuff."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/002-x-twitter.wav",
+   "block": "002-x-twitter",
+   "dur": 35.93,
+   "id": "002-x-twitter",
+   "ref": "Write a tweet about how most productivity apps make you less productive. The point is that people spend more time organizing their system than actually doing the work. Mention that the best system is the one you actually use consistently, even if it’s just a notes app and a calendar."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/003-x-twitter.wav",
+   "block": "003-x-twitter",
+   "dur": 31.91,
+   "id": "003-x-twitter",
+   "ref": "Things I wish someone told me before my first startup. Pick a boring problem that people will pay to solve. Talk to at least 50 customers before writing a single line of code. Charge money from day one because free users give you bad feedback. Hire slow and fire fast because one bad hire can set you back six months. Take breaks seriously because burnout is not a badge of honor, it is a productivity killer. Never take advice from people who have not actually done the thing they are advising you on. And finally, ship something ugly this week instead of something perfect next quarter."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/008-x-twitter.wav",
+   "block": "008-x-twitter",
+   "dur": 23.38,
+   "id": "008-x-twitter",
+   "ref": "Hot take most startups do not have a product problem, they have a distribution problem. You can build the best tool in the world but if nobody knows it exists it does not matter."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/009-x-twitter.wav",
+   "block": "009-x-twitter",
+   "dur": 31.91,
+   "id": "009-x-twitter",
+   "ref": "I just mass deleted 2,000 emails and it felt like cleaning out a garage. If you have not looked at your inbox in 3 weeks, you do not need to look at it now. You need to select all and delete. The important people will email you again. The unimportant ones will not. That is the filter."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/011-x-twitter.wav",
+   "block": "011-x-twitter",
+   "dur": 13.14,
+   "id": "011-x-twitter",
+   "ref": "Just spent $14 on a coffee and a croissant. The croissant was mid. The coffee was good but not $7 good. I miss 2015 prices."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/012-linkedin.wav",
+   "block": "012-linkedin",
+   "dur": 26.71,
+   "id": "012-linkedin",
+   "ref": "We’re hiring a senior backend engineer. Remote friendly, competitive salary, strong equity package, and genuinely interesting technical problems. If you’re looking for a role where you can have real impact at a growing company, send me a DM or tag someone who might be a good fit."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/013-linkedin.wav",
+   "block": "013-linkedin",
+   "dur": 39.68,
+   "id": "013-linkedin",
+   "ref": "Write a LinkedIn post about how after interviewing over 200 candidates this year, the single trait that separates great engineers from good ones is curiosity. Mention that the best candidates ask better questions than they give answers. They want to understand why a system was designed this way, what tradeoffs were considered, and what they would change if they could start over. End with the point that skills can be taught but genuine curiosity about how things work is much harder to develop."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/024-linkedin.wav",
+   "block": "024-linkedin",
+   "dur": 20.82,
+   "id": "024-linkedin",
+   "ref": "Interviewed 200 candidates this year. The ones who stood out were not the ones with the fanciest resumes. They were the ones who could explain what they built, why they built it that way, and what they would do differently next time."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/026-slack.wav",
+   "block": "026-slack",
+   "dur": 10.67,
+   "id": "026-slack",
+   "ref": "The deploy is done. Everything looks good on staging. All the smoke tests passed. Ready for prod whenever you want to push it."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/027-slack.wav",
+   "block": "027-slack",
+   "dur": 35.93,
+   "id": "027-slack",
+   "ref": "Ali, can you take a look at the slow query issue on the dashboard? It has been loading for over 4 seconds for customers with more than 10,000 records. I think we need an index on the created_at column but I want you to verify before we add the migration. Also check if the query planner is doing a sequential scan instead of an index scan because that would explain the performance cliff at high row counts. Let me know what you find by end of day."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/028-slack.wav",
+   "block": "028-slack",
+   "dur": 30.29,
+   "id": "028-slack",
+   "ref": "Write a message to the engineering channel saying that I am going to be doing a database migration tonight at 11 PM Eastern. It should take about 30 minutes. There will be a brief period of read-only mode during the cutover, probably about 5 minutes. No action needed from anyone, just a heads up in case they see alerts or get paged. I will post an update in the channel when it is complete. If anything goes wrong I will roll back and we will try again Thursday night."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/038-slack.wav",
+   "block": "038-slack",
+   "dur": 13.65,
+   "id": "038-slack",
+   "ref": "Heads up, I just pushed a hotfix to production for the timezone bug. No downtime, no migration. Just a one-line patch in the date formatter. If anyone sees weird timestamps in the next hour let me know."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/048-google-docs.wav",
+   "block": "048-google-docs",
+   "dur": 9.9,
+   "id": "048-google-docs",
+   "ref": "Add the updated pricing table to section 3 of the proposal document. Make sure the annual pricing shows the 20% discount compared to monthly."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/049-google-docs.wav",
+   "block": "049-google-docs",
+   "dur": 23.3,
+   "id": "049-google-docs",
+   "ref": "The deadline for the vendor evaluation report is next Friday. Please submit your individual vendor assessments by Wednesday so I have time to compile them into the final report. Each assessment should include a summary of the vendor’s strengths and weaknesses, pricing comparison, and your recommendation with a confidence level of high, medium, or low."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/065-notion.wav",
+   "block": "065-notion",
+   "dur": 10.58,
+   "id": "065-notion",
+   "ref": "Create a new page for the Q2 sprint retrospective. Add sections for what went well, what did not go well, and action items."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/066-notion.wav",
+   "block": "066-notion",
+   "dur": 24.75,
+   "id": "066-notion",
+   "ref": "Team directory update. Ali joined the backend team on Monday. His focus areas are API performance optimization and database query tuning. His onboarding buddy is Sarah. He sits in the downtown oﬀice on the 3rd floor near the engineering pod. His working hours are 9 AM to 6 PM Eastern. He prefers Slack for async communication and short video calls for anything that needs more than three back-and-forth messages."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/068-notion.wav",
+   "block": "068-notion",
+   "dur": 10.92,
+   "id": "068-notion",
+   "ref": "Running about 15 minutes late, traﬀic is terrible on the highway. Start without me and I’ll catch up when I get there. Save me a seat near the window if you can."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/069-notion.wav",
+   "block": "069-notion",
+   "dur": 29.18,
+   "id": "069-notion",
+   "ref": "Just left the grocery store. Got everything on the list except the almond milk because they were completely out. I grabbed oat milk instead, hope that works. Also picked up extra bananas, a pack of those cookies you like, some avocados that were on sale, and a rotisserie chicken for dinner. I also grabbed laundry detergent because I noticed we were almost out. Should be home in about 20 minutes depending on traﬀic."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/081-whatsapp.wav",
+   "block": "081-whatsapp",
+   "dur": 11.43,
+   "id": "081-whatsapp",
+   "ref": "Honestly the best coffee I’ve had in years was from a tiny shop in Melbourne. If you ever visit, skip the tourist spots and just walk around Fitzroy. The side streets have all the good stuff."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/082-whatsapp.wav",
+   "block": "082-whatsapp",
+   "dur": 12.12,
+   "id": "082-whatsapp",
+   "ref": "Hey, running about 10 minutes late. Traffic is insane on the bridge. Go ahead and grab a table and I will be there soon. Order me a water please."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/083-whatsapp.wav",
+   "block": "083-whatsapp",
+   "dur": 26.79,
+   "id": "083-whatsapp",
+   "ref": "Hey Mom, just wanted to let you know we landed safely. The flight was fine, a little turbulent over the mountains but nothing bad. The hotel is really nice, right on the beach like the pictures showed. We are going to grab dinner and then probably just crash early because we have been up since 4 AM. I will send photos tomorrow once we actually explore a bit. Love you, talk soon."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/084-whatsapp.wav",
+   "block": "084-whatsapp",
+   "dur": 14.42,
+   "id": "084-whatsapp",
+   "ref": "Can you send me that recipe you made last night? The pasta with the lemon and the capers. It was so good. I want to try making it this weekend."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/085-whatsapp.wav",
+   "block": "085-whatsapp",
+   "dur": 19.97,
+   "id": "085-whatsapp",
+   "ref": "Write a message to my landlord letting him know that the kitchen faucet has been leaking since Tuesday. It is a slow drip but it is getting worse. Ask when he can send someone to fix it and mention that I am available any morning this week before noon."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/087-claude-chat.wav",
+   "block": "087-claude-chat",
+   "dur": 28.33,
+   "id": "087-claude-chat",
+   "ref": "I'm a freelance graphic designer and I keep undercharging clients because I'm bad at estimating how long projects take. Help me build a simple pricing framework: walk me through how to figure out my hourly rate based on my income goals and expenses, how to translate that into project-based quotes, and how to add buffers for revisions so I stop losing money on scope creep."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/090-claude-chat.wav",
+   "block": "090-claude-chat",
+   "dur": 18.6,
+   "id": "090-claude-chat",
+   "ref": "Explain the difference between a 401 and a 403 HTTP status code like I am a junior developer who keeps mixing them up. Give me a simple analogy and a concrete example of when I would return each one in a REST API."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/091-claude-chat.wav",
+   "block": "091-claude-chat",
+   "dur": 37.46,
+   "id": "091-claude-chat",
+   "ref": "I have a CSV file with about 50,000 rows of customer support tickets from the last year. Each row has a ticket ID, customer email, category, priority level, time to first response in minutes, time to resolution in hours, and a satisfaction score from 1 to 5. I want you to analyze this data and tell me which categories have the worst resolution times, whether there is a correlation between response time and satisfaction score, and if there are any patterns in when tickets spike by day of week or time of day. Give me a summary with actionable recommendations I can present to my team."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/143-mail.wav",
+   "block": "143-mail",
+   "dur": 23.89,
+   "id": "143-mail",
+   "ref": "Hi Sarah, I wanted to follow up on our conversation from yesterday about the quarterly budget. I've reviewed the numbers you sent over and everything looks good on my end. Could we schedule a quick call sometime this week to finalize the details before the deadline on Friday? Let me know what times work best for you. Thanks, Harras Mansoor"
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/144-mail.wav",
+   "block": "144-mail",
+   "dur": 37.55,
+   "id": "144-mail",
+   "ref": "Dear Mr. Thompson, thank you for reaching out about the open position on our marketing team. We were very impressed with your background and experience, and we'd love to move forward with the next steps in the interview process. Are you available for a video interview next Tuesday or Wednesday afternoon? In the meantime, please feel free to review the attached job description and let us know if you have any questions. We're excited about the possibility of you joining our team and look forward to speaking with you soon. Best regards, Harras Mansoor"
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/146-mail.wav",
+   "block": "146-mail",
+   "dur": 10.33,
+   "id": "146-mail",
+   "ref": "Hi Jessica, just confirming our lunch meeting tomorrow at noon. I'll be at the Italian place on 5th Street. Let me know if anything changes. See you there."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/149-mail.wav",
+   "block": "149-mail",
+   "dur": 17.75,
+   "id": "149-mail",
+   "ref": "Hey team, quick reminder that the office will be closed next Monday for the holiday. If you have any urgent deliverables due Tuesday morning, please make sure they are submitted or scheduled before you leave on Friday. Enjoy the long weekend."
+  },
+  {
+   "audio": "streaming-dictation-asr/data/en-dictation/153-mail.wav",
+   "block": "153-mail",
+   "dur": 18.35,
+   "id": "153-mail",
+   "ref": "Hi Tomoko, thank you so much for taking the time to interview with us. It was a pleasure meeting you and learning about your experience at Figma. We will be making a decision by the end of this week and I will reach out as soon as we have news. Thanks again."
+  }
+ ],
+ "n": 32,
+ "name": "asr_probe_dictation",
+ "note": "public en-dictation quiet clips: a dictation-like probe, NOT the user's gold; veto key unused"
+}

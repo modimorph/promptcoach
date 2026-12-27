@@ -1,0 +1,25 @@
+#!/bin/bash
+cd "$HOME/cluster/voice-live" || exit 1
+PC=${VOICE_LIVE_PC:-100.100.0.10}
+check() {
+  local ok=0
+  for x in "TTS:http://$PC:8098/health" "rewriter-coach:http://$PC:8085/v1/models" "rewriter-voice:http://$PC:8097/health"; do
+    n=${x%%:*}; u=${x#*:}
+    r=$(curl -s -m 3 -o /dev/null -w "%{http_code} %{time_total}" "$u")
+    case "$r" in 200*) printf "  %-15s up   %4.0f ms\n" "$n" "$(echo "${r#* } * 1000" | bc)";; *) printf "  %-15s DOWN\n" "$n"; [ "$n" = TTS ] && ok=1;; esac
+  done
+  return $ok
+}
+case "$1" in
+  status) check; exit $?;;
+  pc-start) ssh pc "schtasks /run /tn voice-live-tts; schtasks /run /tn voice-live-fwd; schtasks /run /tn voice-live-rw" | tr -d '\r'; exit;;
+esac
+echo "PC models:"
+if ! check; then
+  echo "PC TTS is down. Trying to start the PC tasks once..."
+  ssh -o ConnectTimeout=5 pc "schtasks /run /tn voice-live-tts; schtasks /run /tn voice-live-fwd" >/dev/null 2>&1
+  for i in 1 2 3 4 5 6 7 8 9 10; do curl -s -m 2 -o /dev/null "http://$PC:8098/health" && break; sleep 2; done
+  check || echo "PC still down: the app starts with no voice until the PC answers (captions still work)."
+fi
+if [ "$1" = meeting ]; then shift; exec ./start.sh --engine stream "$@"; fi
+exec ./practice.sh --stream "$@"

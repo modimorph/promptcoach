@@ -1,0 +1,24 @@
+{
+  "written": "2026-11-29 (Mac only, headless sandbox, no PC access)",
+  "note": "Existing numbers copied from goal23/existing.md with source. Every empty cell is marked 'not measurable now'. Measurement jobs are pending until the PC is reachable (outside 19:00-23:30 for GPU).",
+  "latency": {
+    "rewriter": "server compute p50/p90 143/230 ms; wall Mac->PC p50/p90 437/645 ms (:8097), server 210/334 ms; llama-bench Q4_K_M decode 206.1 tok/s (fa0) 213.7 (fa1), prefill 6289.6/6819.2 tok/s at 120 tokens; prefill about 0.46 ms/token (29 tok/13.441 ms, one probe). Sources: fix-plan.md O2 21:10 and O3 21:06 (21 Nov 2026), latency-table.md",
+    "asr": "RTF 0.06 (rw+asr full-set run, V2.md); median 2.06 s per clip over hotspot (fix-plan.md line 101, 21 Nov). not measurable now: decode ms per second of audio for ASR alone and final lag in stream mode with the PC model, no PC access in this run",
+    "tts": "first audio p50/p90 40/47 ms server, 180/221 ms pipeline; RTF 0.16; 4 CPU threads (fix-plan.md O3 21:00-21:50, 21 Nov 2026)"
+  },
+  "memory": {
+    "rewriter": "VRAM about 3.2 GB (fix-plan.md O3 21:50, 21 Nov 2026). RAM: not measurable now: no PC access in this run",
+    "asr": "not measurable now: no PC access in this run (only the whole-PC 11.5 of 24.6 GB, plan section 1, is recorded)",
+    "tts": "not measurable now: no PC access in this run, RSS never recorded"
+  },
+  "quality_per_quantisation": {
+    "rewriter": "Q4_K_M: meaning 97.1%, register 100%, fluency 4.46 (fix-plan.md O2 21:10, 21 Nov 2026). Q8 and Q3: not measurable now: no PC access in this run, no GPU job possible",
+    "asr": "not measurable now: no PC access in this run; WER on the user's gate held-out at bf16, int8, 4-bit needs the PC and a verified held-out set (V2.md: dictation gold empty). Only 3.9% on 4 truth clips at bf16 exists, not his gate set",
+    "tts": "fp32 ECAPA cross-ref 0.542 (plan section 1). int8 ECAPA and WER, fp32 WER: not measurable now: no PC access in this run"
+  },
+  "device_targets": {
+    "rewriter": "not measurable now: no PC/Mac model run possible in this sandbox; 4B Mac MLX 4-bit never measured (kernels-plan.md), phone later",
+    "asr": "Mac MLX Qwen3-ASR median 1.08 s per clip, WER 3.0% on 4 clips, precision not stated (fix-plan.md line 101, 21 Nov 2026). MLX 8-bit export parity on the user's held-out: not measurable now: no PC access in this run",
+    "tts": "Mac CPU first audio 45 ms, RTF 0.150 (bench.md, 21 Nov 2026). CoreML FluidAudio and LiteRT: not measurable now: needs an iPhone/Android and no downloads over 1 GB in this brief"
+  }
+}

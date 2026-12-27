@@ -1,0 +1,19 @@
+[period]
+train_window = "00:00-23:59"
+eval_reserve_min = 5
+
+[paths]
+state_dir = "/mnt/c/cluster/prompt-coach/state-smoke"
+data_dir = "/mnt/c/cluster/prompt-coach/data-smoke"
+
+[teacher]
+max_per_period = 120
+max_minutes = 15
+
+[train]
+max_steps = 10
+min_rows = { sft = 20, kto = 20, dpo = 10 }
+
+[gate]
+min_golden = 5
+bootstrap = 300

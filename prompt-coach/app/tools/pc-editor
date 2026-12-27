@@ -1,0 +1,42 @@
+#!/bin/bash
+D="${PROMPTCOACH_EDITOR_DIR:-$HOME/.config/prompt-coach/editor}"
+prompt_of() {
+    /usr/bin/perl -e 'local $/; open(my $h, "<", $ARGV[0]) or exit 2; my $c = <$h>; $c = "" unless defined $c;
+        my $S = "# \xe2\x94\x80\xe2\x94\x80\xe2\x94\x80 Write your reply below this line " . ("\xe2\x94\x80" x 26);
+        my $i = index($c, $S);
+        if ($i < 0) { exit 3 if $c =~ /Claude.s last response \(for reference/; print $c; exit 0 }
+        $c = substr($c, $i + length($S)); $c =~ s/\A\r?\n\r?\n?//; print $c; exit 0' "$1"
+}
+f="${@: -1}"
+claim="$D/claimed.$$"
+if [ -n "$f" ] && [ -f "$D/request" ] && mv "$D/request" "$claim" 2>/dev/null; then
+    { read -r mode; read -r nonce; read -r deadline; } < "$claim"
+    rm -f "$claim"
+    case "$nonce" in *[!A-Za-z0-9-]*|"") nonce="";; esac
+    if [ -n "$nonce" ] && [ "$(date +%s)" -le "${deadline:-0}" ]; then
+        case "$mode" in
+            read)
+                cp "$f" "$D/read-$nonce.part" && mv "$D/read-$nonce.part" "$D/read-$nonce"
+                exit 0 ;;
+            write)
+                prompt_of "$f" > "$D/cur-$nonce"; rc=$?
+                if [ $rc = 3 ]; then
+                    cp "$f" "$D/read-$nonce.part" && mv "$D/read-$nonce.part" "$D/read-$nonce"
+                    echo unsafe > "$D/done-$nonce.part"
+                elif [ $rc = 0 ] && [ -f "$D/new-$nonce" ] && cmp -s "$D/cur-$nonce" "$D/expect-$nonce"; then
+                    cat "$D/new-$nonce" > "$f" && echo written > "$D/done-$nonce.part"
+                else
+                    cp "$f" "$D/read-$nonce.part" && mv "$D/read-$nonce.part" "$D/read-$nonce"
+                    echo changed > "$D/done-$nonce.part"
+                fi
+                rm -f "$D/expect-$nonce" "$D/new-$nonce" "$D/cur-$nonce"
+                mv "$D/done-$nonce.part" "$D/done-$nonce"
+                exit 0 ;;
+        esac
+    fi
+fi
+if [ -n "$PROMPTCOACH_REAL_EDITOR" ]; then exec $PROMPTCOACH_REAL_EDITOR "$@"; fi
+for c in code /opt/homebrew/bin/code /usr/local/bin/code; do
+    if command -v "$c" >/dev/null 2>&1; then exec "$c" -w "$@"; fi
+done
+exec vi "$@"

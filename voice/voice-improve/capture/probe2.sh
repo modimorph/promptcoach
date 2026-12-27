@@ -1,0 +1,1 @@
+find ~/vi/capture -maxdepth 3 | head -30; for d in ~/vi/capture/keep/day0/*; do echo $d $(ls $d | wc -l); done; ls /mnt/c/cluster/voice-live/voice; ls /mnt/c/cluster/ | grep -i -E "standin|ref|owner|voice|rec" | head; ls ~/ | head -50
