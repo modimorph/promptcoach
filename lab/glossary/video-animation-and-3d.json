@@ -1,0 +1,227 @@
+{
+ "domain": "Video, animation and 3D",
+ "terms": [
+  {
+   "term": "contact sheet",
+   "meaning": "one image of many sampled frames, for review or to batch vision calls",
+   "triggers": [
+    "sampled frames",
+    "batch vision",
+    "vision calls"
+   ],
+   "aliases": [
+    "frame grid"
+   ]
+  },
+  {
+   "term": "coarse-to-fine",
+   "meaning": "iterate cheaply at low resolution and finish only the winner",
+   "triggers": [
+    "iterate cheaply",
+    "low resolution"
+   ],
+   "aliases": [
+    "draft then upscale"
+   ]
+  },
+  {
+   "term": "continuation conditioning",
+   "meaning": "feed the end of the previous clip so the next clip continues it",
+   "triggers": [
+    "previous clip",
+    "clip continues"
+   ],
+   "aliases": [
+    "last-frame chaining"
+   ]
+  },
+  {
+   "term": "seam at a clip join",
+   "meaning": "a visible jump or frozen frame where two generated clips meet",
+   "triggers": [
+    "visible jump",
+    "frozen frame",
+    "generated clips",
+    "clips meet"
+   ],
+   "aliases": [
+    "segment continuity"
+   ]
+  },
+  {
+   "term": "temporal inconsistency",
+   "meaning": "objects or motion change wrongly from frame to frame",
+   "triggers": [
+    "motion change",
+    "change wrongly"
+   ],
+   "aliases": [
+    "motion artifacts"
+   ]
+  },
+  {
+   "term": "cross-clip character consistency (reference image, seed)",
+   "meaning": "Keep one character across independent generations",
+   "triggers": [
+    "character across",
+    "across independent",
+    "independent generations"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "duration conditioning",
+   "meaning": "request 10 s, plan for 7-8 s of action",
+   "triggers": [
+    "request plan"
+   ],
+   "aliases": [
+    "clips render shorter than asked"
+   ]
+  },
+  {
+   "term": "first-frame conditioning vs reference-to-video",
+   "meaning": "image given as frame 1 or as identity reference",
+   "triggers": [
+    "image given",
+    "identity reference"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "handheld camera shake",
+   "meaning": "less aggressive virtual-camera movement",
+   "triggers": [
+    "less aggressive",
+    "aggressive virtual-camera",
+    "virtual-camera movement"
+   ],
+   "aliases": [
+    "reduce camera-motion amplitude"
+   ]
+  },
+  {
+   "term": "keyframed or simulated animation (rigid-body physics, IK)",
+   "meaning": "Motion produced from rules, not by hand",
+   "triggers": [
+    "motion produced"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "known model limits, constraint in negative prompt",
+   "meaning": "Avoid what the model renders badly",
+   "triggers": [
+    "model renders",
+    "renders badly"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "latency budget",
+   "meaning": "time per output minute as a target",
+   "triggers": [
+    "output minute"
+   ],
+   "aliases": [
+    "render-time ratio 10:1"
+   ]
+  },
+  {
+   "term": "lip-sync",
+   "meaning": "Mouth motion that follows the audio",
+   "triggers": [
+    "mouth motion"
+   ],
+   "aliases": [
+    "audio-driven talking-head conditioning, viseme quality"
+   ]
+  },
+  {
+   "term": "mux, audio-video sync, forced alignment",
+   "meaning": "Join separately made tracks in time",
+   "triggers": [
+    "join separately"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "parameter sweep, guidance scale range",
+   "meaning": "Try values across a range",
+   "triggers": [
+    "try values",
+    "values across",
+    "across range"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "physical-plausibility invariants (foot contact, momentum, no interpenetration)",
+   "meaning": "A general check set instead of fixing one artefact at a time",
+   "triggers": [
+    "general check",
+    "check set",
+    "set instead"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "previs plus video-to-video with depth/pose conditioning",
+   "meaning": "Rough 3D motion drives the generative model",
+   "triggers": [
+    "rough motion",
+    "motion drives",
+    "generative model"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "procedural variation within bounds (seeded randomisation)",
+   "meaning": "Controlled randomness in scene objects",
+   "triggers": [
+    "controlled randomness",
+    "scene objects"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "shot pacing (average shot length), continuity and identity consistency",
+   "meaning": "Cut rhythm and a stable look across clips",
+   "triggers": [
+    "cut rhythm",
+    "stable look",
+    "look across",
+    "across clips"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "streaming inference, causal autoregressive generation, time to first frame",
+   "meaning": "frames out while input still arrives, with a latency budget",
+   "triggers": [
+    "latency budget"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "super-resolution vs native resolution",
+   "meaning": "render small and enlarge with a model, or render big; a time vs quality trade-off",
+   "triggers": [
+    "render small",
+    "render big",
+    "quality trade-off"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "trim",
+   "meaning": "Cut the end of a clip to reuse",
+   "triggers": [
+    "trim"
+   ],
+   "aliases": [
+    "extract tail clip"
+   ]
+  }
+ ]
+}

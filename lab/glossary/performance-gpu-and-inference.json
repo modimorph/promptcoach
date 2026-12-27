@@ -1,0 +1,141 @@
+{
+ "domain": "Performance, GPU and inference",
+ "terms": [
+  {
+   "term": "profiling",
+   "meaning": "measure where time and memory go before changing code",
+   "triggers": [
+    "changing code"
+   ],
+   "aliases": [
+    "profile-guided optimisation",
+    "profile"
+   ],
+   "kind": "lever"
+  },
+  {
+   "term": "quantization",
+   "meaning": "shrink or split a model so it fits in GPU memory",
+   "triggers": [
+    "split model",
+    "gpu memory"
+   ],
+   "aliases": [
+    "CPU offload",
+    "VRAM budget"
+   ]
+  },
+  {
+   "term": "attention cost scales superlinearly with tokens",
+   "meaning": "full attention is quadratic in token count, so resolution drives time; sparse attention changes it",
+   "triggers": [
+    "full attention",
+    "token count",
+    "resolution drives",
+    "sparse attention",
+    "attention changes"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "context window too small for the setup",
+   "meaning": "Context length configured too low",
+   "triggers": [
+    "context length",
+    "length configured"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "frame rate, input-to-pixel latency (p95)",
+   "meaning": "A measurable smoothness target",
+   "triggers": [
+    "measurable smoothness",
+    "smoothness target"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "GPU scheduling, preemption, priority queue",
+   "meaning": "jobs yield the GPU to a higher-priority job and resume",
+   "triggers": [
+    "jobs yield",
+    "higher-priority job"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "peak memory",
+   "meaning": "highest RAM use during a run",
+   "triggers": [
+    "highest ram"
+   ],
+   "aliases": [
+    "OOM"
+   ]
+  },
+  {
+   "term": "preempt",
+   "meaning": "Stop running jobs",
+   "triggers": [
+    "stop running",
+    "running jobs"
+   ],
+   "aliases": [
+    "free the GPU, job queue"
+   ]
+  },
+  {
+   "term": "step caching (EasyCache, TeaCache)",
+   "meaning": "reuse intermediate results across denoising steps",
+   "triggers": [
+    "reuse intermediate",
+    "intermediate results",
+    "results across",
+    "across denoising",
+    "denoising steps"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tokens per second, prefill vs decode, memory-bound",
+   "meaning": "Speed of a local model",
+   "triggers": [
+    "local model"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "caching",
+   "meaning": "keep a result so the same work is not done twice",
+   "triggers": [
+    "keep result",
+    "done twice"
+   ],
+   "aliases": [
+    "cache"
+   ],
+   "kind": "lever"
+  },
+  {
+   "term": "batching",
+   "meaning": "group many small calls or writes into one",
+   "triggers": [
+    "small calls"
+   ],
+   "aliases": [
+    "batch"
+   ],
+   "kind": "lever"
+  },
+  {
+   "term": "I/O-bound vs CPU-bound",
+   "meaning": "is the time spent waiting on disk or network, or computing",
+   "triggers": [
+    "spent waiting"
+   ],
+   "aliases": [],
+   "kind": "lever"
+  }
+ ]
+}

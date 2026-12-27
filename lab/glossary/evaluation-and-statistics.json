@@ -1,0 +1,109 @@
+{
+ "domain": "Evaluation and statistics",
+ "terms": [
+  {
+   "term": "Pareto frontier",
+   "meaning": "the options that no other option beats on both quality and cost",
+   "triggers": [
+    "option beats"
+   ],
+   "aliases": [
+    "cost-quality trade-off"
+   ]
+  },
+  {
+   "term": "sample size",
+   "meaning": "enough cases, and equal cases per variant, to trust a gap",
+   "triggers": [
+    "enough cases",
+    "equal cases",
+    "trust gap"
+   ],
+   "aliases": [
+    "matched n per cell"
+   ]
+  },
+  {
+   "term": "stratified sample vs cherry-picking",
+   "meaning": "pick the subset by a rule that keeps each group represented",
+   "triggers": [
+    "group represented"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "A/B test with fixed seed and inputs",
+   "meaning": "Compare one variable only",
+   "triggers": [
+    "compare",
+    "variable"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "benchmark headroom",
+   "meaning": "test too easy to separate strong models",
+   "triggers": [
+    "separate strong",
+    "strong models"
+   ],
+   "aliases": [
+    "ceiling effect"
+   ]
+  },
+  {
+   "term": "comparable sales (comps), hedonic price model, rental yield",
+   "meaning": "Price a listing from similar past sales",
+   "triggers": [
+    "price listing",
+    "similar past",
+    "past sales"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "coverage against precision (threshold tuning)",
+   "meaning": "Trade matches found against match quality",
+   "triggers": [
+    "trade matches",
+    "matches found",
+    "found against",
+    "against match",
+    "match quality"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "semantic-similarity or edit-distance threshold",
+   "meaning": "A numeric limit on how far a rewrite may drift",
+   "triggers": [
+    "numeric limit",
+    "far rewrite",
+    "rewrite may",
+    "may drift"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "success rate with retry budget, effective sample size",
+   "meaning": "share of calls that produced a usable answer",
+   "triggers": [
+    "produced usable",
+    "usable answer"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "surrogate model with calibration and backtesting",
+   "meaning": "Cheap predictor checked against real scores",
+   "triggers": [
+    "cheap predictor",
+    "predictor checked",
+    "checked against",
+    "against real",
+    "real scores"
+   ],
+   "aliases": []
+  }
+ ]
+}

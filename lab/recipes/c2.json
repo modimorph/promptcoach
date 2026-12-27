@@ -1,0 +1,9 @@
+{
+  "name": "c2",
+  "prompt": "rewrite_c2.txt",
+  "sizes": { "medium": "size_medium_v10.txt" },
+  "hints": "hints.txt",
+  "glossaryHints": true,
+  "hintLimit": 2,
+  "temperature": 0.2
+}

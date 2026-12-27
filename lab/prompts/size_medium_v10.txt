@@ -1,0 +1,1 @@
+LENGTH: The message has {words} words. A chat message or a short request keeps about the same length: {min} to {max} words. A long request with several asks may become shorter when you turn it into bullets, but it keeps every ask, fact and condition.

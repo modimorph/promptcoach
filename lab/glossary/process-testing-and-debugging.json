@@ -1,0 +1,177 @@
+{
+ "domain": "Process, testing and debugging",
+ "terms": [
+  {
+   "term": "acceptance test",
+   "meaning": "a run of the real thing, or a held-out test, that decides pass or fail",
+   "triggers": [
+    "held-out test",
+    "decides pass"
+   ],
+   "aliases": [
+    "end-to-end verification"
+   ]
+  },
+  {
+   "term": "dry run",
+   "meaning": "show what would happen and what it would cost, with no side effects",
+   "triggers": [
+    "side effects"
+   ],
+   "aliases": [
+    "cost estimate before a run"
+   ]
+  },
+  {
+   "term": "independent verifier (author and checker kept apart)",
+   "meaning": "the checker runs in a fresh context and its output is posted unchanged",
+   "triggers": [
+    "checker runs",
+    "fresh context",
+    "posted unchanged"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "asynchronous QA gate",
+   "meaning": "review runs in parallel, not blocking delivery",
+   "triggers": [
+    "review runs",
+    "blocking delivery"
+   ],
+   "aliases": [
+    "render-then-review"
+   ]
+  },
+  {
+   "term": "change detection, versioned snapshot, diff",
+   "meaning": "Detect new items since the last run",
+   "triggers": [
+    "items since"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "preflight check",
+   "meaning": "Verify preconditions before work",
+   "triggers": [
+    "verify preconditions"
+   ],
+   "aliases": [
+    "fail-fast guard"
+   ]
+  },
+  {
+   "term": "rank positions",
+   "meaning": "Places on a leaderboard",
+   "triggers": [
+    "places",
+    "leaderboard"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "red/blue team testing; \"black\" is probably black-box testing",
+   "meaning": "Attack, defend, test without internals",
+   "triggers": [
+    "attack defend",
+    "defend test",
+    "test without",
+    "without internals"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "reimplement from a reference (clean-room port)",
+   "meaning": "Start from proven public code",
+   "triggers": [
+    "proven public",
+    "public code"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "smoke test",
+   "meaning": "small run that proves the pipeline before the full one",
+   "triggers": [
+    "small run"
+   ],
+   "aliases": [
+    "canary run",
+    "pilot"
+   ]
+  },
+  {
+   "term": "soft guidance, advisory lint, non-blocking check",
+   "meaning": "Suggest, do not enforce",
+   "triggers": [
+    "suggest",
+    "enforce"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "symptom fix versus root-cause fix",
+   "meaning": "Hides the problem, does not remove it",
+   "triggers": [
+    "problem",
+    "remove"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "user simulator, scripted on-device end-to-end test",
+   "meaning": "an agent plays the user over the real phone, with recording",
+   "triggers": [
+    "agent plays",
+    "real phone"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "walking skeleton",
+   "meaning": "thinnest end-to-end pipeline first, then harden",
+   "triggers": [
+    "thinnest end-to-end",
+    "end-to-end pipeline"
+   ],
+   "aliases": [
+    "tracer bullet"
+   ]
+  },
+  {
+   "term": "root cause",
+   "meaning": "the real reason a bug happens, not the symptom",
+   "triggers": [
+    "real reason",
+    "reason bug",
+    "bug happens"
+   ],
+   "aliases": [
+    "root-cause fix"
+   ],
+   "kind": "lever"
+  },
+  {
+   "term": "regression test",
+   "meaning": "a test that fails on the bug and passes after the fix, so it cannot return",
+   "triggers": [
+    "cannot return"
+   ],
+   "aliases": [],
+   "kind": "lever"
+  },
+  {
+   "term": "minimal repro",
+   "meaning": "the shortest steps that always show the bug",
+   "triggers": [
+    "shortest steps",
+    "always show"
+   ],
+   "aliases": [
+    "minimal reproduction"
+   ],
+   "kind": "lever"
+  }
+ ]
+}

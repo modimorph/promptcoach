@@ -1,0 +1,288 @@
+{
+ "domain": "Design and UI",
+ "terms": [
+  {
+   "term": "persist UI state",
+   "meaning": "the app keeps sort, filters and progress across pages and restarts",
+   "triggers": [
+    "app keeps",
+    "keeps sort",
+    "sort filters",
+    "progress across",
+    "across pages"
+   ],
+   "aliases": [
+    "restore on relaunch"
+   ]
+  },
+  {
+   "term": "component library",
+   "meaning": "ready-made UI parts with consistent spacing and colour",
+   "triggers": [
+    "consistent spacing"
+   ],
+   "aliases": [
+    "design system"
+   ]
+  },
+  {
+   "term": "diff view",
+   "meaning": "two versions shown together so the change is visible",
+   "triggers": [
+    "versions shown",
+    "shown together"
+   ],
+   "aliases": [
+    "side-by-side comparison"
+   ]
+  },
+  {
+   "term": "card layout",
+   "meaning": "A repeatable tile with a fixed layout",
+   "triggers": [
+    "repeatable tile",
+    "fixed layout"
+   ],
+   "aliases": [
+    "feed card with fixed aspect ratio"
+   ]
+  },
+  {
+   "term": "color contrast (WCAG ratio), type hierarchy",
+   "meaning": "Minimum luminance contrast for text",
+   "triggers": [
+    "minimum luminance",
+    "luminance contrast"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "component gallery",
+   "meaning": "Options to pick from before building",
+   "triggers": [
+    "options",
+    "building"
+   ],
+   "aliases": [
+    "design variants for selection"
+   ]
+  },
+  {
+   "term": "conditional formatting, color scale (heatmap)",
+   "meaning": "Color cells by value",
+   "triggers": [
+    "color cells"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "dual live gauges (resource monitor)",
+   "meaning": "Two real-time meters, one per resource",
+   "triggers": [
+    "real-time meters"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "exploded view",
+   "meaning": "Parts separated in a 3D model",
+   "triggers": [
+    "parts separated"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "exploratory survey",
+   "meaning": "collect varied references before choosing",
+   "triggers": [
+    "collect varied",
+    "varied references"
+   ],
+   "aliases": [
+    "reference gathering"
+   ]
+  },
+  {
+   "term": "eyes-free, voice-first, audio-first UX",
+   "meaning": "every state must be spoken; no reliance on the screen",
+   "triggers": [
+    "state must"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "file explorer with context menu actions",
+   "meaning": "copy path, reveal, rename",
+   "triggers": [
+    "copy path",
+    "path reveal",
+    "reveal rename"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "layout archetypes, information architecture, wireframe variants",
+   "meaning": "structurally different screens, not recoloured copies",
+   "triggers": [
+    "structurally different",
+    "different screens",
+    "recoloured copies"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "overflow clipping",
+   "meaning": "Parent crops the tooltip",
+   "triggers": [
+    "parent crops"
+   ],
+   "aliases": [
+    "z-index of tooltip"
+   ]
+  },
+  {
+   "term": "persisted user preferences, design tokens, theming",
+   "meaning": "Settings saved per user",
+   "triggers": [
+    "settings saved"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "progressive disclosure, collapsible details blocks",
+   "meaning": "summary first, detail on demand",
+   "triggers": [
+    "summary",
+    "detail"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "rich-text clipboard, inline-styled HTML or exported images",
+   "meaning": "Pasting styled content into another editor",
+   "triggers": [
+    "pasting styled",
+    "styled content",
+    "another editor"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "scroll-driven (sticky) layout",
+   "meaning": "page content pinned while sections animate on scroll",
+   "triggers": [
+    "page content",
+    "content pinned",
+    "sections animate"
+   ],
+   "aliases": [
+    "scrollytelling"
+   ]
+  },
+  {
+   "term": "scrollspy table of contents, sticky sidebar nav",
+   "meaning": "Nav that highlights the current section",
+   "triggers": [
+    "current section"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "small multiples, treemap, heatmap, card vs list view",
+   "meaning": "small multiples, treemap, heatmap, card vs list view",
+   "triggers": [
+    "multiples treemap",
+    "treemap heatmap",
+    "heatmap card"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "state sync, optimistic update, event ordering",
+   "meaning": "UI shows the server state immediately",
+   "triggers": [
+    "server state",
+    "state immediately"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "sticky header (position: sticky)",
+   "meaning": "Header row stays visible while scrolling",
+   "triggers": [
+    "title row stays",
+    "header stays visible"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "story ring, status indicator, presence badge",
+   "meaning": "A colour ring that shows state per item",
+   "triggers": [
+    "colour ring",
+    "shows state"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "tooltip",
+   "meaning": "Text shown on hover",
+   "triggers": [
+    "text shown"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "typewriter",
+   "meaning": "typewriter",
+   "triggers": [
+    "typewriter"
+   ],
+   "aliases": [
+    "terminal animation"
+   ]
+  },
+  {
+   "term": "visual hierarchy",
+   "meaning": "size, weight and space show what matters first",
+   "triggers": [
+    "size weight",
+    "space show"
+   ],
+   "aliases": [],
+   "kind": "lever"
+  },
+  {
+   "term": "type scale",
+   "meaning": "a fixed set of font sizes with a clear ratio",
+   "triggers": [
+    "fixed set",
+    "font sizes",
+    "clear ratio"
+   ],
+   "aliases": [],
+   "kind": "lever"
+  },
+  {
+   "term": "spacing system",
+   "meaning": "spacing from one grid, for example multiples of 8 px",
+   "triggers": [
+    "example multiples"
+   ],
+   "aliases": [
+    "8-pt grid"
+   ],
+   "kind": "lever"
+  },
+  {
+   "term": "responsive breakpoints",
+   "meaning": "widths where the layout changes for phone, tablet and desktop",
+   "triggers": [
+    "layout changes",
+    "phone tablet"
+   ],
+   "aliases": [],
+   "kind": "lever"
+  }
+ ]
+}

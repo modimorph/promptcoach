@@ -1,0 +1,126 @@
+{
+ "domain": "Data and backend",
+ "terms": [
+  {
+   "term": "idempotency key",
+   "meaning": "doing the same thing twice has one effect; a stored key skips repeats",
+   "triggers": [
+    "processed twice",
+    "charged twice",
+    "same request twice"
+   ],
+   "aliases": [
+    "dedupe"
+   ]
+  },
+  {
+   "term": "corroboration (multi-source confirmation)",
+   "meaning": "Accept a fact only if several sources agree",
+   "triggers": [
+    "accept fact",
+    "several sources",
+    "sources agree"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "data dictionary, sample payload, data contract",
+   "meaning": "Each field with type and an example",
+   "triggers": [
+    "example"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "double counting, dedupe before aggregate",
+   "meaning": "Sum per event once; no cumulative + delta mix",
+   "triggers": [
+    "cumulative delta",
+    "delta mix"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "ingestion lag, eventual consistency, watermark",
+   "meaning": "Usage data becomes queryable after a delay",
+   "triggers": [
+    "usage data",
+    "data becomes",
+    "becomes queryable"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "measured vs derived metric, source of truth",
+   "meaning": "Only logged values count",
+   "triggers": [
+    "logged values",
+    "values count"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "per-event delta vs cumulative accounting",
+   "meaning": "Each row holds its own cost only",
+   "triggers": [
+    "row holds"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "point-in-time FX rate (as-of join)",
+   "meaning": "Convert at the rate of the listing date",
+   "triggers": [
+    "listing date"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "poll with timeout and backoff, pending state",
+   "meaning": "Show \"pending\" and retry rather than \"no data\"",
+   "triggers": [
+    "show pending",
+    "retry rather"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "rate limit, IP block, backoff, proxy, official API",
+   "meaning": "A service refuses repeated requests",
+   "triggers": [
+    "service refuses",
+    "refuses repeated",
+    "repeated requests"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "retention window with soft delete (archive)",
+   "meaning": "keep data, hide after N days, restore on demand",
+   "triggers": [
+    "keep data",
+    "data hide",
+    "days restore"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "stream or filter a large JSON with a script (jq, timestamp filter)",
+   "meaning": "Process a 66 MB file without reading it into context",
+   "triggers": [
+    "file without",
+    "without reading"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "TTL cache, conditional request (ETag)",
+   "meaning": "Cached data expires on its own",
+   "triggers": [
+    "cached data",
+    "data expires"
+   ],
+   "aliases": []
+  }
+ ]
+}

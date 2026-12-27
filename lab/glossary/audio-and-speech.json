@@ -1,0 +1,132 @@
+{
+ "domain": "Audio and speech",
+ "terms": [
+  {
+   "term": "TTS text normalisation",
+   "meaning": "turn numbers and symbols into spoken words before speech",
+   "triggers": [
+    "turn numbers",
+    "spoken words"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "acoustic echo cancellation, half-duplex audio, duplicate TTS stream",
+   "meaning": "the mic hears the speaker, or two audio outputs overlap",
+   "triggers": [
+    "mic hears",
+    "audio outputs",
+    "outputs overlap"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "buffer underrun, barge-in, jitter buffer",
+   "meaning": "Playback gaps from late chunks or self-interruption",
+   "triggers": [
+    "playback gaps",
+    "late chunks"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "custom vocabulary, contextual biasing, hotwords",
+   "meaning": "bias the recogniser toward terms like \"Codex\" it has not seen",
+   "triggers": [
+    "recogniser toward",
+    "toward terms"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "filler-word removal, silence trimming with threshold (VAD)",
+   "meaning": "Cut non-speech and disfluencies",
+   "triggers": [
+    "cut non-speech"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "incremental streaming inference with endpointing (VAD) and low time-to-first-audio",
+   "meaning": "Start output before the speaker finishes",
+   "triggers": [
+    "start output",
+    "speaker finishes"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "per-speaker tracks, turn-taking gap, overlap and backchannel",
+   "meaning": "natural dialogue needs overlap and short gaps",
+   "triggers": [
+    "natural dialogue",
+    "dialogue needs",
+    "needs overlap",
+    "short gaps"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "real-time speech-to-speech conversion (cascaded STT, LLM, TTS)",
+   "meaning": "Fluent voice output in near real time",
+   "triggers": [
+    "fluent voice",
+    "voice output",
+    "near real"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "reference-clip quality for zero-shot voice cloning (sample rate, speaker similarity)",
+   "meaning": "Cleaner reference audio gives a closer clone",
+   "triggers": [
+    "cleaner reference",
+    "reference audio",
+    "audio gives",
+    "gives closer",
+    "closer clone"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "silent speech interface",
+   "meaning": "decode intended speech from muscle or throat signals",
+   "triggers": [
+    "decode intended",
+    "intended speech",
+    "throat signals"
+   ],
+   "aliases": [
+    "subvocalization EMG"
+   ]
+  },
+  {
+   "term": "sound effects (SFX)",
+   "meaning": "Non-speech sound layer for animation",
+   "triggers": [
+    "non-speech sound",
+    "sound layer"
+   ],
+   "aliases": [
+    "foley, separate from voice-over"
+   ]
+  },
+  {
+   "term": "VAD, idle timeout, wake-word gating, push-to-talk",
+   "meaning": "rules for when a turn opens and closes",
+   "triggers": [
+    "turn opens"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "voice consistency, speaker embedding or one TTS voice id",
+   "meaning": "Same speaker across generations",
+   "triggers": [
+    "speaker across",
+    "across generations"
+   ],
+   "aliases": []
+  }
+ ]
+}

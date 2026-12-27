@@ -1,0 +1,54 @@
+# Builds the app and runs the Swift and Python tests. Manual start only: macOS minutes on private repositories are billed at a higher rate.
+name: CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: "Run the macOS job (Swift build and 471 tests, billed at the macOS rate)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: lab
+        working-directory: lab
+        run: python -m pytest -q
+      - name: asr
+        working-directory: asr
+        run: python -m pytest -q
+      - name: voice guards
+        working-directory: voice/voice-live
+        run: python -m pytest -q tests/test_guard.py tests/test_rw_guard.py
+
+  swift:
+    if: ${{ inputs.macos }}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift --version
+      - name: build
+        working-directory: app
+        run: swift build
+      - name: test
+        working-directory: app
+        run: |
+          mkdir -p "$RUNNER_TEMP/home/cluster"
+          ln -sfn "$GITHUB_WORKSPACE" "$RUNNER_TEMP/home/cluster/prompt-coach"
+          CFFIXED_USER_HOME="$RUNNER_TEMP/home" swift test

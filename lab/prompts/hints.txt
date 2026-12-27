@@ -1,0 +1,3 @@
+NAMES: the message may describe these things without their name.
+{hints}
+Where the message clearly describes one of them, use its name for that same thing. If it does not, ignore the list. Do not add any name, technique, task, number or check that the message does not already describe.

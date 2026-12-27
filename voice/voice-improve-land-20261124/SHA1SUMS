@@ -1,7 +1,0 @@
-8a44d46166785d17c2afe33d3d26fe29d56eb1f5  ./autopilot/morning_report.py
-489999dc711493d4c8f9757d647583107b24ad31  ./queue/tests/test_voice_unload.py
-8f18460b9cfa97b88ad34026223a3060295ee75b  ./queue/voice_unload.py
-bda7e0c9942d8ac98369bc2bbe2cddd9fd8fc97b  ./rw/cycle.py
-f1ff9178184b22245473fc8ab087ea5dd2fe5554  ./rw/decision.py
-cae39984a4265d750fc621f8d549bc3166679ca4  ./rw/evalgen.py
-ba758e071ed2396589e1e72c6be2af30bdfeacfa  ./rw/tests/test_p1_honest_fail.py

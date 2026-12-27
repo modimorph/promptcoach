@@ -1,0 +1,47 @@
+{
+ "domain": "Git and CI",
+ "terms": [
+  {
+   "term": "merge queue",
+   "meaning": "the platform merges in order when the checks pass",
+   "triggers": [
+    "platform merges",
+    "checks pass"
+   ],
+   "aliases": [
+    "auto-merge"
+   ]
+  },
+  {
+   "term": "machine-readable output contract",
+   "meaning": "A parser needs a fixed format",
+   "triggers": [
+    "parser needs",
+    "needs fixed",
+    "fixed format"
+   ],
+   "aliases": [
+    "schema"
+   ]
+  },
+  {
+   "term": "required status check",
+   "meaning": "required status check",
+   "triggers": [
+    "required",
+    "status"
+   ],
+   "aliases": [
+    "branch protection rule"
+   ]
+  },
+  {
+   "term": "stale-review check against head SHA",
+   "meaning": "Review is current only while head commit is unchanged",
+   "triggers": [
+    "head commit"
+   ],
+   "aliases": []
+  }
+ ]
+}

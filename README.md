@@ -1,122 +1,165 @@
-# PromptCoach: the original system (archived 27 Dec 2026)
+# PromptCoach
 
-> Repository version: notes, plans, reports, status and live-test files, logs, run states and agent briefs were left out, code comments and Python docstrings were removed, and the owner appears as "the user". `MANIFEST.md` lists every left-out file. Paths below that point into `docs/`, `reports/`, `state/`, `runs/` or `logs/` refer to the local archive, not to this repository.
+PromptCoach is a macOS menu-bar app that helps a non-native English writer send clearer prompts to AI coding agents. It watches the text field you type into (terminals, Slack, browsers), and when you pause it shows a small box with a cleaner rewrite. Nothing in your text changes until you press **Use it** (Cmd+Return). The rewrite comes from a small language model on your own network. The repository also holds the lab that trains and gates new versions of that model, the dictation (speech-to-text) lab and the voice experiments.
 
-PromptCoach is a macOS app that watches what you type (or dictate) into any text field, sends it to a small language model, and shows a box with a cleaner rewrite that you can approve, deny or edit. Around the app sit three model tracks: the text rewriter, speech-to-text (STT) for dictation, and a voice track that rewrites spoken English and speaks it back in a cloned voice (TTS). Each track has a pipeline that collects data, cleans and splits it, trains a LoRA adapter overnight on the home PC (RTX 4090), evaluates it against the raw base model, and promotes it only if it wins.
+Version: **0.3.0** (27 Dec 2026). History of the project before this version: tag `original-2026-12-27`.
 
-This repository is the state of all of it before 27 Dec 2026, from the Mac and the PC. Files are the originals except the redacted copies listed in [MANIFEST.md](MANIFEST.md). Private data (typed prompts, recordings, transcripts, datasets built from them, adapters, weights, keys) is not here; the manifest gives its kind, size, record count and checksum so the flow stays readable.
-
-## The flow
+## Architecture
 
 ```mermaid
 flowchart LR
-  subgraph MAC["MacBook"]
-    A["PromptCoach.app<br/>capture typed text (Accessibility)"] --> E["popup events<br/>approve / deny / edit"]
-    D["Hammerspoon double-Shift<br/>dictation"] --> STTS["STT server"]
-    T["Claude Code transcripts<br/>(typed part only)"] --> H["harvest.py"]
-    E --> H
-    H --> C["clean.py<br/>filters, regex + gitleaks redaction, MinHash dedupe"]
-    MIC["voice-live mic sessions"] --> MP["mic_push.py (every 120 s)"]
+  subgraph Mac["Mac (this repo: app/)"]
+    F["Any text field<br/>(Terminal, Slack, browser)"] -->|Accessibility read,<br/>listen-only key tap| C["CaptureService<br/>trigger on pause"]
+    C --> R["OpenAIRewriter<br/>recipe + prompt + glossary hints"]
+    R --> G{"Address guard:<br/>home network only?"}
+    G -->|no| X["refuse, text unchanged"]
+    B["Box: Dismiss / Rewrite / Use it"] -->|Use it| F
+    E["Event log<br/>(no text in box_end)"]
   end
-  subgraph PC["PC, RTX 4090, WSL"]
-    C -->|push_to_pc.sh| DS["datasets.py<br/>train / dev / held-out, frozen golden set"]
-    MP --> CAP["capture/collector.py<br/>speaker filter, sealed store"]
-    CAP --> J["join.py, build_sets.py<br/>locked and gate splits"]
-    DS --> TE["27B teacher rewrites<br/>(cold-start SFT targets)"]
-    TE --> TR["LoRA training<br/>SFT (ran) / KTO, DPO (code only) / GRPO (never ran)"]
-    J --> TR2["voice nightly: rw QLoRA SFT,<br/>Qwen3-ASR LoRA, VoxCPM2 LoRA"]
-    TR --> EV["eval vs champion<br/>(champion = raw base model)"]
-    TR2 --> EV
-    EV --> G{"gate: every veto passes<br/>and teacher-free evidence says better?"}
-    G -->|yes| P["promote: ledger + hook,<br/>serve the new LoRA"]
-    G -->|no| R["reject: ledger entry,<br/>open reminder, label sheet"]
-    P --> S["serve: llama-server Qwen3.5-4B<br/>slots :8086/:8087 behind proxy :8085"]
-    R --> S
+  G -->|yes| P["coach_proxy :8085<br/>(serve/proxy)"]
+  subgraph PC["GPU PC on the home network (serve/, lab/, pc/)"]
+    P --> S1["llama-server slot A"]
+    P --> S2["llama-server slot B"]
+    N["Nightly lab: harvest, teacher, SFT LoRA,<br/>eval, gate, ledger"] -.->|only if the gate passes| P
   end
-  S -->|rewrite| A
-  STTS -->|text| A
+  P -->|streamed rewrite| B
+  B --> E
+  E -.->|harvest| N
 ```
 
-## The three models
+More: [docs/architecture.md](docs/architecture.md).
 
-Status as checked on 27 Dec 2026, 15:56-16:40 +03, read-only (no service or training started).
+## What is in the repo
 
-| Model | What it is | Training that actually ran | Last gate decision | Alive on 27 Dec 2026 |
-|---|---|---|---|---|
-| Text rewriter | Qwen3.5-4B Q4_K_M GGUF on the PC, llama-server slots :8086/:8087 behind `coach_proxy` :8085; LoRA lab in `prompt-coach/lab` | SFT LoRA (Unsloth/TRL): 3 trained challengers (19 Nov small q06 run, 19 Nov 4B run, 23 Nov 4B run); the 22 Nov run crashed (GPU memory). KTO/DPO coded, never had enough rows. GRPO not built. | 24 Nov 2026 01:01, `p00004` SFT **reject** (failing `approval`, `quality`). Champion is still `base` (`serve/arms.json`: `lora: null`). | **Yes, serving.** `:8085/health` = `ok`, model `coach`, 4.2 B params; app running on the Mac. **Training stopped**: PC task `cluster-coach-nightly` disabled; a GPU reservation from 25 Nov blocks the GPU guard. |
-| STT (dictation) | Qwen3-ASR-1.7B: Mac mlx-audio server :8790 or the PC server :8790; asrlab in `prompt-coach/asr`; voice ASR LoRA in `voice/voice-improve/asr` | Qwen3-ASR LoRA once on the night of 23 Nov (96 pseudo-labelled segments, 48 steps): voxpopuli WER 0.0448 base vs 0.0448 LoRA. asrlab weekly LoRA never triggered. | asrlab: "none: no challenger" (24 Nov report). No ASR decision file. | **No.** Checked on the PC itself on 27 Dec 16:45: nothing listens on :8790 there, PC task `voice-live-asr` disabled since its last run on 25 Nov 14:34 (`asr_server.log` last written then). On the Mac, launchd `com.owner.mlx-audio-stt` is not loaded and the Hammerspoon hotkey points at the PC :8790, so dictation has no server. The Mac pull job crashed every night on Python 3.9 (`str | None`) until its last log on 24 Dec. A separate speech server from another project (not in this repo) runs in WSL on the PC, bound to 127.0.0.1 only. |
-| TTS (voice) and voice rewriter | Kyutai Pocket TTS with a clone embedding, PC :8098; voice rewriter `voice-rw` :8097; code in `voice/voice-live`, training in `voice/voice-improve` | rw QLoRA SFT once (23 Nov, 22 steps, loss 0.539). VoxCPM2 TTS LoRA once (23 Nov): worse, ECAPA similarity 0.1598 vs base 0.2047. GRPO (`rw/grpo.py`) and self-distillation never ran. | 23 Nov `20261123-rw` = `would_not` (guard fail 0.0745 vs 0.0638, meaning kept 0.95 vs bar 0.97). No TTS decision file. | **TTS: running, but not reachable from this Mac. Voice rewriter: no.** On the PC (27 Dec 16:45), task `voice-live-tts` (Pocket TTS in WSL on 127.0.0.1:18098) and task `voice-live-fwd` (`tcp_fwd.py` on 0.0.0.0:8098) run since 09:47; `GET 127.0.0.1:8098/health` on the PC = `ok`. Its synth counter rises about once a minute, which matches the server's own 60 s keep-warm (`run_tts.sh --keepwarm-s 60`), so no real request is visible since 09:47; the last real use seen on the Mac side is 22 Nov (voice-live logs). From the Mac, `:8098` times out while `:8085` on the same PC answers. Likely reason: an enabled Windows Firewall inbound **Block** rule for that `python.exe` (uv CPython 3.12) on the Private and Public profiles (Tailscale is Private), and no allow rule for 8098. Nothing listens on :8097 (`voice-live-rw` disabled since 25 Nov). PC task `voice-improve-nightly` disabled since 25 Nov; Mac mic uploader last uploaded on 22 Nov. |
-
-Proof sources: `prompt-coach/state/promote-ledger.jsonl`, `prompt-coach/reports/p00004-202611231900.md`, `prompt-coach/asr/reports/latest.json`, `docs/voice/logs/report-voice-training-20261124.md`, `docs/voice/logs/handover-voice-improve-20261124.md`, the PC task list and port probes in the archive report.
-
-## GRPO: what is true
-
-- Text rewriter: GRPO was **not built**. `prompt-coach/lab/ARMS.md` explains why (the popup gives one label per rewrite, so GRPO needs a reward model first) and defines an entry test (`gate.grpo_entry`: 300 labelled events, reward-model AUC >= 0.70, judge agreement >= 0.65). `config.toml` keeps GRPO out of `arm_rotation`.
-- Voice rewriter: `voice/voice-improve/rw/grpo.py` (TRL GRPOTrainer, reward in `rw/reward.py`, reward-hack audit in `rw/reward_audit.py`) was **written on 29 Nov but never ran**. It refuses to start because `queue/arms.toml [arm.R3]` has no `group_size`, `kl_beta` or `learning_rate`. `goal23/arm-costs.md` lists "R3 GRPO probe" as pending. No run log on the Mac or the PC.
-- STT: GRPO was **only planned** (arm R1 in `docs/prompt-coach/DICTATION-PLAN.md`: reward = 1 - WER plus hotword terms). A third-party GRPO fine-tune (Musci-ASR) was downloaded as a test arm and never evaluated.
-- TTS: no GRPO.
-
-## Where data lives and how it is processed
-
-| Step | Text rewriter | STT | Voice (rw, TTS) |
-|---|---|---|---|
-| Capture | app popup events (`data/events.jsonl`, schema in `prompt-coach/lab/schema.md`); typed prompts from Claude Code transcripts (`lab/coachlab/harvest.py`) | dictation audio and STT log (`data/audio`, `asr/asrlab/store.py`) | `voice/voice-improve/capture/collector.py` on the PC (ECAPA speaker filter, AES-GCM sealed store); Mac `ops/mic_push.py` |
-| Clean | `lab/coachlab/clean.py` (length and code filters, regex + gitleaks redaction, MinHash near-duplicates) | `asr/asrlab/splitter.py`, `verify.py`, `textnorm.py` | `capture/join.py`, `capture/purge.py` (audio 30 days, text 90 days) |
-| Split | `lab/coachlab/datasets.py`: hash split 10 % dev, newest 3 days of events = held-out, golden set frozen with a sha256 lock | `asrlab/splitter.py`, gold and held-out in `data/audio-keep` | `eval/build_sets.py`: bucket = sha256(salt:id), locked sessions vs gate set |
-| Teacher | Qwen3.8-27B writer on the PC (`lab/coachlab/teacher.py`, `lab/prompts/teacher_*.txt`) | faster-whisper agreement filter for pseudo-labels | the same 27B as teacher and judge (`rw/teacher_voice.py`, `rw/judge.py`) |
-
-## How to train each model (from the real scripts)
-
-Paths assume the original locations: `~/cluster/prompt-coach` on the Mac, `C:\cluster\...` = `/mnt/c/cluster/...` on the PC, WSL venvs `~/ft` (Unsloth/TRL) and `~/asr`, `~/tts`.
-
-Text rewriter (`prompt-coach/lab`, runbook `lab/PC-RUNBOOK.md`):
-1. Mac: `lab/scheduler/mac_daily.sh` harvests and cleans; `lab/scheduler/push_to_pc.sh` copies the lab, `data/clean/*.jsonl` and labels to the PC.
-2. PC: `lab/scheduler/pc_nightly.sh` runs `python -m coachlab.nightly run --max-attempts 3` (stages: regate, teacher, datasets, choose arm, `train.py`, `evalrun.py`, judge, `gate.py`, promote hook, report). Arm per night: `lab/week_schedule.toml` (one-week experiment 20-27 Nov) or `config.toml [train] arm_rotation`. Settings: LoRA r 16, alpha 32, lr 1e-4 (1e-5 for KTO/DPO), max 300 steps, base `~/coach/base/qwen3.5-4b` (`lab/config.pc.toml`).
-3. Mac: `lab/scheduler/mac_report.sh` pulls the report; label sheets come from `python -m coachlab.labels`.
-4. Tests: `cd prompt-coach/lab && python -m pytest`.
-
-STT (`prompt-coach/asr`):
-- PC nightly: `lab/scheduler/pc_asr_nightly.sh` runs `asrlab.nightly run` then `gate` (21:30-23:45). LoRA (`asrlab/train_lora.py`) only on Sunday when >= 100 accepted spans and >= 30 min of audio exist; text decoder only, replay mixed with public speech, loaded-keys check.
-- Voice ASR LoRA: `cd /mnt/c/cluster/prompt-coach/asr && ~/ft/bin/python /mnt/c/cluster/voice-improve/asr/train_asr.py --out DIR [--smoke]`.
-- Mac biasing patch for mlx-audio 0.6.5: `asr/tools/patch_mlx_audio_context.py` (`--revert` to undo).
-
-Voice (`voice/voice-improve`, rules in `queue/GOVERNANCE.md`, protocol in `eval/protocol.toml`):
-- PC task runs `nightly.sh` -> `queue/run.py` (18:00-23:50): rw cycle (data -> 27B teacher -> `rw/train_cycle.py` QLoRA -> `rw/evalgen.py` -> `rw/judge.py` -> `rw/decision.py`), then coach rewriter, coach ASR and gate, `queue/voice_unload.py reload`.
-- TTS LoRA: `~/tts/bin/python /mnt/c/cluster/voice-improve/tts/train_tts.py --out OUT [--smoke] [--steps 600]`.
-- GRPO probe (never run): `rw/grpo.py --rows ... --sft-adapter ...` after filling `[arm.R3]` in `queue/arms.toml`.
-
-## Promote or reject a new LoRA
-
-- Text (`lab/coachlab/gate.py`, `evidence.py`): the challenger LoRA faces the current champion (the raw base model until something wins) on a frozen golden set. Hard gates: meaning-guard fail rate lower than the champion's and at most 0.15, keep items, length, grammar, popup approval AUC. Only teacher-independent evidence can say "better": 30+ human A/B labels (PPI), a judge calibrated on human labels, or approval AUC up. Otherwise reject, write a 30-item label sheet, and let `regate` replay the scores once labels exist. Every decision goes to `state/promote-ledger.jsonl`; a reject stays an open reminder until a later winner addresses it.
-- Voice (`rw/decision.py`, `eval/gate.py`): any failed or missing veto = reject; the primary metric (blind A/B win rate, PPI 95 % lower bound > 0.5, 30 items) must beat the A/A noise gap. `promote_enabled` is hard-coded False.
-- Result: LoRAs did beat their raw base on the teacher-scored checks, but none passed the gate. The fine-tuned Qwen3-0.6B (19 Nov, `p00000-202611192000-q06`) had meaning-guard failures 0.117 against 0.492 for the raw 0.6B, and the 27B writer judge preferred it 83 to 6; it still failed `meaning_guard` (above the absolute cap in force then) and `quality`. The 4B LoRAs had 0.078 (19 Nov) and 0.086 (24 Nov) against 0.164 for the raw 4B, writer judge 38 to 14 and 33 to 17. Every one failed `quality`, which accepts only teacher-independent evidence: at least 30 of the owner's A/B labels on the period's pairs (PPI), or a judge calibrated on at least 20 owner labels with at least 0.70 agreement (the writer judge is the teacher's family, so it did not count uncalibrated), or a higher popup-approval AUC on at least 30 held-out events. None of these existed, so every decision was reject and the served model is still the base (sources: `prompt-coach/state/promote-ledger.jsonl`, `prompt-coach/reports/p00000-202611192000-q06.md`, `prompt-coach/lab/config.toml`).
-
-## Experiments in this repo
-
-| Experiment | Where |
+| Path | What it is |
 |---|---|
-| Overnight text training, gate decisions and voids | `prompt-coach/state/promote-ledger.jsonl`, `prompt-coach/reports/`, `pc/win/cluster/prompt-coach/state/runs/` |
-| One-week arm schedule, 20-27 Nov | `prompt-coach/lab/week_schedule.toml`, `docs/prompt-coach/WEEK-EXPERIMENT.md` |
-| 7-night simulation of the loop (no model) | `prompt-coach/lab/sim/simulate.py`, `prompt-coach/lab/sim-out/simulation.log` |
-| Prompt eval v0/v7/v8 (22 Nov) | `prompt-coach/lab/eval-20261122/RESULTS.md` |
-| Serving lab, latency, failover | `prompt-coach/serve/`, `prompt-coach/serve/results/` |
-| STT B0-B6 experiments | `prompt-coach/asr/runs/`, `prompt-coach/asr/reports/` |
-| Voice arms, nightly queue and board | `voice/voice-improve/queue/arms.toml`, `voice/voice-improve/reports/V*.md`, `docs/voice/logs/` |
-| Failure logs | `docs/prompt-coach/FAILURES.md`, `docs/voice/FAILURES.md` |
+| `app/` | The macOS app (Swift package: `CoachCore` library, `PromptCoach` app, `coachdemo` CLI, 471 unit tests) |
+| `lab/` | Text model lab: harvest, clean, datasets, teacher, LoRA training, evaluation, gate, promotion ledger, prompts, recipes, glossary |
+| `serve/` | Serving on the PC: blue-green proxy, llama-server scripts, latency and failover tools |
+| `ops/`, `tools/`, `download/` | Operations scripts, the `coach` command, PC download helpers |
+| `asr/` | Dictation (speech-to-text) lab |
+| `hammerspoon/` | Dictation hotkey and HUD for Hammerspoon |
+| `voice/` | Voice experiments: live voice rewriter and TTS (`voice-live`), nightly voice training (`voice-improve`) |
+| `pc/` | PC-only scripts that were not in the Mac tree |
+| `docs/` | Architecture, privacy, evaluation, training |
 
-## Layout
+## Set up the server address first
 
-| Folder | Contents |
-|---|---|
-| `prompt-coach/app` | Swift package: `CoachCore` library, `PromptCoach` app, tests, build scripts (`build_app.sh`, `make_dmg.sh`) |
-| `prompt-coach/lab` | text-model lab: `coachlab` (harvest, clean, datasets, teacher, train, evalrun, gate, ledger, nightly, week), prompts, scheduler, tests |
-| `prompt-coach/serve`, `ops`, `tools`, `download` | serving lab and proxy, PC bring-up chain, `coach` CLI, model download scripts |
-| `prompt-coach/asr` | STT lab (`asrlab`), tools, tests, run results |
-| `prompt-coach-hammerspoon` | dictation hotkey and HUD |
-| `voice/voice-improve` | voice nightly: capture, eval, rw (rewriter training incl. GRPO and self-distill code), asr, tts, queue, autopilot, board, power |
-| `voice/voice-live` | live voice app: stream, live, pc servers, bench, finetune, local-rw |
-| `voice/voice-improve-stage`, `voice/voice-improve-land-20261124` | the staging copy and the never-merged fix set of 24 Nov (only files that differ from live) |
-| `pc/` | files that existed only on the PC: run states, logs, PC-side scripts, adapter configs (no weights) |
-| `docs/` | plans, research notes, reports |
+The repository ships with **no server address**. Until you set one, the app's box says "Server not configured: set serverURL in ~/.config/prompt-coach/config.json" and `tools/coach try` prints "server not configured". Nothing is sent anywhere.
 
-Build the app (macOS 13+, Swift tools 6.0): `cd prompt-coach/app && swift build && swift test`, or `./build_app.sh` for a signed bundle.
+```bash
+git clone https://github.com/modimorph/promptcoach.git
+cd promptcoach
+mkdir -p ~/.config/prompt-coach
+cp app/config.example.json ~/.config/prompt-coach/config.json
+```
+
+Then edit `serverURL` in that file: your model server on the home network (for example `http://gpu-pc.local:8085/v1`), or `http://127.0.0.1:8099/v1` for the mock server below. Every key is in `app/Sources/CoachCore/Config.swift`.
+
+## Build (5 minutes)
+
+Requirements: macOS 13 or later, Xcode 16 or the Swift 6 toolchain (`swift --version`), Python 3.11 or later for the lab tests.
+
+```bash
+cd app
+swift build
+```
+
+The app reads its prompts, recipes and glossary from `~/cluster/prompt-coach/lab`. Either clone the repo to `~/cluster/prompt-coach`, or link it there:
+
+```bash
+mkdir -p ~/cluster && ln -s "$(cd .. && pwd)" ~/cluster/prompt-coach
+```
+
+## Test
+
+```bash
+swift test                         # in app/: 471 tests, 2 skipped (live-only)
+```
+
+If you did not link the repo to `~/cluster/prompt-coach`, point the tests at the clone instead (this is what the CI workflow does):
+
+```bash
+mkdir -p /tmp/pc-home/cluster && ln -sfn "$(cd .. && pwd)" /tmp/pc-home/cluster/prompt-coach
+CFFIXED_USER_HOME=/tmp/pc-home swift test
+```
+
+Python tests (stdlib plus pytest only):
+
+```bash
+cd ..                              # repo root
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+(cd lab && ../.venv/bin/python -m pytest -q)                 # 170 passed (168 and 2 skipped without gitleaks)
+(cd asr && ../.venv/bin/python -m pytest -q)                 # 33 passed, 2 skipped
+(cd voice/voice-live && ../../.venv/bin/python -m pytest -q tests/test_guard.py tests/test_rw_guard.py)   # 6 passed
+```
+
+Optional tools for the skipped tests:
+
+| Test | Needs | Without it |
+|---|---|---|
+| `lab/tests/test_harvest_clean.py`, two gitleaks tests | [gitleaks](https://github.com/gitleaks/gitleaks) at `~/.local/bin/gitleaks` | skipped: "gitleaks not installed" |
+| `asr/tests/test_mlx_export.py` | the `mlx-audio` uv tool and the MLX base model `mlx-community/Qwen3-ASR-1.7B-8bit` in the Hugging Face cache | skipped: "MLX base model ... not in the Hugging Face cache" |
+| `asr/tests/test_metrics.py`, one test | `jiwer` | skipped |
+
+The rest of the Python code (`ops/`, `serve/`, `voice/voice-improve`) needs PyTorch, NumPy or a GPU PC and has no CI.
+
+## Run without a model (2 minutes)
+
+The mock server fixes a few typos and answers like an OpenAI-compatible server, so you can see the full flow without a GPU:
+
+```bash
+python3 app/tools/mock_server.py --port 8099 &
+(cd app && swift run coachdemo)    # typed, pasted and approved scenarios against 127.0.0.1:8099
+kill %1
+```
+
+## Run for real
+
+1. Serve a model on a machine in your home network with an OpenAI-compatible API. The tested setup is `llama-server` (llama.cpp) with Qwen3.5-4B Q4_K_M on an RTX 4090, behind `serve/proxy/coach_proxy.py` on port 8085 (scripts in `serve/pc/`).
+2. Point `serverURL` in `~/.config/prompt-coach/config.json` at it (see "Set up the server address first").
+3. Build, sign and install: `app/build_app.sh --open`. The signing identity comes from `SIGN_IDENTITY` or `app/tools/make_signing_identity.sh` (Developer ID, then Apple Development, else a local self-signed one).
+4. Grant Accessibility and Input Monitoring when the onboarding window asks.
+5. Type in a terminal or Slack in English and pause for 2 s. Undo the install: `app/tools/rollback.sh`.
+
+`tools/coach` wraps the daily commands (`coach status`, `coach try "text"`, `coach doctor`, `coach approval`, `coach rollback`). Each has `--help`.
+
+## Configure
+
+| Setting | Where | Default |
+|---|---|---|
+| Server, model, endpoints and failover | `serverURL`, `model`, `endpoints`, `failoverTimeoutSec` in `config.json` | no server (the box says "Server not configured"), model `coach`, failover after 2.5 s |
+| Prompt recipe | `recipe` (`c2`, `v10`, `v9`, `v0`), files in `lab/recipes/` and `lab/prompts/` | `c2` |
+| When the box opens | `trigger.pauseMs`, `trigger.minWords`; menu "Show automatically in <app>" | 2 s pause; automatic box only in terminals and Slack, English only |
+| Box extras | menu "Box extras": chat context, shortcut line, box stays open | off |
+| Glossary hints | `glossaryHints`, files in `lab/glossary/` | on, at most 2 hints |
+| API key | environment variable only | none |
+
+Addresses: the app sends text only to the home network: private IPv4 ranges (10/8, 127/8, 172.16/12, 192.168/16, 100.64/10) and the names `localhost`, `*.local`, `*.ts.net`. Any other address, including redirects, is refused and the box says so. No environment variable can set an address.
+
+## Limits (stated honestly)
+
+- **Quality:** the live model (recipe `c2` on the 4B) gave 12 of 20 rewrites that both judges call perfect (nothing lost, nothing invented) on the first sealed exam of real prompts, and 8 of 20 on a second, newer sealed exam. The bars were 18 and 16 of 20. A hybrid with a large cloud model reached 15 of 20 on the first exam but sends text off the home network, so it is not used. See [docs/evaluation.md](docs/evaluation.md).
+- **No Mac-only model:** the app needs the model server on another machine. With that machine off or unreachable, there is no rewrite (the box says so). A local Mac server manager exists (`localServer` in `config.json`, bound to 127.0.0.1) but ships off and no Mac-only model passed a test.
+- **Trained models:** no LoRA has passed the promotion gate; the served model is the base model. The training trial of 27 Dec 2026 (SFT LoRA) also got 8 of 20 on the second exam and is not live. See [docs/training.md](docs/training.md).
+- **Install path:** the app reads prompts, recipes and glossary from `~/cluster/prompt-coach`.
+- **Glossary:** the shipped glossary has neutral, generated triggers, because the original triggers were the owner's own phrasing. Build your own with `tools/glossary.py`.
+- **Untested on this build (0.3.0):**
+  - The Ctrl+J fallback (`claudeCodeFallbackLines`): off by default, because its stop-midway test has not run.
+  - Lines starting with "/" or "!" inside a Claude Code rewrite with real keys (seen kept only in tmux tests).
+  - The Orca terminal live; History, Diff and Collapse with a physical mouse click (tested by Accessibility press only); box extras in real use; how many of 50 rapid presses reached the model.
+  - Not run live: fast double presses during a running rewrite, very long text, PC unreachable, a second display in the real app (covered only by the box test).
+- **Tested live on this build:** a repeated Cmd+Return after Use it (0.1 to 8 s, short and long text, Terminal and Claude Code): nothing submitted, text inserted once.
+- **Known issues:** Enter pressed while a clipboard write runs (about the first second after Use it) can submit the old, cut text; typing on turns the box into "listening" instead of hiding it; some new versions differ only slightly from the last one.
+
+## Privacy
+
+No typed or dictated text, test sets built from it, audio, model weights, keys or addresses are in this repository or its history. Text in tests and examples is invented. Details and the method used to check it: [docs/privacy.md](docs/privacy.md).
+
+## Continuous integration
+
+`.github/workflows/ci.yml` builds the app and runs the Swift and Python tests. It starts **only by hand** (Actions tab, "CI", Run workflow), because macOS runners on private repositories use paid minutes at a higher rate. Nothing runs on push or pull request.
+
+## Licence
+
+All rights reserved. See [LICENSE](LICENSE).

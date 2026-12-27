@@ -1,0 +1,124 @@
+{
+ "domain": "Operations and reliability",
+ "terms": [
+  {
+   "term": "event-driven trigger vs polling interval",
+   "meaning": "act when something changes, not on a fixed timer",
+   "triggers": [
+    "fixed timer"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "invariant",
+   "meaning": "a measurable rule (latency, uptime, no empty rows) checked automatically",
+   "triggers": [
+    "measurable rule",
+    "rule latency",
+    "latency uptime",
+    "empty rows",
+    "rows checked",
+    "checked automatically"
+   ],
+   "aliases": [
+    "SLO",
+    "non-functional requirement"
+   ]
+  },
+  {
+   "term": "auto-reconnect with exponential backoff, heartbeat, session resumption",
+   "meaning": "Recover a lost link without user action",
+   "triggers": [
+    "recover lost",
+    "lost link",
+    "link without",
+    "without user",
+    "user action"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "cost telemetry reconciliation",
+   "meaning": "metered cost matches billed cost",
+   "triggers": [
+    "metered cost",
+    "cost matches",
+    "matches billed",
+    "billed cost"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "escalation policy with retries, back-off, max attempts and quiet hours",
+   "meaning": "Timed reminders that stop",
+   "triggers": [
+    "timed reminders"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "flaky vs deterministic failure, retry with backoff, triage",
+   "meaning": "Separate transient from real failure",
+   "triggers": [
+    "separate transient",
+    "real failure"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "NAT traversal, overlay network, relay",
+   "meaning": "Reach a home machine from outside",
+   "triggers": [
+    "reach home",
+    "home machine"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "observability, alerting on failed or blocked runs",
+   "meaning": "know before someone reports it",
+   "triggers": [
+    "reports"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "per-client timeout budgets from measured p95 latency",
+   "meaning": "Timeouts sized to each service",
+   "triggers": [
+    "timeouts sized"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "polling a static JSON endpoint",
+   "meaning": "Page reads a published status file",
+   "triggers": [
+    "page reads",
+    "reads published",
+    "published status",
+    "status file"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "progress and ETA reporting",
+   "meaning": "the job reports percent and time left itself",
+   "triggers": [
+    "job reports",
+    "reports percent",
+    "left itself"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "scheduled job, idempotent trigger, bounded retry, resume by session id",
+   "meaning": "fire once, retry at most 3 times, resume the owning session",
+   "triggers": [
+    "times resume",
+    "owning session"
+   ],
+   "aliases": []
+  }
+ ]
+}

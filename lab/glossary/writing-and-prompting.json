@@ -1,0 +1,78 @@
+{
+ "domain": "Writing and prompting",
+ "terms": [
+  {
+   "term": "eval-driven prompt and harness iteration",
+   "meaning": "change prompts and rules only when a fixed test set shows a gain",
+   "triggers": [
+    "change prompts",
+    "fixed test",
+    "test set",
+    "set shows",
+    "shows gain"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "cheat sheet or study guide",
+   "meaning": "Dense revision notes",
+   "triggers": [
+    "dense revision",
+    "revision notes"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "context window input, length or verbosity control",
+   "meaning": "extra conversation lines as context; an output-size parameter",
+   "triggers": [
+    "extra conversation",
+    "conversation lines",
+    "output-size parameter"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "meta-prompting",
+   "meaning": "ask the model to improve the prompt before use",
+   "triggers": [
+    "improve",
+    "prompt"
+   ],
+   "aliases": [
+    "prompt rewriting"
+   ]
+  },
+  {
+   "term": "mnemonics, analogy, limiting numbers per minute",
+   "meaning": "reduce cognitive load",
+   "triggers": [
+    "reduce cognitive",
+    "cognitive load"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "register",
+   "meaning": "tone specification with a sample",
+   "triggers": [
+    "tone specification"
+   ],
+   "aliases": [
+    "colloquial style guide"
+   ]
+  },
+  {
+   "term": "style preset",
+   "meaning": "Fixed text injected per chosen style",
+   "triggers": [
+    "fixed text",
+    "text injected",
+    "chosen style"
+   ],
+   "aliases": [
+    "prompt prefix"
+   ]
+  }
+ ]
+}

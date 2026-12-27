@@ -1,0 +1,838 @@
+#!/usr/bin/env python3
+import argparse, base64, datetime as dt, glob, json, os, re, shutil, signal, subprocess, sys, tempfile, textwrap, threading, time, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+APP = "/Applications/PromptCoach.app"
+EXE = APP + "/Contents/MacOS/PromptCoach"
+LAB = ROOT + "/lab"
+PY = ROOT + "/.venv/bin/python"
+HEALTH = os.path.expanduser("~/.claude/skills/cluster-engineer/scripts/health.py")
+NOT_CONFIGURED = "server not configured: set serverURL in ~/.config/prompt-coach/config.json (see app/config.example.json)"
+
+
+def server_address():
+    try:
+        u = json.load(open(os.path.expanduser("~/.config/prompt-coach/config.json"))).get("serverURL") or ""
+    except (OSError, ValueError):
+        u = ""
+    m = re.match(r"https?://([^/:]+)(?::(\d+))?", u)
+    return (m.group(1), int(m.group(2) or 80)) if m else (None, 8085)
+
+
+PC_IP, PORT = server_address()
+LABELS = ROOT + "/data/labels"
+EVENTS = ROOT + "/data/events.jsonl"
+CFG_DIR = os.path.expanduser("~/.config/prompt-coach")
+PAUSE_FILE = CFG_DIR + "/pause-until"
+PANES = {"Accessibility": "Privacy_Accessibility", "Input Monitoring": "Privacy_ListenEvent"}
+OK, BAD, WARN = "\u2705", "\u274c", "\u26a0\ufe0f"
+
+
+def sh(cmd, timeout=30, **kw):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, **kw)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(cmd, 124, "", "timeout")
+    except FileNotFoundError as e:
+        return subprocess.CompletedProcess(cmd, 127, "", str(e))
+
+
+def app_pids():
+    r = sh(["pgrep", "-xf", EXE])
+    return [int(x) for x in r.stdout.split()]
+
+
+def app_probe(flag, timeout=20):
+    if not os.path.exists(EXE):
+        return None
+    with tempfile.NamedTemporaryFile(delete=False) as f:
+        path = f.name
+    try:
+        sh(["open", "-n", "-W", "--stdout", path, "-a", APP, "--args", flag], timeout=timeout)
+        for _ in range(40):
+            if os.path.getsize(path) > 0:
+                break
+            time.sleep(0.25)
+        return open(path).read()
+    finally:
+        os.unlink(path)
+
+
+def perms():
+    t = app_probe("--check-permissions")
+    if not t or "Accessibility:" not in t:
+        return None
+    return {"Accessibility": "Accessibility:    GRANTED" in t, "Input Monitoring": "Input Monitoring: GRANTED" in t}
+
+
+def login_state():
+    t = app_probe("--login-status")
+    m = re.search(r"Login item: (\S+)", t or "")
+    return m.group(1) if m else None
+
+
+def pc_health():
+    r = sh([HEALTH], timeout=90)
+    m = re.search(r"^pc +(HEALTHY|DEGRADED|DOWN)", r.stdout, re.M)
+    return m.group(1) if m else "unknown"
+
+
+def server():
+    if not PC_IP:
+        return None, NOT_CONFIGURED
+    try:
+        with urllib.request.urlopen(f"http://{PC_IP}:{PORT}/v1/models", timeout=3) as r:
+            j = json.load(r)
+        d = j.get("data") or j.get("models") or [{}]
+        return (d[0].get("id") or d[0].get("model") or d[0].get("name") or "?"), ""
+    except Exception as e:
+        return None, str(getattr(e, "reason", e))[:60]
+
+
+def ledger_age():
+    p = ROOT + "/state/promote-ledger.jsonl"
+    return dt.datetime.fromtimestamp(os.path.getmtime(p)).strftime("%d %b %H:%M") if os.path.exists(p) else "never"
+
+
+def ledger_facts():
+    code = ("import sys,json;sys.path.insert(0,'%s');from coachlab.ledger import Ledger;L=Ledger('%s/state');es=L.entries();lv=L._live(es);"
+            "d=[e for e,k in zip(es,lv) if k and e.get('type')=='decision'];"
+            "print(json.dumps({'champion':L.champion().get('id'),'last':d[-1] if d else None,'open':len(L.open_reminders())}))") % (LAB, ROOT)
+    r = sh([PY, "-c", code], timeout=20)
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception:
+        return None
+
+
+def sheets():
+    out = []
+    for d in glob.glob(LABELS + "/*/items.jsonl"):
+        p = os.path.dirname(d)
+        mt = os.path.getmtime(p + "/sheet.html") if os.path.exists(p + "/sheet.html") else os.path.getmtime(d)
+        out.append((mt, os.path.basename(p), p, not os.path.exists(p + "/labels.jsonl")))
+    return [(i, p, pend) for _, i, p, pend in sorted(out, reverse=True)]
+
+
+def prompt_line():
+    try:
+        sys.path.insert(0, ROOT + "/lab")
+        from coachlab import prompts as PR
+        by_id = {}
+        for i, line in enumerate(open(EVENTS)):
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            by_id[e.get("id", i)] = e
+        return "today, " + PR.line([e for e in by_id.values() if str(e.get("ts", ""))[:10] == dt.date.today().isoformat()])
+    except Exception as ex:
+        return f"approve rate by prompt: n/a ({type(ex).__name__})"
+
+
+def today_events():
+    n = ap = de = 0
+    today = dt.date.today().isoformat()
+    try:
+        for line in open(EVENTS):
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if str(e.get("ts", ""))[:10] == today:
+                n += 1
+                ap += e.get("decision") == "approve"
+                de += e.get("decision") == "deny"
+    except FileNotFoundError:
+        pass
+    return n, ap, de
+
+
+def last_event_ts():
+    try:
+        return json.loads(open(EVENTS).read().strip().splitlines()[-1]).get("ts")
+    except Exception:
+        return None
+
+
+def signature():
+    r = sh(["codesign", "-dv", "--verbose=2", APP])
+    t = r.stderr + r.stdout
+    m = re.search(r"Authority=(.*)", t)
+    return "adhoc" if "Signature=adhoc" in t else (m.group(1) if m else "unsigned")
+
+
+def agent_loaded(label):
+    return label in sh(["launchctl", "list"]).stdout
+
+
+AGENT = "com.cluster.coach.app"
+AGENT_PLIST = os.path.expanduser(f"~/Library/LaunchAgents/{AGENT}.plist")
+UID_ = os.getuid()
+
+
+def keepalive_loaded():
+    return sh(["launchctl", "print", f"gui/{UID_}/{AGENT}"]).returncode == 0
+
+
+def start_app():
+    if app_pids():
+        return True
+    if os.path.exists(AGENT_PLIST):
+        if keepalive_loaded():
+            sh(["launchctl", "kickstart", f"gui/{UID_}/{AGENT}"])
+        else:
+            sh(["launchctl", "bootstrap", f"gui/{UID_}", AGENT_PLIST])
+    else:
+        sh(["open", "-a", APP])
+    for _ in range(10):
+        time.sleep(0.5)
+        if app_pids():
+            return True
+    return False
+
+
+def stop_app():
+    pids = app_pids()
+    if keepalive_loaded():
+        sh(["launchctl", "bootout", f"gui/{UID_}/{AGENT}"])
+    for p in pids:
+        os.kill(p, signal.SIGTERM)
+    for _ in range(20):
+        if not app_pids():
+            return bool(pids)
+        time.sleep(0.25)
+    for p in app_pids():
+        os.kill(p, signal.SIGKILL)
+    return bool(pids)
+
+
+def src_newer_than_app():
+    srcs = glob.glob(ROOT + "/app/Sources/**/*.swift", recursive=True) + [ROOT + "/app/Package.swift"]
+    return bool(srcs) and os.path.exists(EXE) and max(os.path.getmtime(s) for s in srcs) > os.path.getmtime(EXE)
+
+
+def pc_uptime():
+    r = sh(["ssh", "-o", "ConnectTimeout=6", "-o", "BatchMode=yes", "pc", "powershell -NoProfile -Command \"((Get-Date)-(Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalMinutes\""], timeout=20)
+    try:
+        m = int(float(r.stdout.strip().splitlines()[-1]))
+    except (ValueError, IndexError):
+        return "unknown (ssh failed)"
+    return f"{m // 1440} d {m % 1440 // 60} h {m % 60} min"
+
+
+def train_window():
+    try:
+        w = re.search(r'train_window\s*=\s*"([^"]+)"', open(LAB + "/config.toml").read()).group(1)
+    except (OSError, AttributeError):
+        w = "unknown"
+    return f"{w} local (Istanbul); PC on 08:00-24:00, off 00:00-08:00; video renders win (gpuguard)"
+
+
+def pc_expected_off():
+    n = time.localtime()
+    return n.tm_hour < 8 or (n.tm_hour == 8 and n.tm_min < 30)
+
+
+def alert_line():
+    try:
+        st = json.load(open(CFG_DIR + "/alert-state.json"))
+    except (OSError, ValueError):
+        return f"{WARN} down alerts: no state yet (launchd com.cluster.coach.alert, every 5 min)"
+    if st.get("alerted"):
+        return f"{BAD} down alerts: ALERTED (down since {st.get('down_since', '?')[:16]}): {st.get('what', '')}"
+    if st.get("down_since"):
+        return f"{WARN} down alerts: down since {st['down_since'][:16]}, alert at 10 min" + (f"; {st['pending']} message queued until 08:00" if st.get("pending") else "") + " (down 23:55-08:30 is expected)"
+    return f"{OK} down alerts: armed, no incident (Telegram; no down alert 23:55-08:30; alert if not up by 08:30)"
+
+
+def cmd_status(a):
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        _status_body(a)
+    body = buf.getvalue()
+    bad = [l for l in body.splitlines() if l.startswith(BAD)]
+    if not bad:
+        print(f"{OK} ALL GOOD")
+    else:
+        first = bad[0][len(BAD):].strip()
+        reason, _, fix = first.partition("fix:")
+        print(f"{BAD} BROKEN: {reason.strip()} -> fix: {fix.strip() or 'coach doctor'}")
+    print(body, end="")
+
+
+def _status_body(a):
+    hl = {}
+    t = threading.Thread(target=lambda: hl.update(v=pc_health()))
+    t.start()
+    hs = {}
+    for k, f in (("perm", perms), ("login", lambda: None), ("server", server), ("ledger", ledger_facts)):
+        th = threading.Thread(target=lambda k=k, f=f: hs.update({k: f()})); th.start(); hs[k + "_t"] = th
+    for k in ("perm", "login", "server", "ledger"):
+        hs[k + "_t"].join()
+    pids = app_pids()
+    print(f"{OK if pids else BAD} app: {'running (pid ' + str(pids[0]) + ')' if pids else 'not running  fix: coach start'}")
+    pm = hs['perm']
+    if pm is None:
+        print(f"{BAD} permissions: unknown (app not installed or probe failed)  fix: coach setup")
+    else:
+        for k, v in pm.items():
+            print(f"{OK if v else BAD} {k}: {'granted' if v else 'MISSING  fix: coach setup'}")
+    al = keepalive_loaded()
+    print(f"{OK if al else WARN} keep-alive agent (start at login, restart on crash/hang): {'loaded' if al else 'not loaded (after Quit this is normal until next login)  fix: coach start'}")
+    if os.path.exists(PAUSE_FILE):
+        try:
+            left = float(open(PAUSE_FILE).read()) - time.time()
+            if left > 0:
+                print(f"{WARN} paused: {int(left // 60) + 1} min left  (coach resume)")
+        except ValueError:
+            pass
+    t.join()
+    h = hl.get("v")
+    print(f"{OK if h == 'HEALTHY' else BAD} PC: {h}" + ("" if h == "HEALTHY" else "  (policy to 27 Nov: PC ON 08:00-24:00, OFF 00:00-08:00" + (" - expected off now" if pc_expected_off() else "") + "; wake needs the user: coach pc wake)"))
+    print(f"{OK if h == 'HEALTHY' else BAD} PC uptime: {pc_uptime() if h == 'HEALTHY' else 'down'}")
+    print(f"{OK} training window: {train_window()}")
+    print(alert_line())
+    m, err = hs['server']
+    print(f"{OK if m else BAD} server :{PORT}: " + (f"answering, model {m}" if m else f"not answering ({err})"))
+    lf = hs['ledger']
+    if lf:
+        print(f"{OK} champion: {lf['champion']}  (Mac ledger copy synced {ledger_age()}; the PC may be newer; open reminders: {lf['open']})")
+        l = lf["last"]
+        if l:
+            print(f"{OK if l['decision'] == 'promote' else WARN} last nightly: {l['period']} {l['decision'].upper()}"
+                  + (f", failing {', '.join(l['failing'])}" if l.get("failing") else "") + f"  ({l['ts'][:16]})")
+        else:
+            print(f"{WARN} last nightly: no decision yet")
+    else:
+        print(f"{BAD} ledger: unreadable (lab venv?)  fix: coach doctor")
+    pend = [s for s in sheets() if s[2]]
+    print(f"{WARN if pend else OK} label sheets pending: {len(pend)}" + (f"  newest {pend[0][0]}  -> coach label" if pend else ""))
+    n, ap, de = today_events()
+    rate = f"{ap / (ap + de):.0%} approve ({ap} yes, {de} no)" if ap + de else "no approve/deny yet"
+    print(f"{OK} today: {n} events, {rate}")
+    print(f"{OK} {prompt_line()}")
+
+
+def cmd_try(a):
+    args = a.rest
+    port = PORT
+    for i, x in enumerate(args):
+        if x == "--model" and i + 1 < len(args):
+            port = {"4b": 8085, "27b": 8084, "06b": 8083, "0.6b": 8083}.get(args[i + 1], port)
+        if x == "--port" and i + 1 < len(args):
+            port = int(args[i + 1])
+    if not args:
+        print('usage: coach try [--model 4b|27b|06b | --port N] "text"'); return 2
+    if not os.environ.get("COACH_URL"):
+        if not PC_IP:
+            print(f"{BAD} {NOT_CONFIGURED}"); return 1
+        import socket
+        try:
+            socket.create_connection((PC_IP, port), timeout=3).close()
+        except OSError:
+            print(f"{BAD} PC server :{port} is not answering (PC off or model not started). Nothing sent.  Check: coach status")
+            return 1
+    return subprocess.call([ROOT + "/tools/try.sh"] + args)
+
+
+def cmd_start(a):
+    if not os.path.exists(EXE):
+        print(f"{BAD} app not installed.  Run: coach setup"); return 1
+    if app_pids():
+        print(f"{OK} already running"); return 0
+    ok = start_app()
+    print(f"{OK if ok else BAD} app {'started' if ok else 'did not start'}")
+    return 0 if ok else 1
+
+
+def cmd_stop(a):
+    was = stop_app()
+    print(f"{OK} app stopped" if was else f"{OK} app was not running")
+    return 0
+
+
+def _server_toggle(action):
+    r = sh(["scp", "-q", os.path.expanduser("~/cluster/prompt-coach/serve/pc/coach-server-toggle.ps1"), "pc:C:/cluster/prompt-coach/serve/pc/"], timeout=40)
+    r = sh(["ssh", "-o", "ConnectTimeout=10", "pc", f"powershell -NoProfile -ExecutionPolicy Bypass -File C:\\cluster\\prompt-coach\\serve\\pc\\coach-server-toggle.ps1 -Action {action}"], timeout=90)
+    print((r.stdout or r.stderr or "no answer from the PC").strip())
+    return 0 if r.returncode == 0 else 1
+
+
+def cmd_stop_server(a):
+    return _server_toggle("stop")
+
+
+def cmd_start_server(a):
+    return _server_toggle("start")
+
+
+def cmd_restart(a):
+    stop_app()
+    return cmd_start(a)
+
+
+def parse_dur(s):
+    m = re.fullmatch(r"(\d+)([smh]?)", s)
+    if not m:
+        raise SystemExit(f"bad duration {s!r}: use 30m, 1h, 90s")
+    return int(m.group(1)) * {"s": 1, "m": 60, "h": 3600, "": 60}[m.group(2)]
+
+
+def cmd_history(a):
+    exe = EXE if os.path.exists(EXE) else None
+    if not exe:
+        print(f"{BAD} the app is not installed ({EXE}). Run: coach setup"); return 1
+    cmd = [exe, "--history", "-n", str(a.n)] + (["--approved"] if a.approved else [])
+    r = sh(cmd, timeout=30)
+    sys.stdout.write(r.stdout)
+    if r.returncode:
+        sys.stderr.write(r.stderr); return r.returncode
+
+
+def cmd_pause(a):
+    sec = parse_dur(a.duration)
+    os.makedirs(CFG_DIR, exist_ok=True)
+    open(PAUSE_FILE, "w").write(str(int(time.time()) + sec))
+    print(f"{OK} paused for {max(1, sec // 60)} min (the app applies it within 2 s)" + ("" if app_pids() else f"  {WARN} app is not running"))
+
+
+def cmd_resume(a):
+    if os.path.exists(PAUSE_FILE):
+        os.unlink(PAUSE_FILE)
+    print(f"{OK} resumed (the app applies it within 2 s)")
+
+
+def cmd_logs(a):
+    if a.which == "app":
+        def fmt(l):
+            try:
+                e = json.loads(l)
+            except ValueError:
+                return None
+            return f"{str(e.get('ts', ''))[:19]}  {e.get('decision', '?'):8} {e.get('app', '?'):34} {e.get('trigger', '-'):14} {e.get('latency_ms', 0)} ms"
+        if not os.path.exists(EVENTS):
+            print(f"{WARN} no event log yet: {EVENTS}"); return 0
+        lines = [x for x in map(fmt, open(EVENTS).read().splitlines()[-a.n:]) if x]
+        print("\n".join(lines))
+        if a.follow:
+            p = subprocess.Popen(["tail", "-n", "0", "-f", EVENTS], stdout=subprocess.PIPE, text=True)
+            try:
+                for l in p.stdout:
+                    f = fmt(l)
+                    if f:
+                        print(f, flush=True)
+            except KeyboardInterrupt:
+                p.terminate()
+        return 0
+    if a.which == "gate":
+        files = [ROOT + "/ops/logs/gate.log"]
+    else:
+        files = sorted(glob.glob(ROOT + "/logs/mac-daily-*.log"))[-1:] + [ROOT + "/ops/chain.log"]
+        print("(Mac side: harvest/push log and the PC-up chain log. The PC's own nightly log stays on the PC: C:\\cluster\\prompt-coach\\logs)")
+    files = [f for f in files if os.path.exists(f)]
+    if not files:
+        print(f"{WARN} no log file yet"); return 1
+    return subprocess.call(["tail"] + (["-f"] if a.follow else []) + ["-n", str(a.n)] + files)
+
+
+def cmd_report(a):
+    reps = sorted(glob.glob(ROOT + "/reports/*.md"), key=os.path.getmtime)
+    if not reps:
+        print(f"{WARN} no report yet (the PC pushes one after a nightly run)")
+    else:
+        print(f"# {reps[-1]}\n")
+        print(open(reps[-1]).read())
+    dash = ROOT + "/docs/dashboard.html"
+    print(f"dashboard: {dash}" + ("" if os.path.exists(dash) else "  (missing: cd lab && ../.venv/bin/python -m coachlab.dashboard)"))
+    if a.open and os.path.exists(dash):
+        sh(["open", dash])
+
+
+def cmd_pc(a):
+    print(f"""{WARN} Wake-on-LAN is NOT set up. Nothing was sent. Setting it up changes the PC's BIOS/NIC settings and needs the user's approval.
+What it needs:
+  1. The PC's Ethernet MAC address (read it once while the PC is up; ssh cannot while it is off).
+  2. BIOS: "Wake on LAN" / "Power on by PCI-E" on. Windows NIC: "Wake on Magic Packet" on. Fast Startup off.
+  3. The PC on a cable. Wi-Fi wake is unreliable.
+  4. A sender on the PC's home LAN. The MacBook usually sits on the phone hotspot, and Tailscale does not carry broadcasts.
+     So an always-on home device (router with a WoL button, or a Pi) must send the magic packet.
+Until then: switch the PC on by hand, then run: coach status""")
+    return 0
+
+
+def cmd_label(a):
+    if a.regate:
+        return regate_for(a.regate)
+    allsh = sheets()
+    if a.sheet:
+        p = a.sheet.rstrip("/")
+        if not os.path.exists(p + "/items.jsonl"):
+            print(f"{BAD} sheet not found: {a.sheet}"); return 1
+        sel = [(os.path.basename(p), p, not os.path.exists(p + "/labels.jsonl"))]
+    else:
+        sel = [s for s in allsh if s[2]][:1]
+        if not sel:
+            print(f"{OK} no pending label sheet"); return 0
+    sid, path, pending = sel[0]
+    if not pending and not a.redo:
+        print(f"{WARN} {sid} is already labelled. Use --redo to label again."); return 1
+    work = path
+    if a.dry_run:
+        work = tempfile.mkdtemp(prefix="coach-label-dry-") + "/" + sid
+        shutil.copytree(path, work, ignore=shutil.ignore_patterns("labels.jsonl", "labels-progress.json", "export.json"))
+        print(f"DRY RUN on a copy: {work}  (the real sheet is not touched)")
+    done = run_label_ui(work, sid, a.keys)
+    if done is None:
+        return 0
+    exp = work + "/export.json"
+    json.dump({"sheet": sid, "ts": dt.datetime.now().astimezone().isoformat(), "labels": done}, open(exp, "w"))
+    r = sh([PY, "-m", "coachlab.labels", "import", exp, "--sheet", work], cwd=LAB)
+    print(f"import: {r.stdout.strip() or r.stderr.strip()}")
+    if r.returncode:
+        return 1
+    if os.path.exists(work + "/labels-progress.json"):
+        os.unlink(work + "/labels-progress.json")
+    if a.dry_run:
+        print(f"dry run: no push, no gate re-decision. A real run pushes the labels to the PC, runs the regate stage for {sid} and prints the decision.")
+        return 0
+    return regate_for(sid)
+
+
+def run_label_ui(work, sid, keys):
+    items = [json.loads(l) for l in open(work + "/items.jsonl")]
+    side = {}
+    for l in open(work + "/key.jsonl"):
+        k = json.loads(l); side[k["item"]] = k["a"]
+    prog_path = work + "/labels-progress.json"
+    got = json.load(open(prog_path)) if os.path.exists(prog_path) else {}
+    i = next((k for k, it in enumerate(items) if it["item"] not in got), len(items))
+    feed = iter(keys) if keys else None
+    if feed is None and sys.stdin.isatty():
+        import termios, tty
+        fd = sys.stdin.fileno()
+
+        def getkey():
+            old = termios.tcgetattr(fd)
+            try:
+                tty.setcbreak(fd)
+                return sys.stdin.read(1)
+            finally:
+                termios.tcsetattr(fd, termios.TCSADRAIN, old)
+    else:
+        def getkey():
+            return next(feed, None) if feed is not None else (sys.stdin.read(1) or None)
+    print(f"Sheet {sid}: {len(items)} pairs. Keys: a = A better, b = B better, s = same, u = back, q = save and quit.")
+    wrap = lambda s: textwrap.fill(s or "", 100, initial_indent="    ", subsequent_indent="    ")
+    while i < len(items):
+        it = items[i]
+        a_ = side[it["item"]]
+        b_ = "y" if a_ == "x" else "x"
+        print(f"\n[{i + 1}/{len(items)}] INPUT\n{wrap(it['input'])}\n  A\n{wrap(it[a_])}\n  B\n{wrap(it[b_])}")
+        print("  (a/b/s) > ", end="", flush=True)
+        k = getkey()
+        if k is None:
+            print("\ninput ended; progress saved, run coach label again")
+            json.dump(got, open(prog_path, "w")); return None
+        k = k.lower(); print(k)
+        if k in ("a", "b", "s"):
+            got[it["item"]] = {"a": "A", "b": "B", "s": "same"}[k]; i += 1
+        elif k in ("u", "\x7f", "\b") and i > 0:
+            i -= 1; got.pop(items[i]["item"], None)
+        elif k == "q":
+            json.dump(got, open(prog_path, "w")); print(f"saved {len(got)}/{len(items)}; run coach label to continue"); return None
+    return got
+
+
+def pcps(cmd, timeout=900):
+    enc = base64.b64encode(cmd.encode("utf-16-le")).decode()
+    return sh(["ssh", "-o", "ConnectTimeout=8", "pc", f"powershell -NoProfile -EncodedCommand {enc}"], timeout=timeout)
+
+
+def pc_reachable():
+    return "ok" in sh(["ssh", "-o", "ConnectTimeout=6", "pc", "echo ok"], timeout=20).stdout
+
+
+def regate_for(sid):
+    if not os.path.exists(f"{LABELS}/{sid}/labels.jsonl"):
+        print(f"{BAD} {sid} has no labels.jsonl yet. Run: coach label"); return 1
+    if sid.startswith("seed-"):
+        print(f"{OK} {sid} calibrates the judges only; it has no gate period to re-decide."); return 0
+    if not pc_reachable():
+        print(f"{WARN} PC is off. Labels are saved on the Mac. The 18:00 push sends them; the next nightly runs the regate stage and re-decides {sid}.")
+        print(f"   When the PC is up, run: coach label --regate {sid}")
+        return 0
+    p = sh(["bash", ROOT + "/lab/scheduler/push_to_pc.sh"], timeout=180)
+    print((p.stdout + p.stderr).strip()[-300:])
+    if p.returncode:
+        print(f"{BAD} push failed (rc {p.returncode})"); return 1
+    cmd = (f"& 'C:\\Program Files\\WSL\\wsl.exe' -d Ubuntu-24.04 -- bash /mnt/c/cluster/prompt-coach/ops/pc/stages.sh --period {sid} --stages inputs,regate; "
+           "'CHAIN_RC=' + $LASTEXITCODE")
+    r = pcps(cmd)
+    tail = [l for l in r.stdout.replace("\r", "").splitlines() if l.startswith(("RESULT", "LOCKED", "STAGE_ERROR", "EARLY_STOP", "CHAIN_RC"))]
+    print("\n".join(tail) or r.stderr[-300:])
+    sh(["scp", "-q", "pc:C:/cluster/prompt-coach/state/promote-ledger.jsonl", "pc:C:/cluster/prompt-coach/state/champion.json", ROOT + "/state/"], timeout=60)
+    g = tempfile.mktemp(suffix=".json")
+    s = sh(["scp", "-q", f"pc:C:/cluster/prompt-coach/state/runs/{sid}/gate-regate.json", g], timeout=60)
+    if s.returncode == 0:
+        j = json.load(open(g))
+        print(f"{OK if j['decision'] == 'promote' else WARN} gate re-decision for {sid}: {j['decision'].upper()}" + (f", failing: {', '.join(j['failing'])}" if j.get("failing") else ""))
+    else:
+        print(f"{WARN} no gate-regate.json for {sid}: the stage skipped it (not a quality-only reject, no scorer_log, or another champion). See RESULT above.")
+    return 0
+
+
+def cmd_setup(a):
+    res = []
+
+    def rec(ok, text):
+        res.append((ok, text)); print(f"{OK if ok else BAD} {text}", flush=True)
+    dry = a.dry_run
+    need = (not os.path.exists(EXE)) or src_newer_than_app() or a.rebuild
+    if need:
+        if dry:
+            rec(True, "app: would build and install (build_app.sh)")
+        else:
+            was_running = bool(app_pids())
+            print("building and installing (build_app.sh) ...", flush=True)
+            r = subprocess.run(["bash", ROOT + "/app/build_app.sh"], capture_output=True, text=True)
+            if r.returncode:
+                print(r.stdout[-800:] + r.stderr[-800:]); rec(False, "app: build/install failed"); return summary(res)
+            if was_running:
+                stop_app(); start_app()
+            rec(True, "app: built and installed in /Applications")
+    else:
+        rec(True, "app: installed and up to date")
+    pm = perms()
+    if pm is None:
+        rec(False, "permissions: probe failed"); return summary(res)
+    for name, ok in list(pm.items()):
+        if ok:
+            rec(True, f"{name}: granted"); continue
+        if dry:
+            rec(False, f"{name}: MISSING (a real run opens the pane and waits)"); continue
+        start_app()
+        sh(["open", f"x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?{PANES[name]}"])
+        print(f"   {name} missing. Settings is open: switch PromptCoach ON. Waiting up to {a.timeout} s ...", flush=True)
+        t0 = time.time(); granted = False
+        while time.time() - t0 < a.timeout:
+            time.sleep(2)
+            cur = perms()
+            if cur and cur[name]:
+                granted = True; break
+        rec(granted, f"{name}: " + ("granted" if granted else f"still MISSING after {a.timeout} s (run coach setup again)"))
+    if keepalive_loaded() or os.path.exists(AGENT_PLIST):
+        rec(True, "keep-alive agent: plist installed" + (" and loaded" if keepalive_loaded() else " (loads at next login)"))
+    else:
+        rec(False, f"keep-alive agent missing: {AGENT_PLIST}  (see FAILURES.md 21 Nov 2026)")
+    m, err = server()
+    rec(bool(m), f"PC server :{PORT}: " + (f"answering ({m})" if m else f"not answering ({err}); the app still works, rewrites wait for the PC"))
+    if dry:
+        rec(bool(app_pids()), "app: " + ("running" if app_pids() else "would launch"))
+    else:
+        rec(start_app(), "app: running")
+    return summary(res)
+
+
+def summary(res):
+    bad = [t for ok, t in res if not ok]
+    print("\n" + (f"{OK} setup complete" if not bad else f"{BAD} {len(bad)} item(s) need attention"))
+    return 0 if not bad else 1
+
+
+def cmd_doctor(a):
+    bad = 0
+
+    def line(ok, text, fix=None):
+        nonlocal bad
+        sym = OK if ok is True else WARN if ok is None else BAD
+        bad += ok is False
+        print(f"{sym} {text}" + (f"\n     fix: {fix}" if fix and ok is not True else ""), flush=True)
+    onpath = shutil.which("coach")
+    line(bool(onpath), f"coach on PATH: {onpath or 'no'}", f"ln -s {ROOT}/tools/coach ~/.local/bin/coach, and put ~/.local/bin on PATH (coach does not edit rc files)")
+    line(os.path.exists(PY), "lab venv", f"cd {ROOT} && python3 -m venv .venv, then install the lab requirements")
+    line(os.path.exists(HEALTH), "health.py present", "restore ~/.claude/skills/cluster-engineer")
+    inst = os.path.exists(EXE)
+    line(inst, "app installed in /Applications", "coach setup")
+    if inst:
+        sig = signature()
+        line(sig not in ("adhoc", "unsigned"), f"app signature: {sig}", "coach setup --rebuild (stable signing keeps the permission grants)")
+        line(not src_newer_than_app(), "app is newer than its sources", "coach setup")
+        line(bool(app_pids()), "app running", "coach start")
+        pm = perms()
+        if pm is None:
+            line(False, "permission probe failed", "coach setup")
+        else:
+            for k, v in pm.items():
+                line(v, f"{k} granted", "coach setup (opens the pane and waits)")
+        line(os.path.exists(AGENT_PLIST), "keep-alive agent plist (start at login + restart)", f"recreate {AGENT_PLIST}")
+        line(keepalive_loaded() or not app_pids(), "keep-alive agent loaded", "coach start")
+    line(os.path.exists(CFG_DIR + "/onboarded"), "onboarding finished once", "coach start, then finish the window")
+    ts = last_event_ts()
+    line(True if ts else None, f"event log {EVENTS}: last event {ts or 'none yet'}", "use the app in a text field; events appear there")
+    for lab in ("com.cluster.coach.harvest", "com.cluster.coach.report"):
+        line(agent_loaded(lab), f"launchd agent {lab} loaded", f"launchctl load ~/Library/LaunchAgents/{lab}.plist  (system setting: ask the user first)")
+    h = pc_health()
+    line(h == "HEALTHY", f"PC health: {h}", "switch the PC on (Wake-on-LAN not set up: coach pc wake). The Mac side works offline.")
+    m, err = server()
+    line(bool(m), f"server :{PORT}: " + (m or err), "it starts with the PC (task cluster-coach-serve); see coach logs gate")
+    lf = ledger_facts()
+    line(bool(lf), "ledger readable" + (f", champion {lf['champion']}" if lf else ""), "cd lab && ../.venv/bin/python -m pytest")
+    pend = [s for s in sheets() if s[2]]
+    line(None if pend else True, f"label sheets pending: {len(pend)}", "coach label (about 5 min)")
+    if a.full:
+        r = sh([PY, "-m", "pytest", "-q", "-p", "no:cacheprovider"], timeout=900, cwd=LAB)
+        line(r.returncode == 0, "lab pytest: " + (r.stdout.strip().splitlines() or ["?"])[-1], "see pytest output")
+    print("\n" + (f"{OK} all checks passed" if not bad else f"{BAD} {bad} check(s) failed"))
+    return 1 if bad else 0
+
+
+def cmd_audio(a):
+    root = os.environ.get("AUDIO_ROOT", ROOT + "/data/audio")
+    if not os.path.isdir(root):
+        print(f"{WARN} no audio folder yet ({root}); it appears after the first kept dictation")
+        return
+    files = [(f, os.stat(f)) for f in glob.glob(root + "/20??-??-??/*.opus")]
+    today = os.path.join(root, dt.date.today().isoformat())
+    td = [(f, st) for f, st in files if os.path.dirname(f) == today]
+    mb = lambda n: f"{n / 1e6:.2f} MB" if n >= 1e5 else f"{n / 1e3:.1f} KB"
+    print(f"today:  {len(td)} file(s), {mb(sum(st.st_size for _, st in td))}")
+    print(f"total:  {len(files)} file(s), {mb(sum(st.st_size for _, st in files))}, kept 30 days")
+    state = root + "/.last_sync"
+    if os.path.exists(state):
+        age = (time.time() - os.path.getmtime(state)) / 3600
+        pending = sum(1 for _, st in files if st.st_mtime > os.path.getmtime(state))
+        print(f"sync:   {open(state).read().strip()} ({age:.1f} h ago), {pending} file(s) waiting")
+    else:
+        print(f"sync:   never ({len(files)} file(s) waiting; runs nightly in mac_daily.sh)")
+    staging = glob.glob(root + "/.staging/*.wav")
+    if staging:
+        print(f"staged: {len(staging)} wav waiting for an event (removed after 30 min or 1 day)")
+
+
+ASR = ROOT + "/asr"
+
+
+def _asr(mod, args):
+    return subprocess.call([PY, "-m", f"asrlab.{mod}"] + args, cwd=ASR)
+
+
+def cmd_asr_verify(a):
+    return _asr("verify", (["--status"] if a.status else []) + ["-n", str(a.n)])
+
+
+def cmd_asr_label(a):
+    return _asr("label", ["--new-sheet"] if a.new_sheet else [])
+
+
+def cmd_asr(a):
+    rc = _asr("linkrate", [])
+    _asr("verify", ["--status"])
+    v = ASR + "/vocab/current.json"
+    if os.path.exists(v):
+        d = json.load(open(v)); print(f"vocab: {len(d['terms'])} terms, built {d['built']}")
+    r = ASR + "/reports/latest.json"
+    if os.path.exists(r):
+        d = json.load(open(r))
+        print(f"last ASR report {d.get('date')} {d.get('status')}: train {d.get('train', '-')}, gate {(d.get('last_gate') or {}).get('decision', '-')}")
+    else:
+        print("no ASR nightly report yet (PC task cluster-coach-asr, 21:30)")
+    return rc
+
+
+def cmd_glossary(a):
+    return subprocess.call([sys.executable, os.path.join(ROOT, "tools", "glossary.py")] + (a.rest or ["list"]))
+
+
+def cmd_local(a):
+    path = os.path.expanduser("~/.config/prompt-coach/config.json")
+    cfg = json.load(open(path)) if os.path.exists(path) else {}
+    if a.action == "status":
+        print(f"localFallback: {bool(cfg.get('localFallback', False))} ({path})")
+        return 0
+    cfg["localFallback"] = a.action == "on"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(cfg, f, indent=1); f.write("\n")
+    os.replace(tmp, path)
+    print(f"localFallback: {cfg['localFallback']} written to {path}. Run: coach restart")
+    return 0
+
+
+def cmd_approval(a):
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import approval
+    return approval.run(a.days)
+
+
+def cmd_rollback(a):
+    return subprocess.call([os.path.join(ROOT, "app", "tools", "rollback.sh")] + ([a.bundle] if a.bundle else []))
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="coach", formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 description="Prompt Coach from the terminal. It wraps the app, build_app.sh, try.sh, the lab labels CLI and health.py.",
+                                 epilog="Examples:\n  coach setup\n  coach status\n  coach try \"fix my grammar pls\"\n  coach label\n  coach pause 30m\n  coach logs gate -n 80\n  coach doctor")
+    sub = ap.add_subparsers(dest="cmd", metavar="command")
+
+    def add(name, fn, help):
+        p = sub.add_parser(name, help=help.split(". ")[0].rstrip("."), description=help); p.set_defaults(fn=fn); return p
+    p = add("setup", cmd_setup, "One pass, safe to repeat: install or update the app, grant both permissions (opens the pane, waits), enable open at login, check the PC server, launch.")
+    p.add_argument("--dry-run", action="store_true", help="change nothing; show what would happen")
+    p.add_argument("--rebuild", action="store_true", help="rebuild and reinstall even if the app is current")
+    p.add_argument("--timeout", type=int, default=300, help="seconds to wait per permission (default 300)")
+    add("status", cmd_status, "App, permissions, login item, PC, server and model, champion, last nightly, pending sheets, today's events.")
+    p = add("try", cmd_try, "Rewrite text through the PC server (wraps tools/try.sh). Flags: --model 4b|27b|06b, --port N.")
+    p.add_argument("rest", nargs=argparse.REMAINDER, metavar="[--model M] TEXT")
+    p = add("label", cmd_label, "Terminal A/B labelling of the newest pending sheet. Blind: A/B order is the sheet's random order. Saves, imports, then re-decides the gate.")
+    p.add_argument("--sheet", help="a sheet folder (default: newest pending)")
+    p.add_argument("--dry-run", action="store_true", help="work on a temporary copy; never import over the real sheet")
+    p.add_argument("--keys", help="feed keys non-interactively, e.g. abssab (tests)")
+    p.add_argument("--redo", action="store_true", help="label a sheet that already has labels")
+    p.add_argument("--regate", metavar="SHEET_ID", help="only push labels and re-run the gate decision for a labelled sheet (PC must be up)")
+    add("start", cmd_start, "Start the app.")
+    add("stop", cmd_stop, "Stop the app.")
+    add("stop-server", cmd_stop_server, "Stop the PC rewrite server (frees about 3.6 GB VRAM per slot). The watchdog keeps it off until start-server.")
+    add("start-server", cmd_start_server, "Start the PC rewrite server again.")
+    add("restart", cmd_restart, "Stop, then start the app.")
+    p = add("history", cmd_history, "Past rewrites, newest first: time, app, approved or denied, first line of the clean version. Same list as the History window (menu bar: History...).")
+    p.add_argument("-n", type=int, default=20, help="rows (default 20, the log keeps the last 200)")
+    p.add_argument("--approved", action="store_true", help="only approved rewrites")
+    p = add("pause", cmd_pause, "Pause popups for a while (default 1h). The app reads ~/.config/prompt-coach/pause-until.")
+    p.add_argument("duration", nargs="?", default="1h", help="30m, 1h, 90s (a bare number = minutes)")
+    add("resume", cmd_resume, "End a pause.")
+    p = add("logs", cmd_logs, "Tail a log: app (popup event log: time, decision, app, trigger, latency; never text), nightly (Mac harvest + PC-up chain), gate (gate stage).")
+    p.add_argument("which", nargs="?", choices=["app", "nightly", "gate"], default="app")
+    p.add_argument("-n", type=int, default=40, help="lines (default 40)")
+    p.add_argument("-f", "--follow", action="store_true")
+    p = add("report", cmd_report, "Print the latest daily report and the dashboard path.")
+    p.add_argument("--open", action="store_true", help="open the dashboard in the browser")
+    p = add("doctor", cmd_doctor, "Run every check; each failure prints a fix.")
+    p.add_argument("--full", action="store_true", help="also run the lab pytest suite")
+    add("audio", cmd_audio, "Dictation audio keep: today's count, size, last sync to the PC.")
+    add("asr", cmd_asr, "ASR loop status: link rate (B0), gold clips, word list, last nightly ASR report.")
+    p = add("asr-verify", cmd_asr_verify, "Say what you really said: plays kept dictation clips, shows the ASR text; Enter = right, e = fix it, x = unusable, q = quit. About 10 clips in 5 min.")
+    p.add_argument("-n", type=int, default=10, help="clips this session (default 10)")
+    p.add_argument("--status", action="store_true", help="counts only")
+    p = add("asr-label", cmd_asr_label, "Label splitter spans: e = ASR error (you said the fix), s = style, n = format only, ? = unsure. 100 spans calibrate the splitter.")
+    p.add_argument("--new-sheet", action="store_true", help="draw a new stratified sheet of 100 spans")
+    p = add("glossary", cmd_glossary, "Concept-chip glossary in lab/glossary: list, check, try TEXT, add --domain D --term T --meaning M --trigger PHRASE. The app reads it at start (coach restart).")
+    p.add_argument("rest", nargs=argparse.REMAINDER, metavar="list|check|try TEXT|add ...")
+    p = add("local", cmd_local, "Local Mac model (Qwen3-0.6B SFT on 127.0.0.1:8091) as fallback after the PC: on, off, status. Off by default. Then: coach restart.")
+    p.add_argument("action", choices=["on", "off", "status"])
+    p = add("approval", cmd_approval, "Approval rates for the last N days per prompt version and per app: strict and broad, boxes grouped, plus box_end counts. Never prints text.")
+    p.add_argument("--days", type=int, default=7, help="window in days (default 7)")
+    p = add("rollback", cmd_rollback, "Restore the app saved by the last install (app/backup-apps/LATEST) and restart it.")
+    p.add_argument("bundle", nargs="?", help="a backup bundle path (default: the latest)")
+    p = add("pc", cmd_pc, "PC helpers. `coach pc wake` only explains what Wake-on-LAN needs; it sends nothing.")
+    p.add_argument("action", choices=["wake"])
+    a = ap.parse_args()
+    if not a.cmd:
+        ap.print_help(); return 0
+    return a.fn(a) or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

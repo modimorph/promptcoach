@@ -1,0 +1,87 @@
+{
+ "domain": "Machine learning",
+ "terms": [
+  {
+   "term": "LoRA fine-tune with a held-out eval",
+   "meaning": "train a small adapter and score it on data it never saw",
+   "triggers": [
+    "train small",
+    "small adapter",
+    "never saw"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "data pipeline (ETL) plus continuous training with a champion/challenger gate",
+   "meaning": "Collect, clean, retrain on a schedule, promote only if the eval beats the current model",
+   "triggers": [
+    "collect clean",
+    "clean retrain",
+    "schedule promote",
+    "eval beats",
+    "current model"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "entity-to-theme mapping, classification and ranking",
+   "meaning": "Rule or model that links items to topics",
+   "triggers": [
+    "links items"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "model promotion and rollback gate",
+   "meaning": "Rule that decides whether a new adapter replaces the live one",
+   "triggers": [
+    "decides whether",
+    "adapter replaces"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "single-pass extraction, rule-based pre-filter",
+   "meaning": "One call does classify and enrich",
+   "triggers": [
+    "classify",
+    "enrich"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "small classifier or reranker over embeddings",
+   "meaning": "cheap model ranks candidates before a big model reads",
+   "triggers": [
+    "cheap model",
+    "model ranks",
+    "ranks candidates",
+    "big model",
+    "model reads"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "temporal video understanding, frame sampling, token cost",
+   "meaning": "the reviewer must see motion across frames, not isolated pictures",
+   "triggers": [
+    "reviewer must",
+    "must see",
+    "see motion",
+    "motion across",
+    "across frames",
+    "isolated pictures"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "video-capable VLM, video-language model",
+   "meaning": "VLA is vision-language-action for robots",
+   "triggers": [
+    "vision-language-action",
+    "robots"
+   ],
+   "aliases": []
+  }
+ ]
+}

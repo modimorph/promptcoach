@@ -1,0 +1,9 @@
+{
+  "name": "v10",
+  "prompt": "rewrite_v10.txt",
+  "sizes": {
+    "medium": "size_medium_v10.txt"
+  },
+  "hints": "hints.txt",
+  "glossaryHints": true
+}

@@ -1,0 +1,164 @@
+{
+ "domain": "OS, desktop and devices",
+ "terms": [
+  {
+   "term": "embedded terminal (PTY bridge)",
+   "meaning": "a terminal inside an app window, driven by the app",
+   "triggers": [
+    "terminal inside",
+    "app window",
+    "window driven"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "memory pressure",
+   "meaning": "RAM runs out and the system swaps; lower the priority of background jobs",
+   "triggers": [
+    "ram runs",
+    "system swaps",
+    "swaps lower",
+    "background jobs"
+   ],
+   "aliases": [
+    "process priority"
+   ]
+  },
+  {
+   "term": "clipboard permission, bracketed paste",
+   "meaning": "Paste blocked by the terminal or OS",
+   "triggers": [
+    "paste blocked"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "create a bootable installer USB (GPT, UEFI)",
+   "meaning": "Write a Windows image to a USB stick",
+   "triggers": [
+    "write windows",
+    "windows image",
+    "usb stick"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "Dock icon, app reopen handler",
+   "meaning": "Re-show window on Dock click; \"deck\" means Dock",
+   "triggers": [
+    "re-show window",
+    "dock click",
+    "click deck",
+    "deck means",
+    "means dock"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "free provisioning profile expiry (7 days), re-signing automation",
+   "meaning": "Free signing certs expire weekly",
+   "triggers": [
+    "free signing",
+    "signing certs",
+    "certs expire",
+    "expire weekly"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "horizontal swipe pagination",
+   "meaning": "swipe gesture turns pages",
+   "triggers": [
+    "swipe gesture",
+    "gesture turns",
+    "turns pages"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "input-source provenance filter",
+   "meaning": "Separate user keystrokes from pasted content",
+   "triggers": [
+    "separate user",
+    "user keystrokes",
+    "pasted content"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "launchd keep-alive service plus scheduled job window",
+   "meaning": "A supervised daemon and a fixed run window",
+   "triggers": [
+    "supervised daemon",
+    "fixed run",
+    "run window"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "menu-bar status item",
+   "meaning": "small always-visible summary in the top bar",
+   "triggers": [
+    "small always-visible",
+    "always-visible summary",
+    "top bar"
+   ],
+   "aliases": [
+    "widget"
+   ]
+  },
+  {
+   "term": "multi-tap gesture bound to headset media-button events",
+   "meaning": "A custom button gesture mapped to an action",
+   "triggers": [
+    "custom button",
+    "button gesture",
+    "gesture mapped"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "native notification",
+   "meaning": "App window or notification instead of a browser tab",
+   "triggers": [
+    "app window",
+    "notification instead",
+    "browser tab"
+   ],
+   "aliases": [
+    "desktop window (Tauri)"
+   ]
+  },
+  {
+   "term": "palm rejection",
+   "meaning": "ignore palm touches while the stylus draws",
+   "triggers": [
+    "ignore palm",
+    "palm touches",
+    "stylus draws"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "pinch-to-zoom",
+   "meaning": "two-finger scale gesture",
+   "triggers": [
+    "two-finger scale",
+    "scale gesture"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "storage (Intel VMD) and network driver injection in setup",
+   "meaning": "Setup cannot see disk or network without a driver",
+   "triggers": [
+    "setup cannot",
+    "cannot see",
+    "see disk",
+    "network without",
+    "without driver"
+   ],
+   "aliases": []
+  }
+ ]
+}

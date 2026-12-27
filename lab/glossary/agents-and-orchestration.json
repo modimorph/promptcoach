@@ -1,0 +1,214 @@
+{
+ "domain": "Agents and orchestration",
+ "terms": [
+  {
+   "term": "concurrency cap",
+   "meaning": "run at most N jobs at once and queue the rest",
+   "triggers": [
+    "concurrency cap"
+   ],
+   "aliases": [
+    "bounded worker pool",
+    "job queue"
+   ]
+  },
+  {
+   "term": "retry budget",
+   "meaning": "a cap that stops a loop when it is stuck",
+   "triggers": [
+    "stops loop"
+   ],
+   "aliases": [
+    "max iterations",
+    "stop condition"
+   ]
+  },
+  {
+   "term": "critic loop",
+   "meaning": "a reviewer model scores each result against fixed criteria",
+   "triggers": [
+    "reviewer model",
+    "model scores",
+    "result against",
+    "against fixed",
+    "fixed criteria"
+   ],
+   "aliases": [
+    "LLM-as-judge with a rubric"
+   ]
+  },
+  {
+   "term": "heartbeat",
+   "meaning": "a cheap script checks that a job is alive and nudges or restarts it",
+   "triggers": [
+    "cheap script",
+    "script checks"
+   ],
+   "aliases": [
+    "stall watchdog"
+   ]
+  },
+  {
+   "term": "permission mode",
+   "meaning": "pre-approve safe tool calls and block destructive ones",
+   "triggers": [
+    "pre-approve safe",
+    "safe tool",
+    "tool calls",
+    "block destructive",
+    "destructive ones"
+   ],
+   "aliases": [
+    "allow and deny rules"
+   ]
+  },
+  {
+   "term": "background",
+   "meaning": "long job off the conversation thread",
+   "triggers": [
+    "long job",
+    "conversation thread"
+   ],
+   "aliases": [
+    "detached worker"
+   ]
+  },
+  {
+   "term": "bounded autonomy",
+   "meaning": "agent may choose how, but each step has a checkable target",
+   "triggers": [
+    "agent may",
+    "may choose",
+    "step has",
+    "has checkable",
+    "checkable target"
+   ],
+   "aliases": [
+    "acceptance criteria per step"
+   ],
+   "kind": "lever"
+  },
+  {
+   "term": "credential failover and session resume",
+   "meaning": "Switch accounts without losing sessions",
+   "triggers": [
+    "switch accounts",
+    "accounts without",
+    "without losing",
+    "losing sessions"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "guided walkthrough with step verification (computer-use agent)",
+   "meaning": "Software that points to the control, waits, checks, moves on",
+   "triggers": [
+    "control waits",
+    "waits checks",
+    "checks moves"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "orchestrator-worker, hierarchical delegation",
+   "meaning": "Lead spawns workers, collects results",
+   "triggers": [
+    "lead spawns",
+    "spawns workers",
+    "workers collects",
+    "collects results"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "reply-to routing",
+   "meaning": "tie an answer to one question and one session",
+   "triggers": [
+    "answer",
+    "question"
+   ],
+   "aliases": [
+    "correlation ID",
+    "thread per session"
+   ]
+  },
+  {
+   "term": "role-prompted agents",
+   "meaning": "same weights, different system prompts per role",
+   "triggers": [
+    "weights different",
+    "different system",
+    "system prompts"
+   ],
+   "aliases": [
+    "planner-critic split"
+   ]
+  },
+  {
+   "term": "rolling summary with a throttled (debounced) status update",
+   "meaning": "One pinned status post refreshed on a count rule",
+   "triggers": [
+    "pinned status",
+    "status post",
+    "post refreshed",
+    "count rule"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "routing, alias resolution, disambiguation",
+   "meaning": "map a spoken name to one session id",
+   "triggers": [
+    "map spoken",
+    "spoken name"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "scope guard, policy hook, permission sandbox",
+   "meaning": "A checker that watches another agent",
+   "triggers": [
+    "watches another",
+    "another agent"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "session fork",
+   "meaning": "each resume creates a new id linked to the original",
+   "triggers": [
+    "resume creates"
+   ],
+   "aliases": [
+    "resume lineage"
+   ]
+  },
+  {
+   "term": "session TTL, idle timeout",
+   "meaning": "Auto-expire long sessions",
+   "triggers": [
+    "auto-expire long",
+    "long sessions"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "slash commands (bot command menu)",
+   "meaning": "Registered commands with descriptions",
+   "triggers": [
+    "registered commands"
+   ],
+   "aliases": []
+  },
+  {
+   "term": "acceptance criteria",
+   "meaning": "acceptance criteria",
+   "triggers": [
+    "acceptance",
+    "criteria"
+   ],
+   "aliases": [],
+   "kind": "lever"
+  }
+ ]
+}
