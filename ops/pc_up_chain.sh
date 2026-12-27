@@ -1,5 +1,16 @@
 #!/bin/bash
 set -u
+usage() {
+  cat <<'USAGE'
+pc_up_chain.sh: when the PC is back, run the prompt-coach chain unattended up to the first eval-gate result.
+Every finished step writes ops/state/<step>.done and a rerun skips it; the whole chain is retried up to 4 times.
+  ops/pc_up_chain.sh start    run detached (nohup + caffeinate), pid in ops/state/chain.pid, log ops/chain.log
+  ops/pc_up_chain.sh status   alive or not, finished steps, last log lines
+  ops/pc_up_chain.sh stop     stop the chain and its SSH sessions
+  ops/pc_up_chain.sh run      run in the foreground (what start runs)
+  ops/pc_up_chain.sh dry      local checks only; touches nothing on the PC
+USAGE
+}
 OPS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(dirname "$OPS")"
 SMALL=${CHAIN_SMALL:-0}
@@ -439,5 +450,5 @@ case "${1:-}" in
     for f in "$OPS"/pc/*.py "$OPS"/parity.py; do python3 -m py_compile "$f" && echo "py ok  $f" || { echo "py FAIL $f"; rc=1; }; done
     (cd "$ROOT/lab" && ../.venv/bin/python -m coachlab.nightly period) && echo "period ok"
     exit $rc ;;
-  *) sed -n '2,8p' "$0"; exit 1 ;;
+  *) usage; exit 1 ;;
 esac

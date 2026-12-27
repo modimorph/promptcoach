@@ -9,7 +9,7 @@ final class RewriteOptionsTests: XCTestCase {
     private func cfg() -> CoachConfig { var c = CoachConfig(); c.promptDir = labPrompts; return c }
     private func sys(_ b: [String: Any]) -> String { (b["messages"] as! [[String: String]])[0]["content"]! }
     private func user(_ b: [String: Any]) -> String { (b["messages"] as! [[String: String]])[1]["content"]! }
-    private let text = "yeah i think we can do it but not this week, maybe next week after the migration is done, can you ask him if its ok"
+    private let text = "yes we can ship it but not this week, maybe next week after the office move is done, can you ask her if that is fine"
 
     func testSafetyCopiesEqualTheSharedFiles() throws {
         for s in RewriteSize.allCases {
@@ -79,7 +79,7 @@ final class RewriteOptionsTests: XCTestCase {
     func testContextEchoGuard() {
         let ctx = "Priya: can your team pick up the billing export bug before Friday? Finance needs the CSV for the Q4 close."
         let copied = "Can your team pick up the billing export bug before Friday? Finance needs the CSV for the Q4 close."
-        let good = "I think we can fix the billing export bug, but not this week. Please ask Tom if next week works."
+        let good = "We can ship it, but not this week. Please ask her if next week, after the move, is fine."
         XCTAssertTrue(PromptEcho.isContextEcho(output: copied, context: ctx, input: text))
         XCTAssertFalse(PromptEcho.isContextEcho(output: good, context: ctx, input: text))
         XCTAssertFalse(PromptEcho.isContextEcho(output: copied, context: "", input: text))

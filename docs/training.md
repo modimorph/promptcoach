@@ -38,8 +38,8 @@ What happened (Nov 2026): three LoRAs were trained (Qwen3-0.6B once, Qwen3.5-4B 
 
 ## Voice (`voice/voice-improve`)
 
-- Nightly queue (`queue/`) with arms in `queue/arms.toml`: rewriter QLoRA SFT (ran once, 23 Nov 2026), TTS LoRA for VoxCPM2 (ran once, worse than base on speaker similarity), ASR LoRA (ran once, no change on the public voxpopuli set).
-- `rw/grpo.py` is written but never ran: arm R3 in `queue/arms.toml` has no group size, KL weight or learning rate.
+- Nightly queue (`voice/voice-improve/queue/`) with arms in `voice/voice-improve/queue/arms.toml`: rewriter QLoRA SFT (ran once, 23 Nov 2026), TTS LoRA for VoxCPM2 (ran once, worse than base on speaker similarity), ASR LoRA (ran once, no change on the public voxpopuli set).
+- `voice/voice-improve/rw/grpo.py` is written but never ran: arm R3 in `voice/voice-improve/queue/arms.toml` has no group size, KL weight or learning rate.
 - Promotion is disabled in code (`promote_enabled = False`).
 
 ## Prompt recipes (no training)

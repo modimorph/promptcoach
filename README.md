@@ -54,6 +54,8 @@ mkdir -p ~/.config/prompt-coach
 cp app/config.example.json ~/.config/prompt-coach/config.json
 ```
 
+If you install over an older build, create this file first: older builds had the address compiled in, so the file may not exist, and a build from this repository rewrites nothing without it.
+
 Then edit `serverURL` in that file: your model server on the home network (for example `http://gpu-pc.local:8085/v1`), or `http://127.0.0.1:8099/v1` for the mock server below. Every key is in `app/Sources/CoachCore/Config.swift`.
 
 ## Build (5 minutes)

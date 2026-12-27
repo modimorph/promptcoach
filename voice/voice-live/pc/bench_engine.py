@@ -6,8 +6,8 @@ import vl_tts_server as V
 a = types.SimpleNamespace(weights=R + "/models/pocket/english", voice=R + "/cluster/voice-live/voice/owner_pocket_long.safetensors",
                           device=sys.argv[1], threads=int(sys.argv[2]), keepwarm_s=0)
 e = V.Engine(a)
-S = ["Hey, Alex, I have a question.", "So how would you say the performance is going this quarter?", "Are you there?",
-     "I don't know how to say that we are using the right procedure.", "Um.", "We're going to get it done by Friday, but it's a lot of work.",
+S = ["Hi, Sam, I have a question.", "So how would you say the project is going this month?", "Are you there?",
+     "I am not sure how to say that we follow the usual steps.", "Um.", "We're going to finish it by Friday, but it's a lot of work.",
      "Thanks everyone, let's move to the next topic.", "Could you share your screen, please?", "I think the numbers look good, but the timeline worries me.",
      "Okay, let me check and come back to you."] * 2
 fr, rtf = [], []

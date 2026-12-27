@@ -2,7 +2,7 @@
 [meta_v2]
 version = "v2.0"
 written = "2026-11-24"
-plan = "research/voice-live/PLAN-voice-improve.md (rev 22 Nov 00:08; 5.4, 5.5, 5.6, 6.1)"
+plan = "research plan, not in this repository"
 extends = "eval/protocol.toml"
 v1_sha256 = "00de884c23925eaedd1d92a93dd258e54cf12889d491828ddd13c54569c3e7a8"
 

@@ -625,7 +625,7 @@ def cmd_setup(a):
     if keepalive_loaded() or os.path.exists(AGENT_PLIST):
         rec(True, "keep-alive agent: plist installed" + (" and loaded" if keepalive_loaded() else " (loads at next login)"))
     else:
-        rec(False, f"keep-alive agent missing: {AGENT_PLIST}  (see FAILURES.md 21 Nov 2026)")
+        rec(False, f"keep-alive agent missing: {AGENT_PLIST}")
     m, err = server()
     rec(bool(m), f"PC server :{PORT}: " + (f"answering ({m})" if m else f"not answering ({err}); the app still works, rewrites wait for the PC"))
     if dry:

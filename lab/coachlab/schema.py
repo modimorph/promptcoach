@@ -1,4 +1,5 @@
-'Popup event schema v1 (see lab/schema.md). Stdlib only, so the app team can run it too.'
+"""Popup event schema v1 (stdlib only).
+Usage: python -m coachlab.schema validate FILE..."""
 from __future__ import annotations
 
 import datetime as dt

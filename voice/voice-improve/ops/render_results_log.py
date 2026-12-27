@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'render_results_log.py: render results.jsonl into the table of results-log.md (plan 5.5). V3b-2c.'
+'render_results_log.py: render results.jsonl into the table of results-log.md.'
 from __future__ import annotations
 
 import argparse

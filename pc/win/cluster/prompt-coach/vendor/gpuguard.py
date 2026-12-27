@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-'GPU guard for the harness . One shared check before every GPU stage of clipgen.'
+"""GPU guard: one shared check before every GPU stage.
+Usage: gpuguard.py selftest"""
 import json, urllib.request, datetime, json, os, re, subprocess, sys, time, urllib.request
 from pathlib import Path
 RES_DIR = Path.home() / "cluster" / "reservations"

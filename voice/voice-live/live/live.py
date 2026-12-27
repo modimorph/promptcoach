@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'voice-live v0: mic -> phrase endpointing -> STT  -> rewrite  + guard'
+"""voice-live: microphone -> phrase endpointing -> speech to text -> rewrite with guard -> speech."""
 import argparse
 import collections
 import io

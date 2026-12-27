@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'verify_eval: evaluator lock check .'
+'verify_eval: evaluator lock check.'
 from __future__ import annotations
 
 import argparse

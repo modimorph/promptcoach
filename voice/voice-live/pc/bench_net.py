@@ -1,8 +1,9 @@
 import asyncio, http.client, json, struct, sys, time, statistics as st
 H, P, N = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-S = ["Hey, Alex, I have a question.", "So how would you say the performance is going this quarter?", "Are you there?",
-     "I don't know how to say that we are using the right procedure.", "We're going to get it done by Friday, but it's a lot of work.",
-     "Thanks everyone, let's move to the next topic.", "Could you share your screen, please?", "Okay, let me check and come back to you."]
+S = ["Hi, Sam, I have a question.", "So how would you say the project is going this month?", "Are you there?",
+     "I am not sure how to say that we follow the usual steps.", "We're going to finish it by Friday, but it's a lot of work.",
+     "Thanks everyone, let's move to the next topic.", "Could you share your screen, please?",
+     "Okay, let me check and come back to you."]
 res = {"http_fresh": [], "http_keep": [], "ws": []}
 keep = http.client.HTTPConnection(H, P, timeout=10)
 def http_once(c):

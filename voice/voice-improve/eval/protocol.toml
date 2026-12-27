@@ -2,7 +2,7 @@
 [meta]
 version = "v1.0"
 written = "2026-11-21T22:39+03:00"
-plan = "research/voice-live/PLAN-voice-improve.md (rev 21 Nov 22:27)"
+plan = "research plan, not in this repository"
 
 [bootstrap]
 kind = "paired_block"

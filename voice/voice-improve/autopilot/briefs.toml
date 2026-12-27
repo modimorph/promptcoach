@@ -1,0 +1,37 @@
+[[brief]]
+id = "E1"
+section = "E1"
+model = "sonnet"
+kind = "build"
+deadline = "06:00"
+deps = []
+owns = ["eval/example_report.py"]
+tests = ["eval/tests/test_example_report.py"]
+check = ["python3 -m pytest -q eval/tests/test_example_report.py"]
+note = "Example brief: write a small report script and its test. Replace this file with your own briefs."
+
+[[brief]]
+id = "E2"
+section = "E2"
+model = "opus"
+kind = "design"
+deadline = "06:00"
+deps = ["E1"]
+owns = ["queue/example_design.md"]
+tests = []
+check = ["test -s queue/example_design.md"]
+note = "Example design brief that waits for E1."
+
+[[brief]]
+id = "E3"
+section = "E3"
+model = "sonnet"
+kind = "build"
+deadline = "06:00"
+deps = []
+owns = ["board/example_board.py"]
+tests = []
+check = ["python3 board/example_board.py --help"]
+needs_owner = true
+serving = false
+note = "Example brief that needs a human decision before it runs."

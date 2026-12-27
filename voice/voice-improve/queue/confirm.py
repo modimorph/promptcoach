@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'confirm.py: second-seed confirm (plan 5.5, change 2; protocol_v2 [confirm]). V3b-2b.'
+'confirm.py: second-seed confirm (protocol_v2 [confirm]).'
 from __future__ import annotations
 
 import datetime as dt

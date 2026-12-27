@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'Turn-taking score for one replay of one recording . Read-only on its inputs.'
+"""Turn-taking score for one replay of one recording. Read-only on its inputs."""
 import argparse
 import difflib
 import json

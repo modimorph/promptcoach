@@ -130,9 +130,9 @@ await scenario("5. typed after a paste: only the typed part is rewritten, the pa
 await scenario("6. double-Shift dictation (Hammerspoon + local ASR): clipboard + posted Cmd+V is STT, Approve", decision: "approve") {
     let hs = KeyOrigin.synthetic(bundleID: "org.hammerspoon.Hammerspoon")
     $0.dictation(.start, at: clock); tick(12); $0.dictation(.stop, at: clock); tick(2.3)
-    $0.noteClipboard("check the render queue on the pc and tell me why it is stuck", at: clock); tick(0.02)
+    $0.noteClipboard("check the print queue on the server and tell me why it is stuck", at: clock); tick(0.02)
     $0.key(KeyInput(chars: "v", keyCode: 9, command: true, origin: hs), at: clock); tick(0.1)
-    $0.valueChanged("check the render queue on the pc and tell me why it is stuck", at: clock)
+    $0.valueChanged("check the print queue on the server and tell me why it is stuck", at: clock)
 }
 await scenario("7. human Cmd+V while dictation records: stays pasted, must NOT popup", decision: nil) {
     $0.noteClipboard("a copied stack trace line", at: clock); tick(30)

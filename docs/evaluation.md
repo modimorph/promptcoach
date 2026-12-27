@@ -61,5 +61,5 @@ Speed for c2 on the PC: short rewrite median 302 ms (max 525 ms), first token at
 
 - `swift test` in `app/`: 471 unit tests (2 skipped: live-only).
 - `PromptCoach --box-test`: about 116 checks of the box on screen (placement, keys, contrast, history); needs a logged-in session with permissions.
-- `app/tools/e2e.sh`, `term_*_test.sh`: end-to-end checks against the mock server and real terminals; `tools/release_guard.sh` keeps test fixtures out of release builds.
+- `app/tools/e2e.sh`, `term_*_test.sh`: end-to-end checks against the mock server and real terminals; `app/tools/release_guard.sh` keeps test fixtures out of release builds.
 - `coach approval --days N`: approval rate per prompt version and app from the local event log.

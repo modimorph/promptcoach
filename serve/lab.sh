@@ -1,5 +1,18 @@
 #!/bin/bash
 set -u
+usage() {
+  cat <<'USAGE'
+serve/lab.sh: serving latency lab. Runs on the Mac; every model runs on the PC GPU.
+  serve/lab.sh preflight        health, GPU gate, push scripts, llama-server --help, model list
+  serve/lab.sh arms             list the arms
+  serve/lab.sh run ARM [ARM..]  run arms (each: GPU gate -> start server -> latency.py -> stop)
+  serve/lab.sh all              every arm whose inputs exist
+  serve/lab.sh sglang MODE      SGLang in WSL (bf16 | fp8 | ngram)
+  serve/lab.sh bench            llama-bench rows -> results/llama-bench.jsonl
+  serve/lab.sh compare          predicted vs measured table -> results/latency-table.md
+Never starts while another GPU job runs, with GPU use over 10 %, inside a reservation window or with under 6 GB VRAM free.
+USAGE
+}
 HERE="$(cd "$(dirname "$0")" && pwd)"
 RES="$HERE/results"; mkdir -p "$RES/arms"
 PC_DIR='C:\cluster\prompt-coach\serve'
@@ -190,5 +203,5 @@ case "${1:-}" in
   compare)
     "$CC/.venv/bin/python" "$HERE/chipcast_predict.py" --chipcast "$CC" --json "$RES/chipcast-predictions.json" > "$RES/chipcast-predictions.md"
     python3 "$HERE/compare.py" ;;
-  *) sed -n '2,13p' "$0"; exit 1 ;;
+  *) usage; exit 1 ;;
 esac

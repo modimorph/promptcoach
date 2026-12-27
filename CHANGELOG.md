@@ -24,7 +24,7 @@ All notable changes. Dates are in +03:00.
 - `max_tokens` scales with the input; menu statistics no longer parse the event log on the main thread.
 
 ### Repository
-- The repository copy has no default server address: the app's box says "Server not configured" and `tools/coach try` prints "server not configured" until `serverURL` is set (the installed build keeps its own config).
+- The repository copy has no default server address: the app's box says "Server not configured" and `tools/coach try` prints "server not configured" until `serverURL` is set. Builds installed before this change have the address compiled in and need no config file, so `~/.config/prompt-coach/config.json` may not exist: create it before you install a build from this repository over an older one.
 - Notes, plans, status and live-test files, logs, run outputs and agent briefs removed; code comments and Python docstrings removed; the owner as a role in strings is "the user".
 - Glossary triggers made again from each term's neutral definition (the original triggers were the owner's own phrasing); glossary tests use invented sentences.
 - gitleaks and MLX tests skip with a clear reason when the tool or the model is missing.

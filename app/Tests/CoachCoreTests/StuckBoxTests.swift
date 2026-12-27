@@ -105,7 +105,7 @@ final class StuckBoxTests: XCTestCase {
     }
 
     func testShortPromptBoxOpensOneSecondAfterThePauseNotAtSevenSeconds() {
-        let words = "what are all these sessions lets close the stale ones".split(separator: " ").map(String.init)
+        let words = "what are all these windows lets close the old ones".split(separator: " ").map(String.init)
         var old = ListenMachine()
         let tOld = typing(&old, words: words, over: 3.0, earlyAfter: nil, cachedFrom: 3.8)!
         var new = ListenMachine()

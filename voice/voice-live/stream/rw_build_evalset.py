@@ -4,9 +4,7 @@ sys.path.insert(0, str(HOME / "live"))
 import stream as S
 
 SIRI = {"17-46-04", "17-46-44", "18-45-25", "19-03-11", "19-04-05"}
-SCREEN = ["So how do you feel that we are moving in terms of the how speed going?",
-          "Hey, Alex, I have a question.", "so demolishing.", "but We're gonna um fixing it, but it's",
-          "that we are using the right uh method", "I don not where would you put"]
+SCREEN = []
 
 
 def clean(raw, prev_tail=(), start=True):

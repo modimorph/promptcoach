@@ -86,7 +86,7 @@ def arm_ok(arm: str, counts: dict, cls: dict, mins: dict) -> tuple[bool, str]:
         if pe < mins["dpo_post_edit"]:
             return False, f"dpo post-edit pairs {pe} < {mins['dpo_post_edit']}"
         return True, ""
-    return False, f"arm {arm} is not schedulable (GRPO needs its entry test, see ARMS.md)"
+    return False, f"arm {arm} is not schedulable (GRPO needs its entry test)"
 
 
 def pick(n: dict, counts: dict, cls: dict, mins: dict) -> dict:

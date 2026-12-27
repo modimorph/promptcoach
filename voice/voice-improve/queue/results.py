@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'results.py: the append-only results log (plan 5.5; GOVERNANCE.md section 4). V3b-2c.'
+'results.py: the append-only results log.'
 from __future__ import annotations
 
 import argparse

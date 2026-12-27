@@ -2,7 +2,7 @@
 [meta]
 version = "a1"
 written = "2026-11-25"
-plan = "research/voice-live/PLAN-voice-improve.md 5.0, 5.1-5.4, 5.6, 6.1"
+plan = "research plan, not in this repository"
 protocol_v2 = "eval/protocol_v2.toml"
 budget_basis = "estimate; replaced by measured minutes when goal23/arm-costs.md exists"
 over_budget_action = "stop at the next checkpoint, log 'over budget', keep the checkpoint"

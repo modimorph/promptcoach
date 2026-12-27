@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"Replay harness : the user's recorded mic through the REAL pipeline, offline, then the turn-taking score."
+"""Replay a recorded microphone file through the real voice pipeline offline, then compute the turn-taking score."""
 import argparse
 import json
 import os

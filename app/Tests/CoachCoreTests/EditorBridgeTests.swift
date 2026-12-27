@@ -102,9 +102,9 @@ final class EditorBridgeTests: XCTestCase {
     func testEditorReadKeepsTheTimeOfTheLastKey() {
         let e = TriggerEngine(config: TriggerConfig())
         let lastKey = Date(timeIntervalSince1970: 2000)
-        let partial = Capture(text: "keep the image 16:9 please", source: "typed")
+        let partial = Capture(text: "keep the chart small please", source: "typed")
         XCTAssertNil(e.poll(partial, at: lastKey))
-        var whole = Capture(text: "Let's do this:\n- a\n- keep the image 16:9 please", source: "typed")
+        var whole = Capture(text: "Let's do this:\n- a\n- keep the chart small please", source: "typed")
         whole.quietSince = lastKey
         XCTAssertNil(e.poll(whole, at: lastKey.addingTimeInterval(1.5)), "read arrived 1.5 s after the last key")
         XCTAssertNotNil(e.poll(whole, at: lastKey.addingTimeInterval(2.0)), "fires 2 s after the last key, not 2 s after the read")

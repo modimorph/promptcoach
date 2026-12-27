@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'promote.py: the ONLY code path that swaps a served adapter or voice state (plan 5.5; GOVERNANCE.md section 3,'
+'promote.py: the only code path that swaps a served adapter or voice state.'
 from __future__ import annotations
 
 import argparse
@@ -64,7 +64,7 @@ def night_dashed(night: str) -> str:
 def default_hooks() -> dict:
     def _unwired(kind):
         def f(rec):
-            raise Refused(f"swap hook for {kind} is not wired yet (GOVERNANCE.md section 3 rule 3)")
+            raise Refused(f"swap hook for {kind} is not wired yet")
         return f
     return {"rw": _unwired("rw"), "asr": _unwired("asr"), "tts": _unwired("tts")}
 

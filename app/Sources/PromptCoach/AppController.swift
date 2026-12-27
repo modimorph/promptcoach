@@ -151,7 +151,7 @@ final class AppController: NSObject, NSMenuDelegate {
         capture.onSelection = { [weak self] r in self?.selectionArrived(r) }
         capture.boxOpen = { [weak self] in self?.popup.isVisible ?? false }
         if !capture.start() {
-            NSLog("PromptCoach: key tap failed. Grant Input Monitoring (see PERMISSIONS.md).")
+            NSLog("PromptCoach: key tap failed. Grant Input Monitoring in System Settings > Privacy & Security.")
         }
 
         HotKeys.shared.register(keyCode: kVK_ANSI_R, modifiers: controlKey | optionKey) { [weak self] in self?.hotkeyFired() }

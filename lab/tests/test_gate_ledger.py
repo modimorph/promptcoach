@@ -146,8 +146,8 @@ def test_ledger_error_is_a_reminder_until_closed(tmp_path):
 
 
 def test_length_gate_allows_natural_growth_of_terse_input():
-    inp = "pls check why render on pc is fail tonight and tell me what i need fix in harness {i}"
-    out = "Please check why the render on the PC failed tonight, and tell me what I need to fix in the harness {i}."
+    inp = "pls check why import on server is fail tonight and tell me what i need fix in config {i}"
+    out = "Please check why the import on the server failed tonight, and tell me what I need to fix in the config {i}."
     g = [{"gid": f"r{i}", "kind": "rewrite", "input": inp.format(i=i), "champ_out": inp.format(i=i), "chall_out": out.format(i=i)} for i in range(40)]
     r = ev(g, [], Stub(), GCFG)
     assert r.gates["length"]["pass"] and r.gates["length"]["value"] > 1.1

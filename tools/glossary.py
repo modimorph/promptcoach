@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'Prompt Coach glossary: seed from vocabulary.md, add a term, check files, show the chips a text gets.'
+'Prompt Coach glossary: seed from your own vocabulary table, add a term, check files, show the chips a text gets.'
 import argparse
 import json
 import os
@@ -181,7 +181,7 @@ def check(files):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    s = sp.add_parser("seed", help="build the files from vocabulary.md plus the curated vague-word list")
+    s = sp.add_parser("seed", help="build the files from a markdown vocabulary table (your words | term | domain | meaning) plus the curated vague-word list")
     s.add_argument("vocab")
     a = sp.add_parser("add", help="add a term, or add triggers to an existing one")
     a.add_argument("--domain", required=True)
